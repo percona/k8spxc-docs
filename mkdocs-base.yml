@@ -113,6 +113,10 @@ markdown_extensions:
 
 plugins:
   section-index: {}
+  # Point canonical URLs and the sitemap of every version at /latest/
+  # so search engines index the latest docs.
+  mike:
+    canonical_version: latest
   search:
     separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   git-revision-date-localized:
