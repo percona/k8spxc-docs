@@ -2,7 +2,7 @@
 
 # Configure data at rest encryption with TLS
 
-This guide walks you through deploying and configuring HashiCorp Vault with TLS enabled to work with Percona Operator for MySQL based on Percona XtraDB Cluster to enable [data-at-rest encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.html) using HTTPS protocol.
+This guide walks you through deploying and configuring HashiCorp Vault with TLS enabled to work with Percona Operator for MySQL based on Percona XtraDB Cluster to enable [data-at-rest encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.md) using HTTPS protocol.
 
 By default, Percona XtraDB Cluster (PXC) and Vault communicate over an unencrypted HTTP protocol. You can enable encrypted HTTPS protocol with TLS as an additional security layer to protect the data transmitted between Vault and your PXC nodes. HTTPS ensures that sensitive information, such as encryption keys and secrets, cannot be intercepted or tampered with on the network.
 
@@ -25,7 +25,7 @@ Before you begin, ensure you have the following tools installed:
 
 1. Export the namespace and other variables as environment variables to simplify further configuration:
 
-   ```
+   ```bash
    export NAMESPACE="vault"
    export VAULT_HELM_VERSION="0.30.0"
    export SERVICE="vault"
@@ -37,13 +37,13 @@ Before you begin, ensure you have the following tools installed:
 
 1. Create a working directory where for certificate and configuration files:
 
-   ```
+   ```bash
    mkdir -p /tmp/vault
    ```
 
 1. It is a good practice to isolate workloads in Kubernetes using namespaces. Create a namespace with the following command:
 
-   ```
+   ```bash
    kubectl create namespace vault
    ```
 
@@ -61,7 +61,7 @@ These files store sensitive information. Make sure to keep them in a secure loca
 
 Generate a private key for the Vault server:
 
-```
+```bash
 openssl genrsa -out ${WORKDIR}/vault.key 2048
 ```
 
@@ -77,7 +77,7 @@ A Certificate Signing Request (CSR) is a file that contains information about yo
    - **Certificate extensions** (`[v3_req]`): Defines how the certificate can be used. `serverAuth` allows the certificate for server authentication, while `keyUsage` specifies the cryptographic operations the certificate supports (non-repudiation, digital signature, and key encipherment).
    - **Subject Alternative Names** (`[alt_names]`): Lists all DNS names and IP addresses where your Vault service can be accessed. This includes the service name, fully qualified domain names (FQDNs) for different Kubernetes DNS contexts (namespace-scoped, cluster-scoped with `.svc`, and fully qualified with `.svc.cluster.local`), and the localhost IP address.
 
-   ```
+   ```bash
    cat > "${WORKDIR}/csr.conf" <<'EOF'
    [req]
    default_bits = 2048
@@ -109,7 +109,7 @@ A Certificate Signing Request (CSR) is a file that contains information about yo
 
    The `-subj` parameter specifies the distinguished name directly: the Common Name (CN) identifies your Vault service using the Kubernetes node naming convention (`system:node:${SERVICE}.${NAMESPACE}.svc`), and the Organization (O) field is set to `system:nodes`, which Kubernetes requires to recognize and sign the certificate. The command combines these subject fields with the certificate extensions defined in the configuration file to produce the complete CSR.
 
-   ```
+   ```bash
    openssl req -new -key $WORKDIR/vault.key \
      -subj "/CN=system:node:${SERVICE}.${NAMESPACE}.svc;/O=system:nodes" \
      -out $WORKDIR/server.csr -config $WORKDIR/csr.conf
@@ -127,7 +127,7 @@ To get your certificate signed by Kubernetes, you need to submit the CSR through
    - The groups field (`system:authenticated`) that identifies who can approve this CSR
    - The certificate usages that define how the certificate can be used (digital signature, key encipherment, and server authentication)
 
-   ```
+   ```bash
    cat > $WORKDIR/csr.yaml <<EOF
    apiVersion: certificates.k8s.io/v1
    kind: CertificateSigningRequest
@@ -147,25 +147,25 @@ To get your certificate signed by Kubernetes, you need to submit the CSR through
 
 1. Create the CertificateSigningRequest (CSR) object:
 
-   ```
+   ```bash
    kubectl create -f ${WORKDIR}/csr.yaml
    ```
 
 1. Approve the CSR in Kubernetes:
 
-   ```
+   ```bash
    kubectl certificate approve ${CSR_NAME}
    ```
 
 1. Confirm the certificate was issued:
 
-   ```
+   ```bash
    kubectl get csr ${CSR_NAME}
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME        AGE   SIGNERNAME                      REQUESTOR       REQUESTEDDURATION   CONDITION
    vault-csr   16s   kubernetes.io/kubelet-serving   minikube-user   <none>              Approved,Issued
    ```
@@ -176,7 +176,7 @@ After Kubernetes approves and signs your CSR, you need to retrieve the signed ce
 
 1. Retrieve the signed certificate from the CertificateSigningRequest object. The certificate is base64-encoded in Kubernetes, so you decode it and save it to a file.
 
-   ```
+   ```bash
    kubectl get csr ${CSR_NAME} -o jsonpath='{.status.certificate}' | base64 -d > $WORKDIR/vault.crt
    ```
 
@@ -184,7 +184,7 @@ After Kubernetes approves and signs your CSR, you need to retrieve the signed ce
 
    This command retrieves the Kubernetes cluster’s Certificate Authority (CA) certificate from your `kubeconfig` file. The CA certificate is needed to verify that the signed certificate is valid and was issued by the Kubernetes CA. The command uses `kubectl config view` with flags to get the raw, flattened configuration and extract the CA certificate data, which is also base64-encoded.
 
-   ```
+   ```bash
    kubectl config view \
      --raw \
      --minify \
@@ -197,7 +197,7 @@ After Kubernetes approves and signs your CSR, you need to retrieve the signed ce
 
 Create a TLS secret in Kubernetes to store the certificates and key:
 
-```
+```bash
 kubectl create secret generic ${SECRET_NAME_VAULT} \
   --namespace ${NAMESPACE} \
   --from-file=vault.key=$WORKDIR/vault.key \
@@ -211,14 +211,14 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Add and update the Vault Helm repository:
 
-   ```
+   ```bash
    helm repo add hashicorp https://helm.releases.hashicorp.com
    helm repo update
    ```
 
 1. Install Vault with TLS enabled:
 
-   ```
+   ```bash
    helm upgrade --install ${SERVICE} hashicorp/vault \
      --disable-openapi-validation \
      --version ${VAULT_HELM_VERSION} \
@@ -262,7 +262,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
    - Configures Vault pods to use certificates from a Kubernetes Secret via volume mounts for secure HTTPS communication between Vault and clients.
    - Sets up Raft as the backend storage with three replicas for fault tolerance, and configures the Vault TCP listener to enforce TLS with your specified certificate files. Sample output
 
-   ```
+   ```text
    NAME: vault
    LAST DEPLOYED: Wed Aug 20 12:55:38 2025
    NAMESPACE: vault
@@ -279,13 +279,13 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Retrieve the Pod name where Vault is running:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE get pod -l app.kubernetes.io/name=${SERVICE} -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'
    ```
 
    Sample output
 
-   ```
+   ```text
    vault-0
    vault-1
    vault-2
@@ -295,7 +295,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. After Vault is installed, you need to initialize it. Run the following command to initialize the first pod:
 
-   ```
+   ```bash
    kubectl exec -it pod/vault-0 -n $NAMESPACE -- vault operator init -key-shares=1 -key-threshold=1 -format=json > ${WORKDIR}/vault-init
    ```
 
@@ -310,19 +310,19 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Retrieve the unseal key from the file:
 
-   ```
+   ```bash
    unsealKey=$(jq -r ".unseal_keys_b64[]" < ${WORKDIR}/vault-init)
    ```
 
    Now, unseal Vault. Run the following command:
 
-   ```
+   ```bash
    kubectl exec -it pod/vault-0 -n $NAMESPACE -- vault operator unseal "$unsealKey"
    ```
 
    Sample output
 
-   ```
+   ```text
    Key                     Value
    ---                     -----
    Seal Type               shamir
@@ -346,7 +346,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Add the remaining Pods to the Vault cluster. If you have another secret name, replace the `vault-secret` with your value in the following for loop:
 
-   ```
+   ```bash
    for POD in vault-1 vault-2; do
      kubectl -n "$NAMESPACE" exec $POD -- sh -c '
        vault operator raft join -address=https://${HOSTNAME}.vault-internal:8200 \
@@ -362,7 +362,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Sample output
 
-   ```
+   ```text
    Key       Value
    ---       -----
    Joined    true
@@ -370,7 +370,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Unseal the remaining Pods. Use this for loop:
 
-   ```
+   ```bash
    for POD in vault-1 vault-2; do
        kubectl -n "$NAMESPACE" exec $POD -- sh -c "
            vault operator unseal \"$unsealKey\"
@@ -380,7 +380,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Expected output
 
-   ```
+   ```text
    Key                     Value
    ---                     -----
    Seal Type               shamir
@@ -407,49 +407,49 @@ Run the following command on a leader node. The remaining ones will synchronize 
 
 1. Extract the Vault root token from the file where you saved the init response output:
 
-   ```
+   ```bash
    cat ${WORKDIR}/vault-init | jq -r ".root_token"
    ```
 
    Sample output
 
-   ```
+   ```text
    hvs.*************Jg9r
    ```
 
 1. Connect to Vault Pod:
 
-   ```
+   ```bash
    kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh
    ```
 
 1. Authenticate in Vault with this token:
 
-   ```
+   ```bash
    vault login hvs.*************Jg9r
    ```
 
 1. Enable the secrets engine at the mount path. The following command enables KV secrets engine v2 at the `secret` mount-path:
 
-   ```
+   ```bash
    vault secrets enable --version=2 -path=pxc-secret kv
    ```
 
    Sample output
 
-   ```
+   ```text
    Success! Enabled the kv secrets engine at: secret/
    ```
 
 1. Optionally, enable audit logs for vault:
 
-   ```
+   ```bash
    vault audit enable file file_path=/vault/vault-audit.log
    ```
 
 1. Exit the Vault Pod:
 
-   ```
+   ```bash
    exit
    ```
 
@@ -459,7 +459,7 @@ Using the root token for authentication is not recommended, as it poses signific
 
 1. Create a policy for accessing the kv engine path and define the required permissions in the `capabilities` parameter:
 
-   ```
+   ```bash
    kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "
      vault policy write $POLICY_NAME - <<EOF
    path \"pxc-secret/data/*\" {
@@ -477,25 +477,25 @@ Using the root token for authentication is not recommended, as it poses signific
 
 1. Now create a token with a policy.
 
-   ```
+   ```bash
    kubectl -n "${NAMESPACE}" exec pod/vault-0 -- vault token create -policy="${POLICY_NAME}" -format=json > "${WORKDIR}/vault-token.json
    ```
 
 1. Export the non-root token as an environment variable:
 
-   ```
+   ```bash
    export NEW_TOKEN=$(jq -r '.auth.client_token' "${WORKDIR}/vault-token.json")
    ```
 
 1. Verify the token:
 
-   ```
+   ```bash
    echo "New Vault Token: $NEW_TOKEN"
    ```
 
    Sample output
 
-   ```
+   ```text
    hvs.CAESINO******************************************T2Y
    ```
 
@@ -518,7 +518,7 @@ You can modify the example configuration file:
 
 **Percona XtraDB Cluster 8.0**
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -542,7 +542,7 @@ Replace the certificate content with the actual CA certificate from `${WORKDIR}/
 
 **Percona XtraDB Cluster 8.4**
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -572,7 +572,7 @@ You must either specify the certificate value or don’t declare it at all. Havi
 
 Now create a Secret object for your database cluster. Replace the `<cluster-namespace>` placeholder with the namespace where your database cluster is deployed:
 
-```
+```bash
 kubectl apply -f deploy/vault-secret.yaml -n <cluster-namespace>
 ```
 
@@ -582,7 +582,7 @@ Now, reference the Vault Secret in the Operator Custom Resource manifest. Note t
 
 1. Export the namespace where the cluster is deployed and the secret name as environment variables:
 
-   ```
+   ```bash
    export CLUSTER_NAMESPACE=<cluster-namespace>
    export SECRET_NAME_PXC="keyring-secret-vault-84"
    ```
@@ -591,7 +591,7 @@ Now, reference the Vault Secret in the Operator Custom Resource manifest. Note t
 
    Make sure to specify the correct Secret name. The default Secret name for MySQL 8.0 and 5.7 is `keyring-secret-vault`. In this setup we use `keyring-secret-vault-84` Secret name for MySQL 8.4. Use the following command as an example and specify the Secret name for the MySQL version you’re using:
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 \
      --namespace $CLUSTER_NAMESPACE \
      --type=merge \
@@ -606,7 +606,7 @@ To use encryption, you can:
 
 - turn it on for every table you create with the `ENCRYPTION='Y'` clause in your SQL statement. For example:
 
-```
+```sql
 CREATE TABLE t1 (c1 INT, PRIMARY KEY pk(c1)) ENCRYPTION='Y';
 CREATE TABLESPACE foo ADD DATAFILE 'foo.ibd' ENCRYPTION='Y';
 ```
@@ -615,7 +615,7 @@ Existing tables will not be encrypted unless you specifically enable it via the 
 
 - turn on default encryption of a schema or a general tablespace. Then all tables you create will have encryption enabled. To turn on default encryption, use the following SQL statement:
 
-```
+```sql
 SET default_table_encryption=ON;
 ```
 
@@ -637,7 +637,7 @@ If you encounter issues during the setup, use the following troubleshooting tips
 
 1. **Certificate Signing Request (CSR) issues**: If you have problems with the CSR, manually delete it and recreate it:
 
-   ```
+   ```bash
    kubectl delete csr vault-csr || true
    ```
 
@@ -667,6 +667,6 @@ If you encounter issues during the setup, use the following troubleshooting tips
 
 After you finish working with Vault, you can clean up the temporary files:
 
-```
+```bash
 rm -rf $WORKDIR
 ```

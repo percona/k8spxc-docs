@@ -34,7 +34,7 @@ You can define users in the `users` section of your Custom Resource. For each us
 
 Here is an example configuration of the Custom Resource:
 
-```
+```yaml
 ...
 users:
 - name: my-user
@@ -54,13 +54,13 @@ users:
 ...
 ```
 
-For detailed information about all available options, see the [Custom Resource reference](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#operator-users-section).
+For detailed information about all available options, see the [Custom Resource reference](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#operator-users-section).
 
 #### Generate user passwords manually
 
 You can create the Secret containing the user password manually. The Secret referenced in `users.passwordSecretRef.name` should follow this format:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -78,7 +78,7 @@ By default, the Operator generates user passwords using alphanumeric characters 
 
 To ensure compatibility with tools that may not support certain special symbols or require a different password length, you can customize password generation using the `passwordGenerationOptions` subsection in the Custom Resource:
 
-```
+```yaml
 passwordGenerationOptions:
   symbols: "!#$%&()*+,-.<=>?@[]^_{}~"
   maxLength: 20
@@ -108,13 +108,13 @@ To create a user manually, use separate statements to create the account and gra
 
 1. Connect to your cluster. Replace `cluster1` with your actual cluster name and `root_password` with your root password:
 
-   ```
+   ```bash
    kubectl run -it --rm percona-client --image=percona/percona-xtradb-cluster:8.4.8-8.1 --restart=Never -- mysql -hcluster1-pxc -uroot -proot_password
    ```
 
 1. Create the user account:
 
-   ```
+   ```sql
    CREATE USER 'user1'@'%' IDENTIFIED BY 'password1';
    ```
 
@@ -124,7 +124,7 @@ To create a user manually, use separate statements to create the account and gra
 
 1. Grant privileges to the user:
 
-   ```
+   ```sql
    GRANT ALL PRIVILEGES ON database1.* TO 'user1'@'%';
    ```
 
@@ -132,7 +132,7 @@ To create a user manually, use separate statements to create the account and gra
 
 After creating the user, verify that it was created successfully and can connect to the database. The following example connects to the cluster via HAProxy and executes a simple query:
 
-```
+```bash
 kubectl run -it --rm percona-client --image=percona/percona-xtradb-cluster:8.4.8-8.1 --restart=Never -- bash -il
 percona-client:/$ mysql -h cluster1-haproxy -uuser1 -ppassword1
 mysql> SELECT * FROM database1.table1 LIMIT 1;
@@ -156,15 +156,15 @@ Warning
 
 Don’t use system users to run applications.
 
-| User Purpose     | Username                                                                                                                        | Password Secret Key | Description                                                                                                                                                                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Admin            | root                                                                                                                            | root                | Database administrative user, can be used by the application if needed                                                                                                                                                                                                  |
-| ProxySQLAdmin    | proxyadmin                                                                                                                      | proxyadmin          | ProxySQL administrative user, can be used to [add general-purpose ProxySQL users](https://github.com/sysown/proxysql/wiki/Users-configuration)                                                                                                                          |
-| Backup           | xtrabackup                                                                                                                      | xtrabackup          | The [user to run backups](https://www.percona.com/doc/percona-xtrabackup/2.4/using_xtrabackup/privileges.html) , granted `all` privileges for the [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html) needs |
-| Monitoring       | monitor                                                                                                                         | monitor             | User for internal monitoring purposes like liveness/readiness checks and [PMM agent](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-server/index.html)                                                                            |
-| PMM Server token | Should be set through the [operator options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html) | pmmservertoken      | [The service token used to access PMM server version 3](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html#configure-authentication). For PMM 2, use API key.                                                                          |
-| Operator Admin   | operator                                                                                                                        | operator            | Database administrative user, should be used only by the Operator                                                                                                                                                                                                       |
-| Replication      | replication                                                                                                                     | replication         | Administrative user needed for [cross-site Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html)                                                                                                                |
+| User Purpose     | Username                                                                                                                      | Password Secret Key | Description                                                                                                                                                                                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Admin            | root                                                                                                                          | root                | Database administrative user, can be used by the application if needed                                                                                                                                                                                                |
+| ProxySQLAdmin    | proxyadmin                                                                                                                    | proxyadmin          | ProxySQL administrative user, can be used to [add general-purpose ProxySQL users](https://github.com/sysown/proxysql/wiki/Users-configuration)                                                                                                                        |
+| Backup           | xtrabackup                                                                                                                    | xtrabackup          | The [user to run backups](https://www.percona.com/doc/percona-xtrabackup/2.4/using_xtrabackup/privileges.html) , granted `all` privileges for the [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md) needs |
+| Monitoring       | monitor                                                                                                                       | monitor             | User for internal monitoring purposes like liveness/readiness checks and [PMM agent](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-server/index.html)                                                                          |
+| PMM Server token | Should be set through the [operator options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md) | pmmservertoken      | [The service token used to access PMM server version 3](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md#configure-authentication). For PMM 2, use API key.                                                                          |
+| Operator Admin   | operator                                                                                                                      | operator            | Database administrative user, should be used only by the Operator                                                                                                                                                                                                     |
+| Replication      | replication                                                                                                                   | replication         | Administrative user needed for [cross-site Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md)                                                                                                                |
 
 Note
 
@@ -176,7 +176,7 @@ The default name of the Secrets object for the system users is `cluster1-secrets
 
 When you create the Secrets object yourself, your YAML file should match the following simple format:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -206,13 +206,13 @@ Here’s how to do it:
 
    **in Linux**
 
-   ```
+   ```bash
    echo -n "new_password" | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n "new_password" | base64
    ```
 
@@ -220,13 +220,13 @@ Here’s how to do it:
 
    **in Linux**
 
-   ```
+   ```bash
    kubectl patch secret/cluster1-secrets -p '{"data":{"root": "'$(echo -n new_password | base64 --wrap=0)'"}}'
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    kubectl patch secret/cluster1-secrets -p '{"data":{"root": "'$(echo -n new_password | base64)'"}}'
    ```
 

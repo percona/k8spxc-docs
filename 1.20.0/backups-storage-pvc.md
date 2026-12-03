@@ -12,7 +12,7 @@ You can change the size later. Edit the `deploy/cr.yaml` manifest and apply it w
 
 Here is an example of the `deploy/cr.yaml` backup section fragment, which configures a Persistent Volume for filesystem-type storage:
 
-```
+```yaml
 ...
 backup:
   ...
@@ -28,10 +28,10 @@ backup:
   ...
 ```
 
-You can also set [`volume.persistentVolumeClaim.storageClassName`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-namevolumepersistentvolumeclaimstorageclassname) to use a specific storage class for the Persistent Volume Claim instead of the cluster default.
+You can also set [`volume.persistentVolumeClaim.storageClassName`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-namevolumepersistentvolumeclaimstorageclassname) to use a specific storage class for the Persistent Volume Claim instead of the cluster default.
 
-For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#operator-backup-section).
+For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#operator-backup-section).
 
 ## Next step
 
-[On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.html) [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.html)
+[On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.md) [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.md)

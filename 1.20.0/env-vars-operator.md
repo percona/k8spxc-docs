@@ -22,7 +22,7 @@ When set to `"true"`, the Operator outputs logs in structured JSON format, which
 
 **Example configuration:**
 
-```
+```yaml
 env:
  - name: LOG_STRUCTURED
    value: "true"
@@ -45,7 +45,7 @@ Valid values are:
 
 **Example configuration:**
 
-```
+```yaml
 env:
  - name: LOG_LEVEL
    value: "DEBUG"
@@ -65,13 +65,13 @@ Specifies which namespaces the Operator should watch for Custom Resources.
 
 **Example configuration for cluster-wide mode:**
 
-```
+```yaml
 env:
  - name: WATCH_NAMESPACE
    value: "pxc,pxc-dev,pxc-prod"
 ```
 
-See [Cluster-wide installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html) for more details.
+See [Cluster-wide installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md) for more details.
 
 ### `DISABLE_TELEMETRY`
 
@@ -85,13 +85,13 @@ When set to `"true"`, the Operator does not send anonymous telemetry data to Per
 
 **Example configuration:**
 
-```
+```yaml
 env:
  - name: DISABLE_TELEMETRY
    value: "true"
 ```
 
-See [Telemetry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/telemetry.html) for more information about what data is collected.
+See [Telemetry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/telemetry.md) for more information about what data is collected.
 
 ### `S3_WORKERS_LIMIT`
 
@@ -116,7 +116,7 @@ This variable limits the number of parallel workers used for backup deletion fro
 
 **Example configuration:**
 
-```
+```yaml
 env:
  - name: S3_WORKERS_LIMIT
    value: "20"
@@ -132,11 +132,11 @@ Controls the maximum number of concurrent reconciliation operations the Operator
 
 This variable limits how many Custom Resources the Operator reconciles simultaneously. Increasing this value can improve performance in environments with many clusters, but may also increase resource usage.
 
-Read more about concurrent reconciling in [Configure concurrency for a cluster reconciliation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.html) chapter.
+Read more about concurrent reconciling in [Configure concurrency for a cluster reconciliation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md) chapter.
 
 **Example configuration:**
 
-```
+```yaml
 env:
  - name: MAX_CONCURRENT_RECONCILES
    value: "3"
@@ -152,7 +152,7 @@ Enables you to turn on specific features for the Operator.
 
 **Supported values:**
 
-- `XtrabackupSidecar` - Enables the XtraBackup sidecar method for backups instead of the default SST (State Snapshot Transfer) method. Read more about [backup methods the Operator uses](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.html). Disabled by default.
+- `XtrabackupSidecar` - Enables the XtraBackup sidecar method for backups instead of the default SST (State Snapshot Transfer) method. Read more about [backup methods the Operator uses](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.md). Disabled by default.
 
 **When to use:**
 
@@ -165,7 +165,7 @@ Using the XtraBackup sidecar method is an alternative backup approach with diffe
 
 Set the `PXCO_FEATURE_GATES` environment variable in the Operator Deployment:
 
-```
+```yaml
 env:
  - name: PXCO_FEATURE_GATES
    value: "XtrabackupSidecar=true"
@@ -192,7 +192,7 @@ Controls whether the Operator uses leader election. Leader election ensures only
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: PXCO_LEADER_ELECTION_ENABLED
     value: "true"
@@ -208,7 +208,7 @@ Specifies the name of the Lease resource used for the leader lock. When left und
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: PXCO_LEADER_ELECTION_NAME
     value: "my-custom-lease"
@@ -224,7 +224,7 @@ Duration that non-leader candidates wait before forcing leader acquisition. This
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: PXCO_LEADER_ELECTION_LEASE_DURATION
     value: "60s"
@@ -240,7 +240,7 @@ Duration that the acting leader retries refreshing the lease before giving up. U
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: PXCO_LEADER_ELECTION_RENEW_DEADLINE
     value: "30s"
@@ -256,7 +256,7 @@ Duration between leader election retry attempts. Uses Go duration format (for ex
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: PXCO_LEADER_ELECTION_RETRY_PERIOD
     value: "10s"
@@ -268,7 +268,7 @@ The following environment variables are automatically set by Kubernetes and shou
 
 - `POD_NAME` - The name of the Operator Pod (set from `metadata.name`)
 - `OPERATOR_NAME` - The name of the Operator (set to `percona-xtradb-cluster-operator`)
-- `PXC_SST_RETRY_COUNT` - The number of SST attempts a rejoining node takes to receive data. This environment variable is set automatically and only if the `spec.pxc.sstRetryCount` option is defined in the Custom Resource. To learn more about setting up SST retry limit, see [Limit SST retries](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.html).
+- `PXC_SST_RETRY_COUNT` - The number of SST attempts a rejoining node takes to receive data. This environment variable is set automatically and only if the `spec.pxc.sstRetryCount` option is defined in the Custom Resource. To learn more about setting up SST retry limit, see [Limit SST retries](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md).
 
 ### Update environment variables
 
@@ -280,13 +280,13 @@ Here’s how to do it:
 
 1. Get the current environment variables:
 
-   ```
+   ```bash
    kubectl get deployment percona-xtradb-cluster-operator -o jsonpath='{.spec.template.spec.containers[?(@.name=="percona-xtradb-cluster-operator")].env}'
    ```
 
 1. Edit the output to add or update your variable (e.g., `S3_WORKERS_LIMIT`), then use the full list in your patch:
 
-   ```
+   ```bash
    kubectl patch deployment percona-xtradb-cluster-operator \
      -p '{"spec":{"template":{"spec":{"containers":[{"name":"percona-xtradb-cluster-operator","env":[
        {"name":"POD_NAME","valueFrom":{"fieldRef":{"fieldPath":"metadata.name"}}},
@@ -299,7 +299,7 @@ Here’s how to do it:
 
 You can also edit the Deployment directly:
 
-```
+```bash
 kubectl edit deployment percona-xtradb-cluster-operator
 ```
 

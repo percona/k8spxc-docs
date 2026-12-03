@@ -4,9 +4,9 @@
 
 You can enable [ZSTD compression](https://en.wikipedia.org/wiki/Zstd) for backups if you run Percona XtraDB Cluster 8.0.34 and higher.
 
-To enable compression, use the [pxc.configuration](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcconfiguration) key in the `deploy/cr.yaml` configuration file. Specify the following options from the `my.cnf` configuration file in the `[sst]` and `[xtrabackup]` sections:
+To enable compression, use the [pxc.configuration](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcconfiguration) key in the `deploy/cr.yaml` configuration file. Specify the following options from the `my.cnf` configuration file in the `[sst]` and `[xtrabackup]` sections:
 
-```
+```yaml
 pxc:
   image: percona/percona-xtradb-cluster:8.4.0-5.1
   configuration: |

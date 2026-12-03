@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6746,11 +6746,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><strong>Earlier Operator versions</strong> don’t run this step automatically. Install the component manually first. Then configure it.</p>
 <p>Check whether the component is already registered before assuming which case applies:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="s2">"SELECT component_urn FROM mysql.component WHERE component_urn LIKE '%audit%';"</span>
 </code></pre></div>
 <p>An empty result means you need to install it first:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"mysql -uroot -p'&lt;root-password&gt;' -D mysql &lt; \</span>
 <span class="s2">  /usr/share/percona-xtradb-cluster/audit_log_filter_linux_install.sql"</span>
 </code></pre></div>
@@ -6761,7 +6761,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Edit the <code>deploy/cr.yaml</code> and set the component variables in the <code>spec.pxc.configuration</code> using dot notation and the <code>loose-</code> prefix. Pay attention that the variables use the <strong>dot notation</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">[mysqld]</span>
@@ -6772,13 +6772,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>This command updates the cluster Custom Resource and triggers a rolling restart for the configuration changes to take effect.</p>
 </li>
 <li>
 <p>Verify the changes on all nodes after the rolling restart:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-e<span class="w"> </span><span class="s2">"SELECT component_urn FROM mysql.component WHERE component_urn LIKE '%audit%';</span>
 <span class="s2">          SHOW VARIABLES LIKE 'audit_log_filter.%';"</span>
@@ -6786,7 +6786,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </code></pre></div>
 <details class="example">
 <summary>Expected output on each node</summary>
-<div class="no-copy highlight"><pre><span></span><code>file://component_audit_log_filter
+<div class="language-text no-copy highlight"><pre><span></span><code>file://component_audit_log_filter
 audit_log_filter.format             JSON
 audit_log_filter.rotate_on_size     104857600
 audit_log_filter.strategy           SYNCHRONOUS
@@ -6807,7 +6807,7 @@ audit_log_filter.strategy           SYNCHRONOUS
 <ol>
 <li>
 <p>The plugin ships with an installation SQL script that creates the required filter tables. Run it once on one of the Pods: </p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"mysql -uroot -p'&lt;root-password&gt;' -D mysql &lt; \</span>
 <span class="s2">  /usr/share/percona-xtradb-cluster/audit_log_filter_linux_install.sql"</span>
 </code></pre></div>
@@ -6818,7 +6818,7 @@ audit_log_filter.strategy           SYNCHRONOUS
 <li>Specify the <code>plugin-load-add</code> to load the plugin on every startup</li>
 <li>Specify the configuration variables with the <code>loose-</code> prefix. Pay attention that the variables use the <strong>underscore notation</strong>:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">[mysqld]</span>
@@ -6830,14 +6830,14 @@ audit_log_filter.strategy           SYNCHRONOUS
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>This command updates the cluster Custom Resource and triggers a rolling restart for the configuration changes to take effect.</p>
 <p>The plugin loads on every startup while <code>plugin-load-add</code> is present. Removing it from the config unloads the plugin on the next restart.</p>
 </li>
 <li>
 <p>Verify after the rolling restart on every node:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-e<span class="w"> </span><span class="s2">"SELECT PLUGIN_NAME, PLUGIN_STATUS FROM information_schema.PLUGINS WHERE PLUGIN_NAME='audit_log_filter';</span>
 <span class="s2">        SHOW VARIABLES LIKE 'audit_log_filter_strategy';</span>
@@ -6847,7 +6847,7 @@ audit_log_filter.strategy           SYNCHRONOUS
 </code></pre></div>
 <details class="example">
 <summary>Expected output on each node</summary>
-<div class="highlight"><pre><span></span><code>audit_log_filter   ACTIVE
+<div class="language-text highlight"><pre><span></span><code>audit_log_filter   ACTIVE
 audit_log_filter_strategy     SYNCHRONOUS
 audit_log_filter_format       JSON
 audit_log_filter_rotate_on_size  104857600
@@ -6860,7 +6860,7 @@ audit_log_filter_rotate_on_size  104857600
 <ol>
 <li>
 <p>Run the installation script in one of the Pods:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"mysql -uroot -p'&lt;root-password&gt;' -D mysql &lt; \</span>
 <span class="s2">  /usr/share/percona-xtradb-cluster/audit_log_filter_linux_install.sql"</span>
 </code></pre></div>
@@ -6869,7 +6869,7 @@ replicates the <code>mysql.plugin</code> and <code>mysql.audit_log_filter</code>
 </li>
 <li>
 <p>Edit the <code>deploy/cr.yaml</code> configuration file and specify the plugin configuration variables for the <code>spec.pxc.configuration</code> using the <code>loose-</code> prefix. Pay attention that the variables use the <strong>underscore notation</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">[mysqld]</span>
@@ -6880,13 +6880,13 @@ replicates the <code>mysql.plugin</code> and <code>mysql.audit_log_filter</code>
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>This command updates the cluster Custom Resource and triggers a rolling restart for the configuration changes to take effect.</p>
 </li>
 <li>
 <p>Verify after the rolling restart on every node:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-e<span class="w"> </span><span class="s2">"SELECT PLUGIN_NAME, PLUGIN_STATUS FROM information_schema.PLUGINS WHERE PLUGIN_NAME='audit_log_filter';</span>
 <span class="s2">        SHOW VARIABLES LIKE 'audit_log_filter_strategy';</span>
@@ -6896,7 +6896,7 @@ replicates the <code>mysql.plugin</code> and <code>mysql.audit_log_filter</code>
 </code></pre></div>
 <details class="example">
 <summary>Expected output on each node</summary>
-<div class="highlight"><pre><span></span><code>audit_log_filter   ACTIVE
+<div class="language-text highlight"><pre><span></span><code>audit_log_filter   ACTIVE
 audit_log_filter_strategy     SYNCHRONOUS
 audit_log_filter_format       JSON
 audit_log_filter_rotate_on_size  104857600
@@ -6915,7 +6915,7 @@ either version.</p>
 <li>
 <p>Edit the <code>deploy/cr.yaml</code> and add the configuration variables to the <code>spec.pxc.configuration</code> section before or after installing the component. Use the
 <code>loose-</code> prefix to ensure the pod will not crash if the component is not yet installed:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">[mysqld]</span>
@@ -6928,13 +6928,13 @@ either version.</p>
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>This triggers the rolling restart of the database Pods.</p>
 </li>
 <li>
 <p>Install the component. Connect to any of the <code>pxc</code> Pods and run:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>cluster1-pxc-0<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="s2">"INSTALL COMPONENT 'file://component_validate_password';"</span>
 </code></pre></div>
 <p>The <code>INSTALL COMPONENT</code> command writes a row to the <code>mysql.component</code> system table. Galera replicates this to all cluster
@@ -6945,7 +6945,7 @@ state via IST/SST).</p>
 </li>
 <li>
 <p>Verify the changes on all nodes:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root-password&gt;'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-e<span class="w"> </span><span class="s2">"SELECT component_urn FROM mysql.component WHERE component_urn LIKE '%validate%';</span>
 <span class="s2">        SHOW VARIABLES LIKE 'validate_password.%';"</span>
@@ -6953,7 +6953,7 @@ state via IST/SST).</p>
 </code></pre></div>
 <details class="example">
 <summary>Expected output on each node</summary>
-<div class="highlight"><pre><span></span><code>file://component_validate_password
+<div class="language-text highlight"><pre><span></span><code>file://component_validate_password
 validate_password.check_user_name   ON
 validate_password.length            14
 validate_password.mixed_case_count  1
@@ -6966,7 +6966,7 @@ validate_password.special_char_count 1
 </ol>
 <h2 id="example-of-validate_password-and-audit_log_filter-together">Example of <code>validate_password</code> and <code>audit_log_filter</code> together<a data-markdown-ignore class="headerlink" href="#example-of-validate_password-and-audit_log_filter-together" title="Permanent link">¶</a></h2>
 <p>This configuration example is for Percona XtraDB Cluster 8.4 and the Operator 1.20.0:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">      </span><span class="no">[mysqld]</span>

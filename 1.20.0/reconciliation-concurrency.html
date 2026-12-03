@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6648,17 +6648,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Check the index of the <code>MAX_CONCURRENT_RECONCILES</code> environment variable using the following command:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>kubectl get deployment percona-xtradb-cluster-operator -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="MAX_CONCURRENT_RECONCILES")].value}'
+<div class="language-text highlight" data-prompt="$"><pre><span></span><code>kubectl get deployment percona-xtradb-cluster-operator -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="MAX_CONCURRENT_RECONCILES")].value}'
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="mi">1</span>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="mi">1</span>
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>To set a new value and verify it’s been updated, run the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span><span class="se">\</span>
 --type<span class="o">=</span><span class="s1">'strategic'</span><span class="w"> </span><span class="se">\</span>
 -o<span class="w"> </span>yaml<span class="w"> </span><span class="se">\</span>
 -p<span class="o">=</span><span class="s1">'{</span>
@@ -6693,7 +6693,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You can set the value to any number greater than 0.</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>```{.text .no-copy}
+<div class="language-text highlight"><pre><span></span><code>```{.text .no-copy}
 2
 ```
 </code></pre></div>

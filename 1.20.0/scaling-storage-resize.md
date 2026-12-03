@@ -2,7 +2,7 @@
 
 # Resize storage
 
-Each Percona XtraDB Cluster node stores data in a PVC defined in `pxc.volumeSpec`. For background on how Kubernetes storage works and what you can and cannot resize, see [About scaling and storage — Storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.html#storage).
+Each Percona XtraDB Cluster node stores data in a PVC defined in `pxc.volumeSpec`. For background on how Kubernetes storage works and what you can and cannot resize, see [About scaling and storage — Storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.md#storage).
 
 You can resize storage in these ways:
 
@@ -12,7 +12,7 @@ You can resize storage in these ways:
 
 You can also use an external autoscaler with the Operator. To enable it, set the `spec.storageScaling.enableExternalAutoscaling` to `true`:
 
-```
+```bash
 $ kubectl patch pxc/cluster1 -n pxc --type=merge -p '{
     "spec":{
         "storageScaling":{
@@ -24,7 +24,7 @@ $ kubectl patch pxc/cluster1 -n pxc --type=merge -p '{
 
 Expected output
 
-```
+```text
 perconaxtradbcluster.pxc.percona.com/cluster1 patched
 ```
 
@@ -32,13 +32,13 @@ Enabling an external autoscaler disables the Operator’s own automatic storage 
 
 Automatic resizing and resizing through Volume Expansion require a volume type that supports PVC expansion. Manual resizing is available when Volume Expansion is unavailable. To check whether your storage supports volume expansion, run:
 
-```
+```bash
 kubectl describe sc <storage class name> | grep AllowVolumeExpansion
 ```
 
 Expected output
 
-```
+```text
 AllowVolumeExpansion: true
 ```
 
@@ -46,7 +46,7 @@ Find exact details about PVCs and the supported volume types in [Kubernetes docu
 
 ## Automatic storage resizing
 
-Version added: [1.20.0](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.html)
+Version added: [1.20.0](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.md)
 
 The Operator can automatically resize Persistent Volume Claims (PVCs) for Percona XtraDB Cluster Pods based on your configured thresholds. The Operator monitors storage usage across all PVCs. When usage exceeds the configured threshold, the Operator resizes storage until it reaches the maximum limit.
 
@@ -64,7 +64,7 @@ To enable automatic storage resizing, edit the `deploy/cr.yaml` Custom Resource 
 
    Example:
 
-   ```
+   ```yaml
    pxc:
      volumeSpec:
        persistentVolumeClaim:
@@ -83,7 +83,7 @@ To enable automatic storage resizing, edit the `deploy/cr.yaml` Custom Resource 
 
    Example configuration:
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -96,7 +96,7 @@ To enable automatic storage resizing, edit the `deploy/cr.yaml` Custom Resource 
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -110,7 +110,7 @@ Run `kubectl get pxc -o yaml -n <namespace>` to check the current cluster state.
 
 Sample output
 
-```
+```text
 storageAutoscaling:
   datadir-pxc-pxc-0:
     currentSize: 5123744Ki
@@ -120,27 +120,27 @@ storageAutoscaling:
 
 The `storageAutoscaling` section appears under `.status` in the Custom Resource.
 
-When storage reaches the limit, the Operator stops resizing and logs the event. Clean up the data or set a new limit based on your organization’s policies and requirements. For help with common issues, see [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-storage.html).
+When storage reaches the limit, the Operator stops resizing and logs the event. Clean up the data or set a new limit based on your organization’s policies and requirements. For help with common issues, see [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-storage.md).
 
 ## Storage resizing with Volume Expansion capability
 
 Certain volume types support PVC expansion. Run the following command to check if your storage supports the expansion capability:
 
-```
+```bash
 kubectl describe sc <storage class name> | grep AllowVolumeExpansion
 ```
 
 Expected output
 
-```
+```text
 AllowVolumeExpansion: true
 ```
 
-To enable storage resizing through volume expansion, set [storageScaling.enableVolumeScaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#storagescalingenablevolumescaling) to `true` and set the new storage size in `pxc.volumeSpec.persistentVolumeClaim.resources.requests.storage`. The Operator expands storage for all database Pods to the new value.
+To enable storage resizing through volume expansion, set [storageScaling.enableVolumeScaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#storagescalingenablevolumescaling) to `true` and set the new storage size in `pxc.volumeSpec.persistentVolumeClaim.resources.requests.storage`. The Operator expands storage for all database Pods to the new value.
 
 For example, edit the `deploy/cr.yaml` file:
 
-```
+```yaml
 spec:
   storageScaling:
     enableVolumeScaling: true
@@ -154,7 +154,7 @@ spec:
 
 Apply changes as usual:
 
-```
+```bash
 kubectl apply -f cr.yaml -n <namespace>
 ```
 
@@ -162,7 +162,7 @@ The storage size change takes some time. When it starts, the Operator automatica
 
 You can check it with:
 
-```
+```bash
 kubectl get pxc cluster1 -n <namespace> -o jsonpath='{.metadata.annotations}'
 ```
 
@@ -178,7 +178,7 @@ Sometimes resizing storage doesn’t finish as expected. Here’s what the Opera
 
 If you later re-enable `enableVolumeScaling`, check the actual storage size of your PVCs first:
 
-```
+```bash
 kubectl get pvc -n <namespace> -o jsonpath='{..spec.resources.requests.storage}'
 ```
 
@@ -186,7 +186,7 @@ Set the storage size in the Custom Resource to be equal to or greater than the l
 
 deploy/cr.yaml
 
-```
+```yaml
 spec:
   pxc:
     volumeSpec:
@@ -210,7 +210,7 @@ Here’s how to resize the storage:
 
 1. Update the Custom Resource with the new storage size by editing and applying the `deploy/cr.yaml` file:
 
-   ```
+   ```text
    spec:
      pxc:
        volumeSpec:
@@ -222,25 +222,25 @@ Here’s how to resize the storage:
 
 1. Apply the updated Custom Resource:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
 1. Delete the StatefulSet with the `orphan` option:
 
-   ```
+   ```bash
    kubectl delete sts <statefulset-name> --cascade=orphan
    ```
 
    The Pods stay running, and the Operator recreates the StatefulSet:
 
-   ```
+   ```bash
    kubectl get sts <statefulset-name>
    ```
 
    Expected output
 
-   ```
+   ```text
    cluster1-pxc       3/3     39s
    ```
 
@@ -248,7 +248,7 @@ Here’s how to resize the storage:
 
    Changing the storage size terminates Pods one at a time, which temporarily reduces the cluster’s compute capacity and can affect performance. To reduce that impact during the resize, increase the cluster size from 3 to 5 nodes:
 
-   ```
+   ```yaml
    spec:
      pxc:
        size: 5
@@ -256,19 +256,19 @@ Here’s how to resize the storage:
 
    Apply the change:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
    New Pods already have the new storage:
 
-   ```
+   ```bash
    kubectl get pvc
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
    datadir-cluster1-pxc-0   Bound    pvc-90f0633b-0938-4b66-a695-556bb8a9e943   10Gi       RWO            standard       110m
    datadir-cluster1-pxc-1   Bound    pvc-7409ea83-15b6-448f-a6a0-12a139e2f5cc   10Gi       RWO            standard       109m
@@ -279,7 +279,7 @@ Here’s how to resize the storage:
 
 1. Delete PVCs and Pods with the old storage size one by one. Wait for data to sync before you proceed to the next node.
 
-   ```
+   ```bash
    kubectl delete pvc <PVC NAME>
    kubectl delete pod <POD NAME>
    ```
@@ -290,6 +290,6 @@ The storage size change takes some time. When it starts, the Operator automatica
 
 ## See also
 
-- [About scaling and storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.html)
-- [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html)
-- [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-storage.html)
+- [About scaling and storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.md)
+- [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md)
+- [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-storage.md)

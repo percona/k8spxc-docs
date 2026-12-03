@@ -4,8 +4,8 @@
 
 You can configure environment variables in Percona Operator for XtraDB Cluster for the following purposes:
 
-1. [Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.html) - To control the Operator’s behavior, such as logging, telemetry, and backup operations. These are set directly in the Operator Deployment.
-1. [Cluster component environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.html) - To customize the behavior of cluster components (Percona XtraDB Cluster, HAProxy, ProxySQL). These are stored in [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) and referenced in your cluster configuration.
+1. [Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md) - To control the Operator’s behavior, such as logging, telemetry, and backup operations. These are set directly in the Operator Deployment.
+1. [Cluster component environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.md) - To customize the behavior of cluster components (Percona XtraDB Cluster, HAProxy, ProxySQL). These are stored in [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) and referenced in your cluster configuration.
 
 ## When to use environment variables
 

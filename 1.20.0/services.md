@@ -10,24 +10,24 @@ The examples use a cluster named `cluster1`. Replace it with the name from `meta
 
 Applications connect to a proxy Service. Don’t connect them to the database Pods or to the headless Services.
 
-| You want to                                                                                                                                                      | HAProxy                                | ProxySQL                                                                                                    |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Read and write                                                                                                                                                   | `cluster1-haproxy`, port 3306          | `cluster1-proxysql`, port 3306                                                                              |
-| Read only                                                                                                                                                        | `cluster1-haproxy-replicas`, port 3306 | Use `cluster1-proxysql`. ProxySQL routes reads by its own rules, and there is no separate Service for reads |
-| Reach one database node directly, for example for [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) | `cluster1-pxc-0`, `cluster1-pxc-1`, …  | The same                                                                                                    |
+| You want to                                                                                                                                                    | HAProxy                                | ProxySQL                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Read and write                                                                                                                                                 | `cluster1-haproxy`, port 3306          | `cluster1-proxysql`, port 3306                                                                              |
+| Read only                                                                                                                                                      | `cluster1-haproxy-replicas`, port 3306 | Use `cluster1-proxysql`. ProxySQL routes reads by its own rules, and there is no separate Service for reads |
+| Reach one database node directly, for example for [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) | `cluster1-pxc-0`, `cluster1-pxc-1`, …  | The same                                                                                                    |
 
-For the full set of connection details, see [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.html).
+For the full set of connection details, see [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md).
 
 ## Client-facing Services
 
 These Services are the entry points to the cluster. Their type is `ClusterIP` unless you change it in the Custom Resource.
 
-| Service                               | Ports                                                                                                                                           | Created when                                                                                                        | Type and options set in                                                                                                                    |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `cluster1-haproxy`                    | 3306 (MySQL), 3309 (MySQL with the proxy protocol), 33062 (admin), 33060 (MySQL X protocol), 8404 (HAProxy stats, starting with version 1.17.0) | HAProxy is enabled                                                                                                  | [`haproxy.exposePrimary`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxyexposeprimarytype)      |
-| `cluster1-haproxy-replicas`           | 3306, forwarded to port 3307 in the HAProxy Pods                                                                                                | HAProxy is enabled and `haproxy.exposeReplicas.enabled` is `true`, the default                                      | [`haproxy.exposeReplicas`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxyexposereplicasenabled) |
-| `cluster1-proxysql`                   | 3306 (MySQL), 33062 (admin), 6070 (ProxySQL stats, starting with version 1.17.0)                                                                | ProxySQL is enabled                                                                                                 | [`proxysql.expose`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#proxysqlexposeenabled)               |
-| `cluster1-pxc-0`, `cluster1-pxc-1`, … | 3306                                                                                                                                            | `pxc.expose.enabled` is `true`. The Operator doesn’t create or update these Services while a backup or restore runs | [`pxc.expose`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcexposeenabled)                         |
+| Service                               | Ports                                                                                                                                           | Created when                                                                                                        | Type and options set in                                                                                                                  |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `cluster1-haproxy`                    | 3306 (MySQL), 3309 (MySQL with the proxy protocol), 33062 (admin), 33060 (MySQL X protocol), 8404 (HAProxy stats, starting with version 1.17.0) | HAProxy is enabled                                                                                                  | [`haproxy.exposePrimary`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxyexposeprimarytype)      |
+| `cluster1-haproxy-replicas`           | 3306, forwarded to port 3307 in the HAProxy Pods                                                                                                | HAProxy is enabled and `haproxy.exposeReplicas.enabled` is `true`, the default                                      | [`haproxy.exposeReplicas`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxyexposereplicasenabled) |
+| `cluster1-proxysql`                   | 3306 (MySQL), 33062 (admin), 6070 (ProxySQL stats, starting with version 1.17.0)                                                                | ProxySQL is enabled                                                                                                 | [`proxysql.expose`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#proxysqlexposeenabled)               |
+| `cluster1-pxc-0`, `cluster1-pxc-1`, … | 3306                                                                                                                                            | `pxc.expose.enabled` is `true`. The Operator doesn’t create or update these Services while a backup or restore runs | [`pxc.expose`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcexposeenabled)                         |
 
 Each per-Pod Service selects one database Pod. The Operator removes them when you turn `pxc.expose.enabled` off or reduce the cluster size.
 
@@ -46,7 +46,7 @@ The proxy Services accept the same set of standard Kubernetes options:
 
 The `percona.com/headless-service: "true"` annotation turns a `ClusterIP` Service into a headless one. For the per-Pod Services, the type, annotations and source ranges come from `pxc.expose`. Starting with version 1.14.0, the annotations and labels from `pxc.expose` also apply to the two headless database Services below.
 
-See [Exposing the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.html) for examples.
+See [Exposing the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md) for examples.
 
 ## Internal Services
 
@@ -80,7 +80,7 @@ The following ports are used inside the Pods in addition to those the Services p
 
 ## See also
 
-- [Design and architecture](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture.html#how-clients-connect) for how a client request reaches the data
-- [Exposing the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.html) for how to publish the Services outside Kubernetes
-- [Configure load balancing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.html) for how HAProxy and ProxySQL differ
-- [Objects the Operator creates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/objects-created.html) for the rest of what the Operator creates
+- [Design and architecture](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture.md#how-clients-connect) for how a client request reaches the data
+- [Exposing the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md) for how to publish the Services outside Kubernetes
+- [Configure load balancing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.md) for how HAProxy and ProxySQL differ
+- [Objects the Operator creates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/objects-created.md) for the rest of what the Operator creates

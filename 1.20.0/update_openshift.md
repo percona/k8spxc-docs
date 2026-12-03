@@ -2,7 +2,7 @@
 
 # Upgrade Database and Operator on OpenShift
 
-Upgrading database and Operator on [Red Hat Marketplace](https://marketplace.redhat.com) or to upgrade Red Hat certified Operators on [OpenShift](https://www.redhat.com/en/technologies/cloud-computing/openshift) generally follows the [standard upgrade scenario](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.html), but includes a number of special steps specific for these platforms.
+Upgrading database and Operator on [Red Hat Marketplace](https://marketplace.redhat.com) or to upgrade Red Hat certified Operators on [OpenShift](https://www.redhat.com/en/technologies/cloud-computing/openshift) generally follows the [standard upgrade scenario](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.md), but includes a number of special steps specific for these platforms.
 
 ## Considerations for using OpenShift 4.19
 
@@ -19,6 +19,8 @@ You can actually update the Operator via the [Operator Lifecycle Manager (OLM)](
 
 Login to your OLM installation and list installed Operators for your Namespace to see if there are upgradable items:
 
+*Image: image*
+
 Click the “Upgrade available” link to see upgrade details, then click “Preview InstallPlan” button, and finally “Approve” to upgrade the Operator.
 
 **Operator 1.14.0**
@@ -27,13 +29,13 @@ Click the “Upgrade available” link to see upgrade details, then click “Pre
 
    1. Find the initial Operator installation image with `kubectl get deploy` command:
 
-      ```
+      ```bash
       kubectl get deploy percona-xtradb-cluster-operator -o yaml
       ```
 
       Expected output
 
-      ```
+      ```text
       ...
       "initContainer" : {
         "image": "registry.connect.redhat.com/percona/percona-xtradb-cluster-operator@sha256:4edb5a53230e023bbe54c8e9e1154579668423fc3466415d5b04b8304a8e01d7"
@@ -43,7 +45,7 @@ Click the “Upgrade available” link to see upgrade details, then click “Pre
 
    1. [Apply a patch](https://kubernetes.io/docs/tasks/run-application/update-api-object-kubectl-patch/) to update the `initContainer.image` option of your cluster Custom Resource with this value. Supposing that your cluster name is `cluster1`, the command should look as follows:
 
-      ```
+      ```bash
       kubectl patch pxc cluster1 --type=merge --patch '{
           "spec": {
              "initContainer": { "image": "registry.connect.redhat.com/percona/percona-xtradb-cluster-operator@sha256:4edb5a53230e023bbe54c8e9e1154579668423fc3466415d5b04b8304a8e01d7" }
@@ -54,6 +56,8 @@ Click the “Upgrade available” link to see upgrade details, then click “Pre
 
    Login to your OLM installation and list installed Operators for your Namespace to see if there are upgradable items:
 
+   *Image: image*
+
    Click the “Upgrade available” link to see upgrade details, then click “Preview InstallPlan” button, and finally “Approve” to upgrade the Operator.
 
 **Operator 1.13.0 and older**
@@ -62,13 +66,13 @@ Click the “Upgrade available” link to see upgrade details, then click “Pre
 
    1. Find the initial Operator installation image with `kubectl get deploy` command:
 
-      ```
+      ```bash
       kubectl get deploy percona-xtradb-cluster-operator -o yaml
       ```
 
       Expected output
 
-      ```
+      ```text
       ...
       "initContainer" : {
         "image": "registry.connect.redhat.com/percona/percona-xtradb-cluster-operator@sha256:4edb5a53230e023bbe54c8e9e1154579668423fc3466415d5b04b8304a8e01d7"
@@ -78,7 +82,7 @@ Click the “Upgrade available” link to see upgrade details, then click “Pre
 
    1. [Apply a patch](https://kubernetes.io/docs/tasks/run-application/update-api-object-kubectl-patch/) to update the `initImage` option of your cluster Custom Resource with this value. Supposing that your cluster name is `cluster1`, the command should look as follows:
 
-      ```
+      ```bash
       kubectl patch pxc cluster1 --type=merge --patch '{
           "spec": {
              "initImage":"registry.connect.redhat.com/percona/percona-xtradb-cluster-operator@sha256:4edb5a53230e023bbe54c8e9e1154579668423fc3466415d5b04b8304a8e01d7"
@@ -89,6 +93,8 @@ Click the “Upgrade available” link to see upgrade details, then click “Pre
 
    Login to your OLM installation and list installed Operators for your Namespace to see if there are upgradable items:
 
+   *Image: image*
+
    Click the “Upgrade available” link to see upgrade details, then click “Preview InstallPlan” button, and finally “Approve” to upgrade the Operator.
 
 ### Update via the command-line interface
@@ -97,14 +103,14 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
 1. Check all clusters managed by the Operator to see if `initContainer.image` is set.
 
-   ```
+   ```text
    * If defined: skip the next step.
    * If undefined: proceed to step 2.
    ```
 
    1. Apply a patch to the clusters with undefined `initContainer.image` to define this image with the `docker.io` registry in the image path:
 
-      ```
+      ```bash
       kubectl patch pxc cluster1 --type=merge --patch '{
         "spec": {
           "initcontainer": {
@@ -118,14 +124,14 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
    1. Update the Operator deployment and specify the `docker.io` registry name in the image path:
 
-      ```
+      ```bash
       kubectl patch deployment percona-xtradb-cluster-operator \
       -p'{"spec":{"template":{"spec":{"containers":[{"name":"percona-xtradb-cluster-operator","image":"docker.io/percona/percona-xtradb-cluster-operator:1.20.0"}]}}}}'
       ```
 
    1. Update the Custom Resource version and the database cluster. Specify the `initContainer` image with the `docker.io` registry name in the path. Pay attention to the changed repositories for PXB and logcollector:
 
-      ```
+      ```bash
       kubectl patch pxc cluster1 --type=merge --patch '{
         "spec": {
           "crVersion": "1.20.0",
@@ -142,9 +148,9 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
 ## Upgrading Percona XtraDB Cluster
 
-1. Make sure that `spec.updateStrategy` option in the [Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html) is set to `SmartUpdate`, `spec.upgradeOptions.apply` option is set to `Never` or `Disabled` (this means that the Operator will not carry on upgrades automatically).
+1. Make sure that `spec.updateStrategy` option in the [Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md) is set to `SmartUpdate`, `spec.upgradeOptions.apply` option is set to `Never` or `Disabled` (this means that the Operator will not carry on upgrades automatically).
 
-   ```
+   ```yaml
    ...
    spec:
      updateStrategy: SmartUpdate
@@ -155,13 +161,13 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
 1. Find the **new** initial Operator installation image name (it had changed during the Operator upgrade) and other image names for the components of your cluster with the `kubectl get deploy` command:
 
-   ```
+   ```bash
    kubectl get deploy percona-xtradb-cluster-operator -o yaml
    ```
 
    Expected output
 
-   ```
+   ```text
    ...
    "initContainer" : {
      "image": "registry.connect.redhat.com/percona/percona-xtradb-cluster-operator@sha256:e8c0237ace948653d8f3e297ec67276f23f4f7fb4f8018f97f246b65604d49e6"
@@ -204,7 +210,7 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
    **Operator 1.14.0 or newer**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
        "spec": {
           "crVersion":"1.20.0",
@@ -220,7 +226,7 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
    **Operator 1.13.0 or older**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
        "spec": {
           "crVersion":"1.13.0",
@@ -240,7 +246,7 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
    **Operator 1.14.0 or newer**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
        "spec": {
           "crVersion":"1.20.0",
@@ -255,7 +261,7 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
    **Operator 1.13.0 or older**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
        "spec": {
           "crVersion":"1.13.0",
@@ -270,6 +276,6 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
 1. The deployment rollout will be automatically triggered by the applied patch. You can track the rollout process in real time with the `kubectl rollout status` command with the name of your cluster:
 
-   ```
+   ```text
    $ kubectl rollout status sts cluster1-pxc
    ```

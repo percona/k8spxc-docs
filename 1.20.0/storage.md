@@ -16,14 +16,14 @@ A [hostPath volume](https://kubernetes.io/docs/concepts/storage/volumes/#hostpat
 
 The `volumeSpec.hostPath` subsection in the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/cr.yaml) file may include `path` and `type` keys to set the node’s filesystem object path and to specify whether it is a file, a directory, or something else (e.g. a socket):
 
-```
+```text
 volumeSpec:
   hostPath:
     path: /data
     type: Directory
 ```
 
-Please note, that hostPath directory is not created automatically! It should be [created manually on the node’s filesystem](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/faq.html#how-can-i-create-a-directory-on-the-node-to-use-it-as-a-local-storage). Also, it should have the attributives (access permissions, ownership, SELinux security context) which would allow Pod to access the correspondent filesystem objects according to [pxc.containerSecurityContext](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxccontainersecuritycontext) and [pxc.podSecurityContext](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcpodsecuritycontext).
+Please note, that hostPath directory is not created automatically! It should be [created manually on the node’s filesystem](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/faq.md#how-can-i-create-a-directory-on-the-node-to-use-it-as-a-local-storage). Also, it should have the attributives (access permissions, ownership, SELinux security context) which would allow Pod to access the correspondent filesystem objects according to [pxc.containerSecurityContext](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxccontainersecuritycontext) and [pxc.podSecurityContext](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcpodsecuritycontext).
 
 `hostPath` is useful when you are able to perform manual actions during the first run and have strong need in improved disk performance. Also, please consider using tolerations to avoid cluster migration to different hardware in case of a reboot or a hardware failure.
 
@@ -39,7 +39,7 @@ Using it involves the following steps.
 
 1. Define a new [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/storage-classes/) with OpenEBS with the YAML file (e. g. `local-hostpath.yaml`) as follows:
 
-   ```
+   ```yaml
    apiVersion: storage.k8s.io/v1
    kind: StorageClass
    metadata:
@@ -62,7 +62,7 @@ Using it involves the following steps.
 
 1. Now you can deploy the Operator and Percona XtraDB Cluster using this StorageClass in `deploy/cr.yaml`:
 
-   ```
+   ```yaml
    ...
    volumeSpec:
      persistentVolumeClaim:

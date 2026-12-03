@@ -129,7 +129,7 @@ You can set environment variables in the following ways:">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md"></head>
   
   
     
@@ -139,7 +139,7 @@ You can set environment variables in the following ways:">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7083,7 +7083,7 @@ You can set environment variables in the following ways:</p>
 </table>
 <p>When set to <code>"true"</code>, the Operator outputs logs in structured JSON format, which is useful for log aggregation systems. When set to <code>"false"</code> (default), logs are in plain text format.</p>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LOG_STRUCTURED</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
 </code></pre></div>
@@ -7113,7 +7113,7 @@ You can set environment variables in the following ways:</p>
 <li><code>"ERROR"</code> - Error messages only</li>
 </ul>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LOG_LEVEL</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"DEBUG"</span>
 </code></pre></div>
@@ -7141,7 +7141,7 @@ You can set environment variables in the following ways:</p>
 <li>If not set, the Operator watches only its own namespace</li>
 </ul>
 <p><strong>Example configuration for cluster-wide mode:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WATCH_NAMESPACE</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"pxc,pxc-dev,pxc-prod"</span>
 </code></pre></div>
@@ -7166,7 +7166,7 @@ You can set environment variables in the following ways:</p>
 </table>
 <p>When set to <code>"true"</code>, the Operator does not send anonymous telemetry data to Percona.</p>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DISABLE_TELEMETRY</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
 </code></pre></div>
@@ -7203,7 +7203,7 @@ You can set environment variables in the following ways:</p>
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S3_WORKERS_LIMIT</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"20"</span>
 </code></pre></div>
@@ -7228,7 +7228,7 @@ You can set environment variables in the following ways:</p>
 <p>This variable limits how many Custom Resources the Operator reconciles simultaneously. Increasing this value can improve performance in environments with many clusters, but may also increase resource usage.</p>
 <p>Read more about concurrent reconciling in <a href="reconciliation-concurrency.html">Configure concurrency for a cluster reconciliation</a> chapter.</p>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MAX_CONCURRENT_RECONCILES</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"3"</span>
 </code></pre></div>
@@ -7262,7 +7262,7 @@ You can set environment variables in the following ways:</p>
 </ul>
 <p><strong>Example configuration:</strong></p>
 <p>Set the <code>PXCO_FEATURE_GATES</code> environment variable in the Operator Deployment:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PXCO_FEATURE_GATES</span>
 <span class="w">   </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"XtrabackupSidecar=true"</span>
 </code></pre></div>
@@ -7296,7 +7296,7 @@ You can set environment variables in the following ways:</p>
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PXCO_LEADER_ELECTION_ENABLED</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
 </code></pre></div>
@@ -7319,7 +7319,7 @@ You can set environment variables in the following ways:</p>
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PXCO_LEADER_ELECTION_NAME</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"my-custom-lease"</span>
 </code></pre></div>
@@ -7342,7 +7342,7 @@ You can set environment variables in the following ways:</p>
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PXCO_LEADER_ELECTION_LEASE_DURATION</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"60s"</span>
 </code></pre></div>
@@ -7365,7 +7365,7 @@ You can set environment variables in the following ways:</p>
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PXCO_LEADER_ELECTION_RENEW_DEADLINE</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"30s"</span>
 </code></pre></div>
@@ -7388,7 +7388,7 @@ You can set environment variables in the following ways:</p>
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PXCO_LEADER_ELECTION_RETRY_PERIOD</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"10s"</span>
 </code></pre></div>
@@ -7406,12 +7406,12 @@ You can set environment variables in the following ways:</p>
 <ol>
 <li>
 <p>Get the current environment variables:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.template.spec.containers[?(@.name=="percona-xtradb-cluster-operator")].env}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.template.spec.containers[?(@.name=="percona-xtradb-cluster-operator")].env}'</span>
 </code></pre></div>
 </li>
 <li>
 <p>Edit the output to add or update your variable (e.g., <code>S3_WORKERS_LIMIT</code>), then use the full list in your patch:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="s1">'{"spec":{"template":{"spec":{"containers":[{"name":"percona-xtradb-cluster-operator","env":[</span>
 <span class="s1">    {"name":"POD_NAME","valueFrom":{"fieldRef":{"fieldPath":"metadata.name"}}},</span>
 <span class="s1">    {"name":"OPERATOR_NAME","value":"percona-xtradb-cluster-operator"},</span>
@@ -7422,7 +7422,7 @@ You can set environment variables in the following ways:</p>
 </ol>
 <h4 id="using-kubectl-edit">Using kubectl edit<a data-markdown-ignore class="headerlink" href="#using-kubectl-edit" title="Permanent link">¶</a></h4>
 <p>You can also edit the Deployment directly:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>edit<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>edit<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator
 </code></pre></div>
 <p>Then modify the <code>env</code> section in the container specification.</p>
 <h4 id="using-helm">Using Helm<a data-markdown-ignore class="headerlink" href="#using-helm" title="Permanent link">¶</a></h4>

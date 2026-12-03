@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6749,7 +6749,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>This document describes how to update the internal certificates. Use the same steps to update external certificates. Read more about internal and external certificates in the <a href="TLS.html">About TLS</a> section.</p>
 <h2 id="before-you-start">Before you start<a data-markdown-ignore class="headerlink" href="#before-you-start" title="Permanent link">¶</a></h2>
 <p>Export the namespace where your cluster is deployed as an environment variable:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;my-namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;my-namespace&gt;
 </code></pre></div>
 <h2 id="check-your-certificates-for-expiration">Check your certificates for expiration<a data-markdown-ignore class="headerlink" href="#check-your-certificates-for-expiration" title="Permanent link">¶</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">With cert-manager</label><label for="__tabbed_1_2">Operator-generated or manual TLS certificates</label></div>
@@ -6760,11 +6760,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>Check the necessary secrets names (<code>cluster1-ssl</code> and
     <code>cluster1-ssl-internal</code> by default):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>certificate<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>certificate<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                    READY   SECRET                  AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                    READY   SECRET                  AGE
 cluster1-ca-cert        True    cluster1-ca-cert        49m
 cluster1-ssl            True    cluster1-ssl            49m
 cluster1-ssl-internal   True    cluster1-ssl-internal   49m
@@ -6773,11 +6773,11 @@ cluster1-ssl-internal   True    cluster1-ssl-internal   49m
 </li>
 <li>
 <p>Optionally you can also check that the certificates issuer is up and running:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>issuer<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>issuer<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                     READY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                     READY   AGE
 cluster1-pxc-ca-issuer   True    49m
 cluster1-pxc-issuer      True    49m
 </code></pre></div>
@@ -6786,14 +6786,14 @@ cluster1-pxc-issuer      True    49m
 <li>
 <p>Use the following command to find out the certificates validity dates,
 substituting Secret names if necessary:</p>
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">{</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>get<span class="w"> </span>secret/cluster1-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt'</span><span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-inform<span class="w"> </span>pem<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"Not Before|Not After"</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>get<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-inform<span class="w"> </span>pem<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"Not Before|Not After"</span>
 <span class="w">  </span><span class="o">}</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>notBefore=Nov  7 10:54:00 2025 GMT
+<div class="language-text no-copy highlight"><pre><span></span><code>notBefore=Nov  7 10:54:00 2025 GMT
 notAfter=Nov  7 10:54:00 2026 GMT
 </code></pre></div>
 </details>
@@ -6805,26 +6805,26 @@ notAfter=Nov  7 10:54:00 2026 GMT
 <ol>
 <li>
 <p>List Secrets in your namespace and note the names used for external and internal TLS. By default these are <code>cluster1-ssl</code> and <code>cluster1-ssl-internal</code>. Otherwise the Secret names match the values of the <code>sslSecretName</code> and <code>sslInternalSecretName</code> options in your cluster Custom Resource.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Optionally, confirm that both TLS Secrets exist and are of type <code>kubernetes.io/tls</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,TYPE:.type<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'NAME|ssl'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,TYPE:.type<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'NAME|ssl'</span>
 </code></pre></div>
 <p>Adjust the filter or Secret names to match your cluster.</p>
 </li>
 <li>
 <p>Use the following command to find out the certificates validity dates,
 substituting Secret names if necessary:</p>
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">{</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>get<span class="w"> </span>secret/cluster1-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-inform<span class="w"> </span>pem<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"Not Before|Not After"</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>get<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-inform<span class="w"> </span>pem<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"Not Before|Not After"</span>
 <span class="o">}</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Not Before=Nov  7 10:44:00 2025 GMT
+<div class="language-text no-copy highlight"><pre><span></span><code>Not Before=Nov  7 10:44:00 2025 GMT
 Not After=Nov  7 10:44:00 2026 GMT
 Not Before=Nov  7 10:54:00 2025 GMT
 Not After=Nov  7 10:54:00 2026 GMT
@@ -6854,7 +6854,7 @@ Not After=Nov  7 10:54:00 2026 GMT
 <p>The Operator automatically detects Secrets only if their names end with <code>-new</code>. Any Secret that does not have <code>-new</code> at the end of its name will be ignored and will <strong>not</strong> trigger a certificate update.  </p>
 <p>For example, if the existing Secret name is <code>cluster1-ssl-internal</code>, the new Secret name is <code>cluster1-ssl-internal-new</code>. </p>
 <p>In the following command:</p>
-<div class="highlight"><pre><span></span><code>* `ca.pem` is added to the Secret as `ca.crt`
+<div class="language-text highlight"><pre><span></span><code>* `ca.pem` is added to the Secret as `ca.crt`
 * `server.pem` is added to the Secret as `tls.crt`
 * `server-key.pem` is added to the Secret as `tls.key`
 
@@ -6885,7 +6885,7 @@ kubectl -n $NAMESPACE create secret generic cluster1-ssl-internal-new \
 </li>
 <li>
 <p>If cert-manager is used, delete issuer and TLS certificates:</p>
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">{</span>
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>issuer/cluster1-pxc-ca
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>certificate/cluster1-ssl<span class="w"> </span>certificate/cluster1-ssl-internal
 <span class="w">  </span><span class="o">}</span>
@@ -6893,7 +6893,7 @@ kubectl -n $NAMESPACE create secret generic cluster1-ssl-internal-new \
 </li>
 <li>
 <p>Delete Secrets to force the SSL reconciliation:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>delete<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>secret/cluster1-ssl-internal
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>delete<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>secret/cluster1-ssl-internal
 </code></pre></div>
 </li>
 <li>

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-insert.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-insert.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-insert.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6637,19 +6637,19 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Let’s create a separate database for our experiments:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">mydb</span><span class="p">;</span>
+<div class="language-mysql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">mydb</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="n">mydb</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>Query OK, 1 row affected (0.01 sec)
+<div class="language-text highlight"><pre><span></span><code>Query OK, 1 row affected (0.01 sec)
 Database changed
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Now let’s create a table which we will later fill with some sample data: </p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">extraordinary_gentlemen</span><span class="w"> </span><span class="p">(</span>
+<div class="language-mysql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">extraordinary_gentlemen</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="no">NULL</span><span class="w"> </span><span class="k">AUTO_INCREMENT</span><span class="p">,</span>
 <span class="w">    </span><span class="k">name</span><span class="w"> </span><span class="kt">varchar</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="no">NULL</span><span class="p">,</span>
 <span class="w">    </span><span class="n">occupation</span><span class="w"> </span><span class="kt">varchar</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span>
@@ -6658,13 +6658,13 @@ Database changed
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>Query OK, 0 rows affected (0.04 sec)
+<div class="language-text highlight"><pre><span></span><code>Query OK, 0 rows affected (0.04 sec)
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Adding data to the newly created table will look as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">extraordinary_gentlemen</span><span class="w"> </span><span class="p">(</span><span class="k">name</span><span class="p">,</span><span class="w"> </span><span class="n">occupation</span><span class="p">)</span>
+<div class="language-mysql highlight"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">extraordinary_gentlemen</span><span class="w"> </span><span class="p">(</span><span class="k">name</span><span class="p">,</span><span class="w"> </span><span class="n">occupation</span><span class="p">)</span>
 <span class="w">  </span><span class="k">VALUES</span>
 <span class="w">  </span><span class="p">(</span><span class="s2">"Allan Quartermain"</span><span class="p">,</span><span class="s2">"hunter"</span><span class="p">),</span>
 <span class="w">  </span><span class="p">(</span><span class="s2">"Nemo"</span><span class="p">,</span><span class="s2">"fish"</span><span class="p">),</span>
@@ -6673,19 +6673,19 @@ Database changed
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>Query OK, 4 rows affected (0.01 sec)
+<div class="language-text highlight"><pre><span></span><code>Query OK, 4 rows affected (0.01 sec)
 Records: 4  Duplicates: 0  Warnings: 0
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Query the collection to verify the data insertion</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<div class="language-mysql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
 <span class="k">FROM</span><span class="w"> </span><span class="n">extraordinary_gentlemen</span><span class="p">;</span>
 </code></pre></div>
 <details class="example" open="open">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>+----+-------------------+----------------------+
+<div class="language-text highlight"><pre><span></span><code>+----+-------------------+----------------------+
 | id | name              | occupation           |
 +----+-------------------+----------------------+
 |  1 | Allan Quartermain | hunter               |
@@ -6698,13 +6698,13 @@ Records: 4  Duplicates: 0  Warnings: 0
 </li>
 <li>
 <p>Updating data in the database would be not much more difficult:</p>
-<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w">  </span><span class="n">extraordinary_gentlemen</span>
+<div class="language-mysql highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w">  </span><span class="n">extraordinary_gentlemen</span>
 <span class="w">   </span><span class="k">SET</span><span class="w"> </span><span class="n">occupation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"submariner"</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="k">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Nemo"</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>Query OK, 1 row affected (0.00 sec)
+<div class="language-text highlight"><pre><span></span><code>Query OK, 1 row affected (0.00 sec)
 Rows matched: 1  Changed: 1  Warnings: 0
 </code></pre></div>
 </details>
@@ -6712,12 +6712,12 @@ Rows matched: 1  Changed: 1  Warnings: 0
 <li>
 <p>Now if you repeat the SQL statement from step 4, you will see the changes
     take effect:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<div class="language-mysql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
 <span class="k">FROM</span><span class="w"> </span><span class="n">extraordinary_gentlemen</span><span class="p">;</span>
 </code></pre></div>
 <details class="example" open="open">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>+----+-------------------+----------------------+
+<div class="language-text highlight"><pre><span></span><code>+----+-------------------+----------------------+
 | id | name              | occupation           |
 +----+-------------------+----------------------+
 |  1 | Allan Quartermain | hunter               |

@@ -8,23 +8,23 @@ March 4, 2024
 
 - **Installation**
 
-[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 ### Quickstart guide
 
-Within this release, a [Quickstart guide](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/quickstart.html) was added to the Operator docs, that’ll set you up and running in no time! Taking a look at this guide you’ll be guided step by step through quick installing (multiple options), connecting to the database, inserting data, making a backup, and even integrating with Percona Monitoring and Management (PMM) to monitor your cluster.
+Within this release, a [Quickstart guide](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/quickstart.md) was added to the Operator docs, that’ll set you up and running in no time! Taking a look at this guide you’ll be guided step by step through quick installing (multiple options), connecting to the database, inserting data, making a backup, and even integrating with Percona Monitoring and Management (PMM) to monitor your cluster.
 
 ### Automated volume resizing
 
-Kubernetes supports the Persistent Volume expansion as a stable feature since v1.24. Using it with the Operator previously involved manual operations. Now this is automated, and users can resize their PVCs [by just changing the value](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html#scale-storage) of the `resources.requests.storage` option in the PerconaXtraDBCluster custom resource. This feature is in a technical preview stage and is not recommended for production environments.
+Kubernetes supports the Persistent Volume expansion as a stable feature since v1.24. Using it with the Operator previously involved manual operations. Now this is automated, and users can resize their PVCs [by just changing the value](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md#scale-storage) of the `resources.requests.storage` option in the PerconaXtraDBCluster custom resource. This feature is in a technical preview stage and is not recommended for production environments.
 
 *Update from November 24, 2025* Though the Operator automates the storage resizing, the users must still trigger the process by modifying the Custom Resource and applying the new configuration.
 
 ## New Features
 
-- [K8SPXC-1298](https://jira.percona.com/browse/K8SPXC-1298): Custom [prefix](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.html) for Percona Monitoring and Management (PMM) allows using one PMM Server to monitor multiple databases even if they have identical cluster names
+- [K8SPXC-1298](https://jira.percona.com/browse/K8SPXC-1298): Custom [prefix](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md) for Percona Monitoring and Management (PMM) allows using one PMM Server to monitor multiple databases even if they have identical cluster names
 - [K8SPXC-1334](https://jira.percona.com/browse/K8SPXC-1334): The new `lifecycle.postStart` and `lifecycle.preStop` Custom Resource options allow configuring [postStart and preStop hooks](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) for ProxySQL and HAProxy Pods
 - [K8SPXC-1341](https://jira.percona.com/browse/K8SPXC-1341): It is now possible to resize Persistent Volume Claims by patching the PerconaXtraDBCluster custom resource. Change `persistentVolumeClaim.resources.requests.storage` and let the Operator do the scaling
 
@@ -32,7 +32,7 @@ Kubernetes supports the Persistent Volume expansion as a stable feature since v1
 
 - [K8SPXC-1313](https://jira.percona.com/browse/K8SPXC-1313): The `kubectl get pxc-backup` command now shows Latest restorable time to make it easier to pick a point-in-time recovery target
 - [K8SPXC-1237](https://jira.percona.com/browse/K8SPXC-1237): The Operator now checks if the needed Secrets exist and connects to the storage to check the existence of a backup before starting the restore process
-- [K8SPXC-1079](https://jira.percona.com/browse/K8SPXC-1079): Standardize cluster and components service [exposure](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.html) to have unification of the expose configuration across all Percona Operators
+- [K8SPXC-1079](https://jira.percona.com/browse/K8SPXC-1079): Standardize cluster and components service [exposure](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md) to have unification of the expose configuration across all Percona Operators
 - [K8SPXC-1147](https://jira.percona.com/browse/K8SPXC-1147): Improve log messages by printing the `Last_IO_Error` for a replication channel if it’s not empty
 - [K8SPXC-1151](https://jira.percona.com/browse/K8SPXC-1151): The `kubectl get pxc-restore` command now shows the “Starting cluster” status to indicate that the point-in-time recovery process is finished
 - [K8SPXC-1230](https://jira.percona.com/browse/K8SPXC-1230): Add Labels for all Kubernetes objects created by Operator (backups/restores, Secrets, Volumes, etc.) to make them clearly distinguishable
@@ -43,7 +43,7 @@ Kubernetes supports the Persistent Volume expansion as a stable feature since v1
 - [K8SPXC-345](https://jira.percona.com/browse/K8SPXC-345): The new `topologySpreadConstraints` Custom Resource option allows to use [Pod Topology Spread Constraints](https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/#spread-constraints-for-pods) to achieve even distribution of Pods across the Kubernetes cluster
 - [K8SPXC-927](https://jira.percona.com/browse/K8SPXC-927): The new `serviceLabel` and `serviceAnnotation` Custom Resource options allow setting Service Labels and Annotations for XtraDB Cluster Pods
 - [K8SPXC-1340](https://jira.percona.com/browse/K8SPXC-1340): The new Custom Resource option allows setting custom containerSecurityContext for PMM containers (thanks Marko Weiß for report)
-- [K8SPXC-1254](https://jira.percona.com/browse/K8SPXC-1254): Upgrade instructions for Percona XtraDB Cluster in multi-namespace (cluster-wide) mode [were added to documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html#upgrading-the-operator-in-cluster-wide-mode)
+- [K8SPXC-1254](https://jira.percona.com/browse/K8SPXC-1254): Upgrade instructions for Percona XtraDB Cluster in multi-namespace (cluster-wide) mode [were added to documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md#upgrading-the-operator-in-cluster-wide-mode)
 - [K8SPXC-1276](https://jira.percona.com/browse/K8SPXC-1276) and [K8SPXC-1277](https://jira.percona.com/browse/K8SPXC-1277): HAProxy log format was changed to JSON with additional information such as timestamps to simplify troubleshooting
 
 ## Bugs Fixed

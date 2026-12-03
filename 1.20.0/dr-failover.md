@@ -10,7 +10,7 @@ Before you promote `cluster2`, confirm it applied everything `cluster1` sent it,
 
 1. Check the replication status on `cluster2`:
 
-   ```
+   ```text
    mysql> SHOW REPLICA STATUS\G
    ```
 
@@ -18,7 +18,7 @@ Before you promote `cluster2`, confirm it applied everything `cluster1` sent it,
 
 1. Check the Galera status on every node of `cluster2`, not just one:
 
-   ```
+   ```text
    mysql> SHOW STATUS LIKE 'wsrep_cluster_status';
    mysql> SHOW STATUS LIKE 'wsrep_local_state_comment';
    mysql> SHOW STATUS LIKE 'wsrep_ready';
@@ -43,7 +43,7 @@ Before you promote `cluster2`, confirm it applied everything `cluster1` sent it,
 
    Run the following command to apply a patch configuration to `cluster2`.
 
-   ```
+   ```bash
    kubectl patch pxc cluster2 -n <namespace> --type=merge --patch '{
      "spec": {
        "pxc": {
@@ -65,7 +65,7 @@ Confirm that `cluster2` is genuinely serving as the primary before you do anythi
 
 Check the Galera status on every node of `cluster2`, not just one:
 
-```
+```text
 mysql> SHOW STATUS LIKE 'wsrep_cluster_status';
 mysql> SHOW STATUS LIKE 'wsrep_local_state_comment';
 mysql> SHOW STATUS LIKE 'wsrep_ready';
@@ -81,7 +81,7 @@ Look for the following on every node:
 
 Then confirm that a write succeeds through the client-facing endpoint your application uses, not a direct connection to a single Pod:
 
-```
+```text
 mysql> INSERT INTO <your_table> VALUES (...);
 ```
 
@@ -91,4 +91,4 @@ Important
 
 Do this step only after you confirmed that the new primary is successfully promoted and correctly serves the write requests.
 
-While the old primary site is unavailable, `cluster1` no longer has up-to-date data. Once you’ve confirmed `cluster2` is serving writes correctly, you can delete it. Refer to the [Delete the database cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/delete.html#delete-the-database-cluster) tutorial for the steps how to do it.
+While the old primary site is unavailable, `cluster1` no longer has up-to-date data. Once you’ve confirmed `cluster2` is serving writes correctly, you can delete it. Refer to the [Delete the database cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/delete.md#delete-the-database-cluster) tutorial for the steps how to do it.

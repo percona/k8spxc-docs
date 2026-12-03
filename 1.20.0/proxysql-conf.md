@@ -2,7 +2,7 @@
 
 # Configuring load balancing with ProxySQL
 
-This page describes how to configure and customize ProxySQL for your Percona XtraDB Cluster, including the advanced scheduler feature. For information about choosing between HAProxy and ProxySQL, see [Configure load balancing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.html).
+This page describes how to configure and customize ProxySQL for your Percona XtraDB Cluster, including the advanced scheduler feature. For information about choosing between HAProxy and ProxySQL, see [Configure load balancing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.md).
 
 ## `cluster1-proxysql` service
 
@@ -12,15 +12,15 @@ The `cluster1-proxysql` service listens on the following ports:
 - `33062` is the port to connect to the MySQL Administrative Interface
 - `6070` is the port to connect to the built-in Prometheus exporter to gather ProxySQL statistics and manage the ProxySQL observability stack
 
-The `cluster1-proxysql` service uses the first Percona XtraDB Cluster member (`cluster1-pxc-0` by default) as the writer. Use the [proxysql.expose.enabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#proxysqlexposeenabled) Custom Resource option to enable or disable this service.
+The `cluster1-proxysql` service uses the first Percona XtraDB Cluster member (`cluster1-pxc-0` by default) as the writer. Use the [proxysql.expose.enabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#proxysqlexposeenabled) Custom Resource option to enable or disable this service.
 
 ### Headless ProxySQL service
 
 You may want to configure the ProxySQL service as a [headless Service](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services) . For example, if you have applications that need direct DNS access to individual ProxySQL pods, such as when running in a multi-tenant setup or when handling advanced networking scenarios.
 
-To enable a headless ProxySQL service, add the `percona.com/headless-service: true` [annotation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.html) in the `proxysql.expose.annotations` key of the `deploy/cr.yaml` file. Note that this annotation takes effect only at service creation time, so you need to set it when first creating the cluster.
+To enable a headless ProxySQL service, add the `percona.com/headless-service: true` [annotation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.md) in the `proxysql.expose.annotations` key of the `deploy/cr.yaml` file. Note that this annotation takes effect only at service creation time, so you need to set it when first creating the cluster.
 
-```
+```yaml
 spec:
   proxysql:
     expose:
@@ -50,7 +50,7 @@ Add options from the [proxysql.cnf](https://proxysql.com/documentation/configuri
 
 Here is an example:
 
-```
+```yaml
 ...
 proxysql:
   enabled: true
@@ -122,7 +122,7 @@ Here’s the example configuration.
 
 1. Create a `proxysql.cnf` configuration file:
 
-   ```
+   ```text
    datadir="/var/lib/proxysql"
 
    admin_variables =
@@ -180,19 +180,19 @@ Here’s the example configuration.
 
 1. Find your cluster name:
 
-   ```
+   ```bash
    kubectl get pxc
    ```
 
 1. Create the ConfigMap using the cluster name with the `-proxysql` suffix:
 
-   ```
+   ```bash
    kubectl create configmap cluster1-proxysql --from-file=proxysql.cnf
    ```
 
 1. Verify the ConfigMap:
 
-   ```
+   ```bash
    kubectl describe configmaps cluster1-proxysql
    ```
 
@@ -204,13 +204,13 @@ The Secret name must be composed of your cluster name and the `proxysql` suffix.
 
 1. Find your cluster name:
 
-   ```
+   ```bash
    kubectl get pxc
    ```
 
 1. Create a `proxysql.cnf` configuration file with your options:
 
-   ```
+   ```text
    datadir="/var/lib/proxysql"
 
    admin_variables =
@@ -270,19 +270,19 @@ The Secret name must be composed of your cluster name and the `proxysql` suffix.
 
    **in Linux**
 
-   ```
+   ```bash
    cat proxysql.cnf | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    cat proxysql.cnf | base64
    ```
 
 1. Create a Secret object with a name composed of your cluster name and the `proxysql` suffix. Put the Base64-encoded configuration in the `data` section under the `proxysql.cnf` key. Example `deploy/my-proxysql-secret.yaml`:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -315,7 +315,7 @@ The Secret name must be composed of your cluster name and the `proxysql` suffix.
 
 1. Apply the Secret:
 
-   ```
+   ```bash
    kubectl create -f deploy/my-proxysql-secret.yaml
    ```
 
@@ -327,13 +327,13 @@ Use the [ProxySQL admin interface](https://www.percona.com/blog/2017/06/07/proxy
 
 1. Find the ProxySQL Pod name:
 
-   ```
+   ```bash
    kubectl get pods
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME                                              READY   STATUS    
    RESTARTS   AGE
    cluster1-pxc-node-0                               1/1     Running
@@ -350,13 +350,13 @@ Use the [ProxySQL admin interface](https://www.percona.com/blog/2017/06/07/proxy
 
 1. Get the admin password:
 
-   ```
+   ```bash
    kubectl get secrets $(kubectl get pxc -o jsonpath='{.items[].spec.secretsName}') -o template='{{ .data.proxyadmin | base64decode }}'
    ```
 
 1. Connect to ProxySQL. Replace `cluster1-proxysql-0` with your Pod name and `admin_password` with the retrieved password:
 
-   ```
+   ```bash
    kubectl exec -it cluster1-proxysql-0 -- mysql -h127.0.0.1 -P6032 -uproxyadmin -padmin_password
    ```
 
@@ -384,7 +384,7 @@ The scheduler is disabled by default to maintain backward compatibility. You can
 
 1. Edit the `deploy/cr.yaml` file and add the scheduler configuration:
 
-   ```
+   ```yaml
    proxysql:
      enabled: true
      size: 3
@@ -395,7 +395,7 @@ The scheduler is disabled by default to maintain backward compatibility. You can
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -408,7 +408,7 @@ To verify that ProxySQL is properly balancing read traffic across your Percona X
 
 Replace the `<user>` and `<password>` placeholders with the valid credentials of a MySQL user that has permissions to connect through ProxySQL and can execute simple `SELECT` statements on the cluster.
 
-```
+```bash
 for i in $(seq 100); do 
     kubectl exec -i cluster1-pxc-0 -c pxc -- mysql -u<user> -p<password> \
       --host cluster1-proxysql -Ne "SELECT VARIABLE_VALUE FROM \
@@ -434,7 +434,7 @@ When the scheduler is enabled, ProxySQL clustering is disabled. Each ProxySQL in
 
 By default, the ProxySQL scheduler distributes read requests evenly across all your cluster nodes. You can exclude the primary from processing reads and reserve it only for accepting write requests by setting the `writerIsAlsoReader` option to `false`.
 
-You can additionally fine-tune the scheduler’s behavior for your workload and deployment scenario. See the [Custom resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#proxysqlschedulerenabled) reference for a complete list of available options.
+You can additionally fine-tune the scheduler’s behavior for your workload and deployment scenario. See the [Custom resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#proxysqlschedulerenabled) reference for a complete list of available options.
 
 ### Disabling the scheduler
 
@@ -442,7 +442,7 @@ If you need to disable the scheduler after it has been enabled, be aware of the 
 
 - **Hostgroup leftovers**: After disabling the scheduler, ProxySQL pod-0 may retain 80XX hostgroups in the `runtime_mysql_servers` table. Restart the Pod to clear these leftovers.
 
-  ```
+  ```bash
   kubectl delete pod <proxysql-pod-name> -n <namespace>
   ```
 

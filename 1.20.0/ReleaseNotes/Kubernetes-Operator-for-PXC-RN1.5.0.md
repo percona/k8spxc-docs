@@ -8,7 +8,7 @@
 
 - **Installation**
 
-  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## New Features
 
@@ -21,8 +21,8 @@
 ## Improvements
 
 - [K8SPXC-290](https://jira.percona.com/browse/K8SPXC-290): Extend usable backup schedule syntax to include lists of values
-- [K8SPXC-309](https://jira.percona.com/browse/K8SPXC-309): Quickstart Guide on Google Kubernetes Engine (GKE) - [link](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/gke.html)
-- [K8SPXC-288](https://jira.percona.com/browse/K8SPXC-288): Quickstart Guide on Amazon Elastic Kubernetes Service (EKS) - [link](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.html)
+- [K8SPXC-309](https://jira.percona.com/browse/K8SPXC-309): Quickstart Guide on Google Kubernetes Engine (GKE) - [link](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/gke.md)
+- [K8SPXC-288](https://jira.percona.com/browse/K8SPXC-288): Quickstart Guide on Amazon Elastic Kubernetes Service (EKS) - [link](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md)
 - [K8SPXC-280](https://jira.percona.com/browse/K8SPXC-280): Support XtraBackup compression
 - [K8SPXC-279](https://jira.percona.com/browse/K8SPXC-279): Use SYSTEM_USER privilege for system users on PXC 8.0
 - [K8SPXC-277](https://jira.percona.com/browse/K8SPXC-277): Install GDB in PXC images

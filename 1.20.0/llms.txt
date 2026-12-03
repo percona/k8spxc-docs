@@ -1,189 +1,189 @@
-# Percona Operator for MySQL based on Percona XtraDB Cluster
+# Percona Operator for MySQL based on Percona XtraDB Cluster 1.20.0
 
-> Documentation
+> Percona Operator for MySQL based on Percona XtraDB Cluster, a Kubernetes operator that automates deployment, scaling, backups, upgrades and monitoring of highly available MySQL clusters
 
 Each page below is also available as markdown. For the documentation of all Percona products, see https://docs.percona.com/llms.txt.
 
 ## Overview
 
-- [Welcome](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/index.md)
-- [Get help from Percona](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/get-help.md)
+- [Welcome](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/index.md): The Percona Operator for MySQL is a Kubernetes-native solution designed to simplify the deployment, management, and scaling of MySQL clusters built on Percona XtraDB Cluster (PXC). The Operator…
+- [Get help from Percona](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/get-help.md): Our documentation guides are packed with information, but they can’t cover everything you need to know about Percona Operator for MySQL Based on Percona XtraDB Cluster. They also won’t cover every…
 
 ## About
 
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture.md)
-- [Who owns what](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-responsibilities.md)
-- [Operator responsibilities by area](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator-boundaries.md)
-- [How the Operator reacts to changes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-reconciliation.md)
-- [Key workflows](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-workflows.md)
-- [Health checks and probes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-probes.md)
-- [Comparison with other solutions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/compare.md)
+- [Design and architecture: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture.md): This section explains how Percona Operator for MySQL based on Percona XtraDB Cluster is built: what runs in your Kubernetes cluster, which component is responsible for what, and how the pieces…
+- [Design and architecture: Who owns what](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-responsibilities.md): When something happens in the cluster, the question is which layer reacts: the Operator, Percona XtraDB Cluster (Galera), Kubernetes, or you. This page answers it at a glance. For the detail of what…
+- [Design and architecture: Operator responsibilities by area](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator-boundaries.md): For each area, this page lists what the Operator does, what you still do, and which manual actions can damage a running cluster. For the layers, the events that trigger each one, and a table of all…
+- [Design and architecture: How the Operator reacts to changes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-reconciliation.md): This page explains what the Operator does after you change the Custom Resource: when it acts, in which order, which changes restart Pods, and what the cluster status tells you while the change is…
+- [Design and architecture: Key workflows](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-workflows.md): This page describes the main workflows of the Operator step by step: how client traffic reaches the database and fails over, how backups, point-in-time recovery and restores work, and how the cluster…
+- [Design and architecture: Health checks and probes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-probes.md): Kubernetes decides whether a container is healthy by running probes: small checks it runs on a schedule. It acts on the results without asking the Operator or Galera:
+- [Comparison with other solutions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/compare.md): There are multiple ways to deploy and manage MySQL in Kubernetes. Here we will focus on comparing the following open source solutions:
 
 ## Quickstart guides
 
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/quickstart.md)
-- [Install with Helm](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.md)
-- [Install with kubectl](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.md)
-- [2. Connect to the database](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md)
-- [3. Insert data](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-insert.md)
-- [4. Make a backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backup-tutorial.md)
-- [5. Monitor the database with PMM](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring-tutorial.md)
-- [What&rsquo;s next?](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/what-next.md)
+- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/quickstart.md): Ready to get started with the Percona Operator for MySQL? In this section, you will learn some basic operations, such as:
+- [1. Quick install: Install with Helm](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.md): Helm is the package manager for Kubernetes. Percona Helm charts can be found in percona/percona-helm-charts repository on Github.
+- [1. Quick install: Install with kubectl](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.md): A Kubernetes Operator is a special type of controller introduced to simplify complex deployments. The Operator extends the Kubernetes API with custom resources.
+- [2. Connect to the database](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md): In this tutorial, you will connect to the Percona XtraDB Cluster you deployed previously.
+- [3. Insert data](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-insert.md): In this tutorial you will learn to insert sample data to Percona Server for MySQL.
+- [4. Make a backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backup-tutorial.md): In this tutorial, you will learn how to make a backup of your data manually. To learn more about backups, see the Backup and restore section.
+- [5. Monitor the database with PMM](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring-tutorial.md): The Operator integrates natively with Percona Monitoring and Management (PMM) for comprehensive database monitoring. While custom monitoring solutions solutions are also supported, they require…
+- [What&rsquo;s next?](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/what-next.md): Congratulations! You have completed all the steps in the Get started guide.
 
 ## Installation
 
-- [System requirements](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md)
-- [Install on Minikube](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/minikube.md)
-- [Install with OpenEverest](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/everest.md)
-- [Install on Google Kubernetes Engine (GKE)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/gke.md)
-- [Install on Amazon Elastic Kubernetes Service (AWS EKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md)
-- [Install on Microsoft Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/aks.md)
-- [Install on OpenShift](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/openshift.md)
-- [Generic Kubernetes installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.md)
-- [Multi-cluster and multi-region deployment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md)
+- [System requirements](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md): The Operator was developed and tested with Percona XtraDB Cluster versions 8.4.8-8.1, 8.0.45-36.1, and 5.7.44-31.65.
+- [Install on Minikube](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/minikube.md): Installing the Percona Operator for MySQL based on Percona XtraDB Cluster on minikube is the easiest way to try it locally without a cloud provider. Minikube runs Kubernetes on GNU/Linux, Windows, or…
+- [Install with OpenEverest](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/everest.md): OpenEverest is an open source cloud-native database platform and a CNCF Sandbox project that helps developers deploy code faster, scale deployments rapidly, and reduce database administration…
+- [Install on Google Kubernetes Engine (GKE)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/gke.md): This quickstart shows you how to configure the Percona Operator for MySQL based on Percona XtraDB Cluster with the Google Kubernetes Engine. The document assumes some experience with Google…
+- [Install on Amazon Elastic Kubernetes Service (AWS EKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md): This quickstart shows you how to deploy the Operator and Percona XtraDB Cluster on Amazon Elastic Kubernetes Service (EKS). The document assumes some experience with Amazon EKS. For more information…
+- [Install on Microsoft Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/aks.md): This guide shows you how to deploy Percona Operator for MySQL based on Percona XtraDB Cluster on Microsoft Azure Kubernetes Service (AKS). The document assumes some experience with the platform. For…
+- [Install on OpenShift](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/openshift.md): Percona Operator for Percona XtrabDB Cluster is a Red Hat Certified Operator. This means that Percona Operator is portable across hybrid clouds and fully supports the Red Hat OpenShift lifecycle.
+- [Generic Kubernetes installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.md): First of all, clone the percona-xtradb-cluster-operator repository:
+- [Multi-cluster and multi-region deployment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md): The cross-site replication involves configuring one Percona XtraDB Cluster as Source, and another Percona XtraDB Cluster as Replica to allow asynchronous replication between them:
 
 ## Upgrade
 
-- [About upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.md)
-- [Upgrade CRD and the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-operator.md)
-- [Database upgrade overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-db.md)
-- [To a specific version](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-minor-set-version.md)
-- [Automatic minor upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-automatic.md)
-- [Manual upgrade](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md)
-- [Upgrade Percona XtraDB Cluster on OpenShift](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_openshift.md)
+- [About upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.md): You can upgrade Percona Operator for MySQL based on Percona XtraDB Cluster to newer versions
+- [Upgrade CRD and the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-operator.md): To update the Operator, you need to update the Custom Resource Definition (CRD) and the Operator deployment. Also we recommend to update the Kubernetes database cluster configuration by updating the…
+- [Database upgrade overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-db.md): You can decide how to run the database upgrades:
+- [Minor upgrade: To a specific version](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-minor-set-version.md)
+- [Minor upgrade: Automatic minor upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-automatic.md)
+- [Minor upgrade: Manual upgrade](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md): The default and recommended way to upgrade the database cluster is using the Smart Update strategy. The Operator controls how objects are updated and restarts the Pods in a proper order during the…
+- [Upgrade Percona XtraDB Cluster on OpenShift](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_openshift.md): Upgrading database and Operator on Red Hat Marketplace or to upgrade Red Hat certified Operators on OpenShift generally follows the standard upgrade scenario, but includes a number of special steps…
 
 ## Configuration
 
-- [Application and system users](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md)
-- [Exposing the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md)
-- [Changing MySQL Options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/options.md)
-- [About plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.md)
-- [Configure plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md)
-- [Limit SST retries](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md)
-- [Control Pod scheduling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/constraints.md)
-- [Labels and annotations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.md)
-- [Local Storage support](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/storage.md)
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md)
-- [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md)
-- [Define environment variables for cluster components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.md)
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.md)
-- [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md)
-- [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md)
-- [Switching from one proxy to another](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md)
-- [Persistent logging](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/persistent-logging.md)
-- [Log rotation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/log-rotation.md)
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-about.md)
-- [In-cluster failover](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.md)
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr.md)
+- [Application and system users](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md): MySQL user accounts within the Cluster can be divided into two different groups:
+- [Exposing the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md): Percona Operator for MySQL based on Percona XtraDB Cluster provides entry points for accessing the database by client applications in several scenarios. In either way the cluster is exposed with…
+- [Changing MySQL Options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/options.md): You may need to change the MySQL configuration for your application. MySQL lets you customize its settings using a configuration file. You can include options from the my.cnf configuration file in…
+- [Extend MySQL with plugins and components: About plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.md): Plugins and components are MySQL extension mechanisms. Using plugins and components, you can add features to MySQL without modifying its core or how your application works. For example, you can add…
+- [Extend MySQL with plugins and components: Configure plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md): This page provides examples for enabling a plugin and a component in a Percona XtraDB Cluster managed by the Operator. It covers the validate_password and audit_log_filter, which is a component in…
+- [Limit SST retries](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md): When a Percona XtraDB Cluster node joins or rejoins the cluster, it receives data from an existing cluster member using the State Snapshot Transfer (SST) method. If SST fails repeatedly, the node can…
+- [Control Pod scheduling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/constraints.md): The Operator automatically assigns Pods to nodes with sufficient resources for balanced distribution across the cluster. You can configure Pods to be scheduled on specific nodes. For example, for…
+- [Labels and annotations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.md): Labels and annotations are rather similar but differ in purpose.
+- [Local Storage support](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/storage.md): Among the wide rage of volume types, available in Kubernetes, there are some which allow Pod containers to access part of the local filesystem on the node. Two such options provided by Kubernetes…
+- [Define environment variables: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md): You can configure environment variables in Percona Operator for XtraDB Cluster for the following purposes:
+- [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md): You can configure the Percona Operator for XtraDB Cluster behavior by setting environment variables in the Operator Deployment. You can set environment variables in the following ways:
+- [Define environment variables for cluster components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.md): Cluster component environment variables let you customize the behavior of Percona XtraDB Cluster, HAProxy, and ProxySQL. These variables are stored in Kubernetes Secrets and referenced in your Custom…
+- [Configure load balancing: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.md): Load balancing is distributing database connections and queries across multiple cluster nodes. This is crucial for ensuring high availability, optimal performance, and seamless scaling by preventing…
+- [Configure load balancing: HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md): This page describes how to configure and customize HAProxy for your Percona XtraDB Cluster. For information about choosing between HAProxy and ProxySQL, see Configure load balancing.
+- [Configure load balancing: ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md): This page describes how to configure and customize ProxySQL for your Percona XtraDB Cluster, including the advanced scheduler feature. For information about choosing between HAProxy and ProxySQL, see…
+- [Switching from one proxy to another](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md): You can switch from one proxy to another. Find the points to consider below:
+- [Logging: Persistent logging](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/persistent-logging.md): In a distributed Kubernetes environment, it is often difficult to debug issues because logs are tied to the lifecycle of individual Pods and containers. If a Pod fails and restarts, its logs are…
+- [Logging: Log rotation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/log-rotation.md): logrotate controls log file growth in Percona XtraDB Cluster Pods. Without rotation, MySQL and related logs can grow until they consume the Persistent Volume and affect database stability.
+- [Failover and high availability: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-about.md): Percona XtraDB Cluster handles two different kinds of failure, and the Operator responds to each one differently.
+- [Failover and high availability: In-cluster failover](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.md): A node running Percona XtraDB Cluster can fail at any time — a Pod restart, a node drain, or the primary Pod going down. The rest of the cluster stays up, and Kubernetes, Galera and the proxy in…
+- [Failover and high availability: Multi-site disaster recovery: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr.md): Disaster can happen at any moment. To keep your services running smoothly, you can set up two Percona XtraDB Clusters in different locations (called “sites”). You then configure them to replicate…
 - [Set up the primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.md)
-- [Set up the replica site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replica.md)
-- [Configure replication between the sites](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.md)
-- [Promote the replica site to a new primary](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-failover.md)
-- [Restore the previous primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-restore.md)
-- [About TLS / SSL security](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.md)
-- [Install and use the cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.md)
-- [Generate certificates manually](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md)
-- [Update certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md)
-- [Migrate from Operator-generated or custom certificates to cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-migrate-to-cert-manager.md)
-- [Run Percona XtraDB Cluster without TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.md)
-- [About data at rest encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.md)
-- [Configure data at rest encryption without TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup.md)
-- [Configure data at rest encryption with TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup-tls.md)
-- [Telemetry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/telemetry.md)
-- [Configure concurrency for a cluster reconciliation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md)
+- [Set up the replica site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replica.md): The replica site must be the exact copy of the primary site and must have the same system user credentials. The easiest way to achieve this is to make a backup on the primary site and restore it on…
+- [Configure replication between the sites](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.md): The sites must have the same copy of data. To do so, configure the replication between them so that sites are always in sync. The replication is defined via a replication channel where you specify…
+- [Promote the replica site to a new primary](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-failover.md): Let’s say the primary site with cluster1 is down. The client applications have automatically switched to the replica site. Now you need to reconfigure your setup to make cluster2 on the replica site…
+- [Restore the previous primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-restore.md): Let’s say the root of the outage is no longer present. You can now install a new database cluster on this site. Let’s use the previous name cluster1 for it.
+- [Transport Encryption (TLS/SSL): About TLS / SSL security](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.md): The Percona Operator for MySQL uses Transport Layer Security (TLS) cryptographic protocol for the following types of communication:
+- [Transport Encryption (TLS/SSL): Install and use the cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.md)
+- [Transport Encryption (TLS/SSL): Generate certificates manually](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md): You can generate TLS certificates manually instead of using the Operator’s automatic certificate generation. This approach gives you full control over certificate properties and is useful for…
+- [Transport Encryption (TLS/SSL): Update certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md): How your TLS certificates are updated depends on how they were created:
+- [Transport Encryption (TLS/SSL): Migrate from Operator-generated or custom certificates to cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-migrate-to-cert-manager.md): You can start using cert-manager for TLS certificate lifecycle management if you have previously deployed your cluster with auto-generated or custom certificates. The use of cert-manager provides…
+- [Transport Encryption (TLS/SSL): Run Percona XtraDB Cluster without TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.md): You can deploy your Percona XtraDB Cluster without TLS, although we strongly recommend that you enable TLS for any production environment.
+- [Data at rest encryption: About data at rest encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.md): Data-at-rest encryption ensures that data stored on disk remains protected even if the underlying storage is compromised. This process is transparent to your applications, meaning you don’t need to…
+- [Data at rest encryption: Configure data at rest encryption without TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup.md): This guide walks you through deploying and configuring HashiCorp Vault to work with Percona Operator for MySQL based on Percona XtraDB Cluster to enable data-at-rest encryption using HTTP protocol.
+- [Data at rest encryption: Configure data at rest encryption with TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup-tls.md): This guide walks you through deploying and configuring HashiCorp Vault with TLS enabled to work with Percona Operator for MySQL based on Percona XtraDB Cluster to enable data-at-rest encryption using…
+- [Telemetry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/telemetry.md): The Telemetry function enables the Operator gathering and sending basic anonymous data to Percona, which helps us to determine where to focus the development and what is the uptake for each release…
+- [Configure concurrency for a cluster reconciliation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md): Reconciliation is the process by which the Operator continuously compares the desired state with the actual state of the cluster. The desired state is defined in a Kubernetes custom resource, like…
 
 ## Management
 
-- [About backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.md)
-- [Backup methods](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.md)
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md)
-- [Amazon S3 or S3-compatible storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.md)
-- [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-azure.md)
-- [Persistent Volume](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-pvc.md)
-- [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.md)
-- [On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.md)
-- [Enable compression for backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-compress.md)
-- [Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md)
-- [On the same cluster (in-place)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.md)
-- [To a side cluster (same Kubernetes cluster)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-side-cluster.md)
-- [To a new cluster (different Kubernetes cluster)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.md)
-- [After a disaster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-disaster.md)
-- [Enable point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md)
-- [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md)
-- [Find a GTID for point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-find-gtid.md)
-- [Use backups to move an external database to Kubernetes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-move-from-external-db.md)
-- [Move a backup out of the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.md)
-- [Delete the unneeded backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-delete.md)
-- [About scaling and storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.md)
-- [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md)
-- [Resize storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md)
-- [Monitor with Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md)
-- [Add sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md)
-- [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.md)
-- [Restart or pause the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md)
+- [Backup and restore: About backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.md): It’s important to back up your database to keep your data safe. Backups help protect your system against data loss and corruption and ensure business stability. They are also a quick way to recover…
+- [Backup and restore: Backup methods](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.md): The Operator supports two backup methods. See Backup and restore for how backups fit into the bigger picture — storage, scheduling, and restore paths.
+- [Backup and restore: Configure storage for backups: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md): Configure storage for backups in the backup.storages subsection of the Custom Resource, using the deploy/cr.yaml configuration file.
+- [Backup and restore: Configure storage for backups: Amazon S3 or S3-compatible storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.md): This document guides you through configuring backups to an Amazon S3 bucket, an S3-compatible service, or Google Cloud Storage.
+- [Backup and restore: Configure storage for backups: Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-azure.md): This document guides you how to configure backups to the Azure Blob storage.
+- [Backup and restore: Configure storage for backups: Persistent Volume](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-pvc.md): Persistent Volume backup storage does not use a Secret. Configure it in the Custom Resource only.
+- [Backup and restore: Make a backup: Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.md): Backups schedule is defined in the backup section of the Custom Resource and can be configured via the deploy/cr.yaml file.
+- [Backup and restore: Make a backup: On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.md)
+- [Backup and restore: Enable compression for backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-compress.md): You can enable ZSTD compression for backups if you run Percona XtraDB Cluster 8.0.34 and higher.
+- [Backup and restore: Restore from a backup: Overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md): To restore your Percona XtraDB Cluster from a backup, you create a PerconaXtraDBClusterRestore object using a restore configuration file. The example of such file is deploy/backup/restore.yaml. You…
+- [Backup and restore: Restore from a backup: On the same cluster (in-place)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.md): This page covers in-place restore - restoring a backup into the same cluster it was made from. For the other restore paths, see Restore scenarios.
+- [Backup and restore: Restore from a backup: To a side cluster (same Kubernetes cluster)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-side-cluster.md): A side cluster is a second, independent Percona XtraDB Cluster on the same Kubernetes cluster that you restore a backup into. It can run in the same namespace or a different one.
+- [Backup and restore: Restore from a backup: To a new cluster (different Kubernetes cluster)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.md): This page covers restoring a backup to a new cluster on a different Kubernetes cluster or environment. For example, if you migrate to another cloud provider or region. For the other restore paths…
+- [Backup and restore: Restore from a backup: After a disaster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-disaster.md): Use this page when the original cluster and its Kubernetes environment are both gone, and a backup in cloud storage is all that survived. For example, the Kubernetes cluster itself was lost or the…
+- [Backup and restore: Point-in-time recovery: Enable point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md): Point-in-time recovery allows you to roll back the cluster to a specific transaction or time. You can also skip a specific transaction instead of replaying it.
+- [Backup and restore: Point-in-time recovery: Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md): Point-in-time recovery (PITR) replays binary logs (binlogs) on top of a full backup so you can bring your database to an exact moment or an exact transaction, instead of only the moment the backup…
+- [Backup and restore: Point-in-time recovery: Find a GTID for point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-find-gtid.md): A transaction-type or skip-type restore needs an exact GTID: the transaction to stop before, or the transaction to exclude. The Operator doesn’t currently filter or search binlogs for you — a Backup…
+- [Backup and restore: Migrate data: Use backups to move an external database to Kubernetes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-move-from-external-db.md): The Operator enables you to restore a database from a backup made outside of Kubernetes environment to the target Kubernetes cluster using Percona XtraBackup. In such a way you can migrate your…
+- [Backup and restore: Migrate data: Move a backup out of the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.md): Make a local copy of a previously saved backup requires not more than the backup name. This name can be taken from the list of available backups returned by the following command:
+- [Backup and restore: Delete the unneeded backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-delete.md): The maximum amount of stored backups is controlled by the backup.schedule.keep option (only successful backups are counted). Older backups are automatically deleted, so that amount of stored backups…
+- [Scaling and storage: About scaling and storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.md): A cluster rarely stays the size you first deployed it at. You can grow your cluster in different ways:
+- [Scaling and storage: Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md): This page covers scaling compute resources, Percona XtraDB Cluster (PXC) node count, and proxy Pod count. For scaling storage, see Resize storage. For an overview of all available ways to scale, see…
+- [Scaling and storage: Resize storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md): Each Percona XtraDB Cluster node stores data in a PVC defined in pxc.volumeSpec. For background on how Kubernetes storage works and what you can and cannot resize, see About scaling and storage —…
+- [Monitor with Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md): The Operator integrates natively with Percona Monitoring and Management (PMM) for comprehensive database monitoring. While custom monitoring solutions solutions are also supported, they require…
+- [Add sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md): The Operator allows you to deploy additional (so-called sidecar) containers to the Pod. You can use this feature to run debugging tools, some specific monitoring solutions, etc.
+- [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.md): One of the first things to think about when you run a database cluster on Kubernetes is data persistence. You want to make sure that if a Pod restarts, your data doesn’t vanish with it. That’s where…
+- [Restart or pause the cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md): There may be external situations when it is needed to shutdown the Percona XtraDB Cluster for a while and then start it back up (some works related to the maintenance of the enterprise…
 - [Crash recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/recovery.md)
-- [Clone a cluster with the same data set](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-source.md)
+- [Clone a cluster with the same data set](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-source.md): A good practice is to test a new functionality or an upgraded version of the database in a testing / staging environment. As a developer, you would want the data in the staging database cluster, so…
 
 ## Troubleshooting
 
-- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md)
-- [Exec into the container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-shell.md)
-- [Check the events](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-events.md)
-- [Check the logs](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-logs.md)
-- [Check storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-storage.md)
-- [Special debug images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-images.md)
+- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md): Percona Operator for MySQL uses Custom Resources to manage options for the various components of the cluster.
+- [Exec into the container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-shell.md): If you want to examine the contents of a container “in place” using remote access to it, you can use the kubectl exec command. It allows you to run any command or just open an interactive shell…
+- [Check the events](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-events.md): Kubernetes Events always provide a wealth of information and should always be checked while troubleshooting issues.
+- [Check the logs](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-logs.md): Logs provide valuable information. It makes sense to check the logs of the database Pods and the Operator Pod. Following flags are helpful for checking the logs with the kubectl logs command:
+- [Check storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-storage.md): Storage-related objects worth to check in case of problems are the following ones:
+- [Special debug images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-images.md): For the cases when Pods are failing for some reason or just show abnormal behavior, the Operator can be used with a special debug images. Percona XtraDB Cluster debug image has the following…
 
 ## HOWTOs
 
-- [Install the database with customized parameters](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.md)
-- [Provide Percona Operator for MySQL single-namespace and multi-namespace deployment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md)
-- [How to use private registry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-registry.md)
-- [Monitor Kubernetes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitor-kubernetes.md)
-- [Delete the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/delete.md)
+- [Install the database with customized parameters](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.md): You can adjust the configuration of the Operator Deployment and/or Percona XtraDB Cluster and install them with customized parameters.
+- [Provide Percona Operator for MySQL single-namespace and multi-namespace deployment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md): There are two design patterns that you can choose from when deploying Percona Operator for MySQL based on Percona XtraDB Cluster and database clusters in Kubernetes:
+- [How to use private registry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-registry.md): Using images from a private Docker registry may be useful in different situations: it may be related to storing images inside of a company, for privacy and security reasons, etc. In such cases…
+- [Monitor Kubernetes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitor-kubernetes.md): Monitoring the state of the database is crucial to timely identify and react to performance issues. Percona Monitoring and Management (PMM) solution enables you to do just that.
+- [Delete the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/delete.md): You may have different reasons to clean up your Kubernetes environment: moving from trial deployment to a production one, testing experimental configurations and the like. In either case, you need to…
 
 ## Reference
 
-- [Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md)
-- [Backup Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backup-cr.md)
-- [Restore Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/restore-cr.md)
-- [Services and ports](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/services.md)
-- [Objects the Operator creates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/objects-created.md)
-- [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md)
-- [Versions compatibility](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/versions.md)
-- [Operator API](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/api.md)
+- [Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md): Percona Operator for MySQL uses Custom Resources to manage options for the various components of the cluster.
+- [Backup Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backup-cr.md): A Backup resource is a Kubernetes object that tells the Operator how to backup your database. The deploy/backup/backup.yaml file is a template for creating backup resources.
+- [Restore Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/restore-cr.md): A Restore resource is a Kubernetes object that tells the Operator how to restore your database from a specific backup. The deploy/backup/restore.yaml file is a template for creating restore resources.
+- [Services and ports](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/services.md): The Operator creates Kubernetes Services so that applications reach the database through a proxy and the cluster components find each other. This page lists every Service, the ports it publishes, and…
+- [Objects the Operator creates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/objects-created.md): This page lists what the Operator creates in your Kubernetes cluster for a Percona XtraDB Cluster, and which containers run in each Pod. Use it to size quotas, plan RBAC and storage, and to find an…
+- [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md): Find Percona’s certified Docker images that you can use with the Percona Operator for MySQL based on Percona XtraDB Cluster in the following table.
+- [Versions compatibility](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/versions.md): Versions of the cluster components and platforms tested with different Operator releases are shown below. Other version combinations may also work but have not been tested.
+- [Operator API](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/api.md): Percona Operator for MySQL based on Percona XtraDB Cluster provides an aggregation-layer extension for the Kubernetes API. Please refer to the official Kubernetes API documentation on the API access…
 - [Frequently Asked Questions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/faq.md)
-- [Glossary](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md)
-- [How we use artificial intelligence](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ai-docs.md)
+- [Glossary](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md): This page explains the Kubernetes and Galera terms used in the Operator documentation. The examples use a cluster named cluster1.
+- [How we use artificial intelligence](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ai-docs.md): The technical writer oversees the integration of AI-driven tools and platforms into the documentation workflow, ensuring that AI-generated text meets the standards for clarity, coherence, and…
 - [Copyright and licensing information](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/copyright.md)
-- [Trademark policy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/trademark-policy.md)
-- [Legal Notice](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/legal-notice.md)
+- [Trademark policy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/trademark-policy.md): This Trademark Policy is to ensure that users of Percona-branded products or services know that what they receive has really been developed, approved, tested and maintained by Percona. Trademarks…
+- [Legal Notice](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/legal-notice.md): You are interacting with an AI-powered chatbot that provides automated responses for general information about our IT services and software. Responses may be inaccurate or incomplete and do not…
 
-## Release Notes
+## Optional
 
-- [Release notes index](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/index.md)
+- [Release Notes: Release notes index](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/index.md): Use the public roadmap to see what the team is working on next. For planned release windows, see the release timeline.
 - [Percona Operator for MySQL based on Percona XtraDB Cluster 1.20.0 (2026-06-05)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.md)
 - [Percona Operator for MySQL based on Percona XtraDB Cluster 1.19.1 (2026-04-16)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.1.md)
 - [Percona Operator for MySQL based on Percona XtraDB Cluster 1.19.0 (2026-01-19)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.md)
 - [Percona Operator for MySQL based on Percona XtraDB Cluster 1.18.0 (2025-08-14)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.18.0.md)
 - [Percona Operator for MySQL based on Percona XtraDB Cluster 1.17.0 (2025-04-14)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.17.0.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.16.1 (2024-12-26)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.16.1.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.16.0 (2024-12-19)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.16.0.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.15.1 (2024-10-16)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.1.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.14.1 (2024-10-16)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.1.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.15.0 (2024-08-20)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.0.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.14.0 (2024-03-04)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.0.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.13.0 (2023-07-11)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.13.0.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.12.0 (2022-12-07)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.12.0.md)
-- [Percona Operator for MySQL based on Percona XtraDB Cluster 1.11.0 (2022-06-03)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.11.0.md)
-- [Percona Distribution for MySQL Operator 1.10.0 (2021-11-24)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.10.0.md)
-- [Percona Distribution for MySQL Operator 1.9.0 (2021-08-09)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.9.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.8.0 (2021-05-26)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.8.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.7.0 (2021-02-02)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.7.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.6.0 (2020-09-09)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.6.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.5.0 (2020-07-21)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.5.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.4.0 (2020-04-29)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.4.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.3.0 (2020-01-06)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.3.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.2.0 (2019-09-20)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.2.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.1.0 (2019-07-15)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.1.0.md)
-- [Percona Kubernetes Operator for Percona XtraDB Cluster 1.0.0 (2019-05-29)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.0.0.md)
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.16.1 (2024-12-26)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.16.1.md): December 26, 2024
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.16.0 (2024-12-19)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.16.0.md): December 19, 2024
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.15.1 (2024-10-16)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.1.md): October 16, 2024
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.14.1 (2024-10-16)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.1.md): October 16, 2024
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.15.0 (2024-08-20)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.0.md): August 20, 2024
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.14.0 (2024-03-04)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.0.md)
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.13.0 (2023-07-11)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.13.0.md)
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.12.0 (2022-12-07)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.12.0.md): December 7, 2022
+- [Release Notes: Percona Operator for MySQL based on Percona XtraDB Cluster 1.11.0 (2022-06-03)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.11.0.md)
+- [Release Notes: Percona Distribution for MySQL Operator 1.10.0 (2021-11-24)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.10.0.md)
+- [Release Notes: Percona Distribution for MySQL Operator 1.9.0 (2021-08-09)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.9.0.md)
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.8.0 (2021-05-26)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.8.0.md)
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.7.0 (2021-02-02)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.7.0.md)
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.6.0 (2020-09-09)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.6.0.md)
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.5.0 (2020-07-21)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.5.0.md)
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.4.0 (2020-04-29)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.4.0.md)
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.3.0 (2020-01-06)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.3.0.md): Percona announces the Percona Kubernetes Operator for Percona XtraDB Cluster 1.3.0 release on January 6, 2020. This release is now the current GA release in the 1.3 series. Install the Kubernetes…
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.2.0 (2019-09-20)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.2.0.md): Percona announces the Percona Kubernetes Operator for Percona XtraDB Cluster 1.2.0 release on September 20, 2019. This release is now the current GA release in the 1.2 series. Install the Kubernetes…
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.1.0 (2019-07-15)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.1.0.md): Percona announces the general availability of Percona Kubernetes Operator for Percona XtraDB Cluster 1.1.0 on July 15, 2019. This release is now the current GA release in the 1.1 series. Install the…
+- [Release Notes: Percona Kubernetes Operator for Percona XtraDB Cluster 1.0.0 (2019-05-29)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.0.0.md): Percona announces the general availability of Percona Kubernetes Operator for Percona XtraDB Cluster 1.0.0 on May 29, 2019. This release is now the current GA release in the 1.0 series. Install the…
 

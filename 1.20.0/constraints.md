@@ -18,7 +18,7 @@ If a node doesn’t have all the labels you specify in `nodeSelector`, your Pod 
 
 The following example binds the Pod to any node having a `disktype: ssd` label:
 
-```
+```yaml
 nodeSelector:
   disktype: ssd
 ```
@@ -50,7 +50,7 @@ Use the `antiAffinityTopologyKey` option with these values:
 
 This configuration ensures that Percona XtraDB Cluster Pods are not placed on the same node:
 
-```
+```yaml
 affinity:
   antiAffinityTopologyKey: "kubernetes.io/hostname"
 ```
@@ -59,7 +59,7 @@ affinity:
 
 For complex scheduling requirements, use the `advanced` option. This disables the `antiAffinityTopologyKey` effect and allows the use of standard Kubernetes affinity constraints:
 
-```
+```yaml
 affinity:
    advanced:
      podAffinity:
@@ -121,7 +121,7 @@ A toleration includes these fields:
 
 This is the example configuration of a toleration:
 
-```
+```yaml
 tolerations:
 - key: "node.alpha.kubernetes.io/unreachable"
   operator: "Exists"
@@ -144,7 +144,7 @@ Pods may belong to some *priority classes*. Priority classes help the scheduler 
 1. Create PriorityClasses in your Kubernetes cluster
 1. Specify `PriorityClassName` in the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/cr.yaml) file:
 
-```
+```yaml
 priorityClassName: high-priority
 ```
 
@@ -158,7 +158,7 @@ You can configure Pod disruption budget for Percona XtraDB Cluster, ProxySQL and
 
 This is the example configuration for Percona XtraDB Cluster Pods:
 
-```
+```yaml
 pxc:
   podDisruptionBudget:
       maxUnavailable: 1

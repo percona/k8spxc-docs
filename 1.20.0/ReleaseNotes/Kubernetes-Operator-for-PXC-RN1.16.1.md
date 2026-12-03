@@ -8,7 +8,7 @@ December 26, 2024
 
 - **Installation**
 
-[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Bugs Fixed
 

@@ -13,7 +13,7 @@ A binary log records all changes made to the database, such as updates, inserts,
 
 Point-in-time recovery is off by default and is supported starting with Percona XtraDB Cluster 8.0.21-12.1.
 
-After you [enable point-in-time recovery](#enable-point-in-time-recovery), the Operator spins up a separate point-in-time recovery Pod, which starts saving binary log updates [to the backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html).
+After you [enable point-in-time recovery](#enable-point-in-time-recovery), the Operator spins up a separate point-in-time recovery Pod, which starts saving binary log updates [to the backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md).
 
 ## Considerations
 
@@ -25,13 +25,13 @@ After you [enable point-in-time recovery](#enable-point-in-time-recovery), the O
 
 1. Don’t [purge binlogs](https://dev.mysql.com/doc/refman/8.0/en/purge-binary-logs.html) before they are transferred to the backup storage. Doing so breaks point-in-time recovery.
 
-1. Disable the [retention policy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupschedulekeep) as it is incompatible with the point-in-time recovery. To clean up the storage, configure the [Bucket lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html) on the storage.
+1. Disable the [retention policy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupschedulekeep) as it is incompatible with the point-in-time recovery. To clean up the storage, configure the [Bucket lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html) on the storage.
 
-1. Optionally set [`s3.checksumAlgorithm`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-names3checksumalgorithm) on the binlog storage to verify data integrity during uploads. This option also applies if you make backups with the [XtraBackup sidecar method](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.html); the default SST backup method doesn’t use it.
+1. Optionally set [`s3.checksumAlgorithm`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-names3checksumalgorithm) on the binlog storage to verify data integrity during uploads. This option also applies if you make backups with the [XtraBackup sidecar method](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.md); the default SST backup method doesn’t use it.
 
 ## Enable point-in-time recovery
 
-Before you start, make sure you [have configured the storage for binlogs](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html).
+Before you start, make sure you [have configured the storage for binlogs](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md).
 
 To use point-in-time recovery, set the following keys in the `pitr` subsection under the `backup` section of the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/cr.yaml) manifest:
 
@@ -41,7 +41,7 @@ To use point-in-time recovery, set the following keys in the `pitr` subsection u
 
 The following example shows how the `pitr` subsection looks like if you use the S3 storage:
 
-```
+```yaml
 backup:
   ...
   pitr:
@@ -50,7 +50,7 @@ backup:
     timeBetweenUploads: 60
 ```
 
-For how to restore a database to a specific point in time, see [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html).
+For how to restore a database to a specific point in time, see [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md).
 
 ## Binary logs statistics
 
@@ -70,13 +70,13 @@ You can connect to the point-in-time recovery Pod using the `<pitr-pod-service>:
 
 List services to get the point-in-time-recovery service name:
 
-```
+```bash
 kubectl get services | grep 'pitr'
 ```
 
 Expected output
 
-```
+```text
 cluster1-pitr                         ClusterIP   34.118.225.138   <none>        8080/TCP
 ```
 
@@ -86,7 +86,7 @@ Use this method to access the metrics from your local machine.
 
 1. Forward the Kubernetes service’s port:
 
-   ```
+   ```bash
    kubectl port-forward svc/cluster1-pitr 8080:8080
    ```
 
@@ -94,7 +94,7 @@ Use this method to access the metrics from your local machine.
 
    Expected output
 
-   ```
+   ```text
    # HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
    # TYPE go_gc_duration_seconds summary
    go_gc_duration_seconds{quantile="0"} 0.000109735
@@ -249,19 +249,19 @@ You can gather the metrics from inside a database cluster.
 
 1. Connect to the cluster as follows, replacing the `<namespace>` placeholder with your value:
 
-   ```
+   ```bash
    kubectl run -n <namespace> -i --rm --tty percona-client --image=percona/percona-xtradb-cluster:8.4.8-8.1 --restart=Never -- bash -il
    ```
 
 1. Connect to the point-in-time recovery port using `curl`:
 
-   ```
+   ```bash
    curl cluster1-pitr:8080/metrics
    ```
 
    Expected output
 
-   ```
+   ```text
    # HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
    # TYPE go_gc_duration_seconds summary
    go_gc_duration_seconds{quantile="0"} 0.000109735

@@ -8,7 +8,7 @@ October 16, 2024
 
 - **Installation**
 
-[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Bugs Fixed
 
@@ -16,7 +16,7 @@ October 16, 2024
 
 ## Deprecation, Change, Rename and Removal
 
-- The new `enableVolumeExpansion` Custom Resource option allows to disable the [automated storage scaling with Volume Expansion capability](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html#storage-resizing-with-volume-expansion-capability). The default value of this option is `false`, which means that the automated scaling is turned off by default.
+- The new `enableVolumeExpansion` Custom Resource option allows to disable the [automated storage scaling with Volume Expansion capability](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md#storage-resizing-with-volume-expansion-capability). The default value of this option is `false`, which means that the automated scaling is turned off by default.
 
 ## Supported Platforms
 

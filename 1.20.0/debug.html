@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6933,11 +6933,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </table>
 <h2 id="check-the-custom-resource">Check the Custom Resource<a data-markdown-ignore class="headerlink" href="#check-the-custom-resource" title="Permanent link">¶</a></h2>
 <p>The first thing you can check for the Custom Resource is to query it with <code>kubectl get</code> command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
 cluster1   cluster1-haproxy.default   ready    3                3         33d
 </code></pre></div>
 </details>
@@ -6945,11 +6945,11 @@ cluster1   cluster1-haproxy.default   ready    3                3         33d
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>You can check which Percona’s Custom Resources are present and get some information about them as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>api-resources<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>percona
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>api-resources<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>percona
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>perconaxtradbclusterbackups       pxc-backup,pxc-backups     pxc.percona.com/v1                     true         PerconaXtraDBClusterBackup
+<div class="language-text no-copy highlight"><pre><span></span><code>perconaxtradbclusterbackups       pxc-backup,pxc-backups     pxc.percona.com/v1                     true         PerconaXtraDBClusterBackup
 perconaxtradbclusterrestores      pxc-restore,pxc-restores   pxc.percona.com/v1                     true         PerconaXtraDBClusterRestore
 perconaxtradbclusters             pxc,pxcs                   pxc.percona.com/v1                     true         PerconaXtraDBCluster
 </code></pre></div>
@@ -6958,11 +6958,11 @@ perconaxtradbclusters             pxc,pxcs                   pxc.percona.com/v1 
 <h2 id="check-the-pods">Check the Pods<a data-markdown-ignore class="headerlink" href="#check-the-pods" title="Permanent link">¶</a></h2>
 <p>If Custom Resource is not getting <code>Ready</code> status, it makes sense to check
 individual Pods. You can do it as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
 </code></pre></div>
 <details class="example" open="open">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>NAME                                               READY   STATUS    RESTARTS   AGE
+<div class="language-text highlight"><pre><span></span><code>NAME                                               READY   STATUS    RESTARTS   AGE
 cluster1-haproxy-0                                 2/2     Running   0          6m17s
 cluster1-haproxy-1                                 2/2     Running   0          4m59s
 cluster1-haproxy-2                                 2/2     Running   0          4m36s
@@ -6991,11 +6991,11 @@ percona-xtradb-cluster-operator-79966668bd-rswbk   1/1     Running   0          
 </ul>
 <p>You can find more details about a specific Pod using the
 <code>kubectl describe pods &lt;pod-name&gt;</code> command.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pods<span class="w"> </span>cluster1-pxc-0
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pods<span class="w"> </span>cluster1-pxc-0
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>...
+<div class="language-text no-copy highlight"><pre><span></span><code>...
 Name:         cluster1-pxc-0
 Namespace:    default
 ...

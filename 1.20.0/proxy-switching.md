@@ -18,7 +18,7 @@ Important
 
 If your MySQL client uses the `mysql_native_password` authentication plugin (for example, MySQL 5.7 client), but your database user is configured with the `caching_sha2_password` plugin, you must pass the `--default-auth=caching_sha2_password` option to the client for successful authentication as follows:
 
-```
+```bash
 mysql -u<user> -p'<password>' -hcluster1-proxysql --default-auth=caching_sha2_password
 ```
 
@@ -56,7 +56,7 @@ Switching from ProxySQL to HAProxy will cause the downtime because the Operator 
 
 **From ProxySQL to HAProxy**
 
-```
+```bash
 kubectl patch pxc cluster1 --type=merge --patch '{
   "spec": {
      "haproxy": {
@@ -70,7 +70,7 @@ kubectl patch pxc cluster1 --type=merge --patch '{
 
 You must be running the Operator version 1.19.0 and higher.
 
-```
+```bash
 kubectl patch pxc cluster1 --type=merge --patch '{
   "spec": {
      "haproxy": { "enabled": false },

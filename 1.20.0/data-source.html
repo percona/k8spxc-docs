@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-source.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-source.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/data-source.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6569,7 +6569,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-cloning"><code>dataSource</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> functionality allows doing just that. Instead of creating a new PVC for a new cluster, you can clone the existing one. This enables you to spin up a new cluster with the data in it almost in no time which is especially beneficial if you use CI/CD for that.</p>
 <p>For example, you have the production Percona XtraDB Cluster <code>cluster1</code>. To test a new feature in your app, you need a staging cluster <code>cluster2</code> with the data set from <code>cluster1</code>. </p>
 <p>To create it, create the <code>cluster2-cr.yaml</code> Custom Resource manifest. You can use the existing <a href="https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml"><code>deploy/cr.yaml</code> </a> for convenience. Specify the PVC from <code>cluster1</code> as the <code>dataSource</code> for it:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">volumeSpec</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">persistentVolumeClaim</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">dataSource</span><span class="p">:</span>
@@ -6577,7 +6577,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersistentVolumeClaim</span>
 </code></pre></div>
 <p>This configuration instructs the Operator to create a direct clone of the PVC from <code>cluster1</code>. If you have a snapshot of the PVC, you can use that as a data source for your staging cluster. Here’s how you define it:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">persistentVolumeClaim</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">persistentVolumeClaim</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">dataSource</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1-pvc-snapshot1</span>
 <span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VolumeSnapshot</span>

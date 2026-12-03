@@ -130,7 +130,7 @@ an overview of all available ways to scale, see About scaling and storage.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md"></head>
   
   
     
@@ -140,7 +140,7 @@ an overview of all available ways to scale, see About scaling and storage.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6779,7 +6779,7 @@ HAProxy, and ProxySQL. Manage CPU or memory for each component separately by edi
 section in the Custom Resource, following the <code>requests</code>/<code>limits</code> structure
 <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes provides <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p>To add more resources to your PXC nodes, edit the following section in the Custom Resource:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">requests</span><span class="p">:</span>
@@ -6792,7 +6792,7 @@ section in the Custom Resource, following the <code>requests</code>/<code>limits
 <p>See the <a href="operator.html">Custom Resource options</a> reference for the equivalent fields on
 other components.</p>
 <p><strong>Verify that the change took effect:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <p>Check the following fields in the output:</p>
 <ul>
@@ -6809,16 +6809,16 @@ failures.</p>
 <h2 id="horizontal-scaling">Horizontal scaling<a data-markdown-ignore class="headerlink" href="#horizontal-scaling" title="Permanent link">¶</a></h2>
 <p>The size of the cluster is controlled by the <a href="operator.html#pxcsize"><code>pxc.size</code></a> key in the
 Custom Resource. Changing this option and applying it adds or removes PXC nodes.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 </code></pre></div>
 <p>Apply the change:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 <p>Alternatively, scale on the fly using the <code>kubectl scale</code> command. This works because the
 <code>PerconaXtraDBCluster</code> Custom Resource defines a <code>scale</code> subresource tied to <code>pxc.size</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>scale<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span><span class="w"> </span>pxc/&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>scale<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span><span class="w"> </span>pxc/&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <h3 id="choose-a-safe-node-count">Choose a safe node count<a data-markdown-ignore class="headerlink" href="#choose-a-safe-node-count" title="Permanent link">¶</a></h3>
 <p>By default, the Operator accepts only odd numbers for <code>pxc.size</code>. The recommended range is <strong>3 or 5</strong>. This restriction is by
@@ -6828,7 +6828,7 @@ clear primary. See <a href="architecture.html">Design overview</a> for how quoru
 set the <code>pxc.size</code> to an even number or outside the 3–5 range via <code>kubectl apply</code> or
 <code>kubectl scale</code>, the change gets accepted. But the Operator refuses
 to reconcile the cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}'</span>
 <span class="c1"># error</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.message}'</span>
 <span class="c1"># Error: check safe defaults: PXC size must be an odd number. Set spec.unsafeFlags.pxcSize to true to disable this check</span>
@@ -6869,12 +6869,12 @@ subresource only covers <code>pxc.size</code> (see <a href="#horizontal-scaling"
 <a href="operator.html#haproxysize"><code>haproxy.size</code></a> or <a href="operator.html#proxysqlsize"><code>proxysql.size</code></a> options
 depending on which proxy your cluster uses (check <code>spec.haproxy.enabled</code> /
 <code>spec.proxysql.enabled</code> — only one is active at a time).</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">haproxy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 </code></pre></div>
 <p>Apply the change:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 <p>Check <code>.status.state</code> is <code>ready</code> and, under <code>.status.haproxy</code> (or <code>.status.proxysql</code>),
 that <code>.ready</code> matches your new <code>size</code>.</p>
@@ -6884,7 +6884,7 @@ that <code>.ready</code> matches your new <code>size</code>.</p>
 <p><strong>Choose a safe proxy count:</strong> by default, HAProxy and ProxySQL must each have <strong>at least
 2</strong> Pods. Setting a lower value is accepted by <code>kubectl apply</code> but the Operator refuses to
 reconcile it, the same way an unsafe <code>pxc.size</code> does:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.message}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.message}'</span>
 <span class="c1"># Error: check safe defaults: HAProxy size must be at least 2. Set spec.unsafeFlags.proxySize to true to disable this check</span>
 </code></pre></div>
 <p>To go below 2, set <a href="operator.html#unsafeflagsproxysize"><code>unsafeFlags.proxySize</code></a> to <code>true</code>.</p>

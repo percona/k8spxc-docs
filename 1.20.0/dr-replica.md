@@ -2,13 +2,13 @@
 
 # Set up the replica site
 
-The replica site must be the exact copy of the primary site and must have the same system user credentials. The easiest way to achieve this is to [make a backup on the primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.html#create-a-backup-from-the-primary-site) and restore it on the replica.
+The replica site must be the exact copy of the primary site and must have the same system user credentials. The easiest way to achieve this is to [make a backup on the primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.md#create-a-backup-from-the-primary-site) and restore it on the replica.
 
 ## Before you start
 
 Clone the repository with all manifests and source code. You’ll need it to edit configuration files for the database clusters, Secrets, backups and restores. Run the following command:
 
-```
+```bash
 git clone -b v1.20.0 https://github.com/percona/percona-xtradb-cluster-operator
 ```
 
@@ -20,7 +20,7 @@ Let’s create `cluster2` on the replica site.
 
 1. Create a namespace.
 
-   ```
+   ```bash
    kubectl create namespace <namespace>
    ```
 
@@ -32,7 +32,7 @@ Let’s create `cluster2` on the replica site.
 
    The resulting Secret file must resemble the following:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -49,7 +49,7 @@ Let’s create `cluster2` on the replica site.
 
 1. Create the Secret with the following command. Replace the `<namespace>` placeholder with your name:
 
-   ```
+   ```bash
    kubectl apply -f path/to/pxcsecret.yaml -n <namespace>
    ```
 
@@ -57,14 +57,14 @@ Let’s create `cluster2` on the replica site.
 
    - `metadata.name` - The name of the cluster if you want to change it. It must match the name you defined for the user Secret on step 2.
 
-   ```
+   ```yaml
    metadata:
      name: cluster2  # The name of your cluster if you want to change it
    ```
 
 1. Run the following command to install Percona XtraDB Cluster:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -72,13 +72,13 @@ Let’s create `cluster2` on the replica site.
 
 1. Check the status of the cluster:
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
    cluster2   cluster2-haproxy.<namespace>   ready    3                3         36m
    ```
@@ -87,7 +87,7 @@ Let’s create `cluster2` on the replica site.
 
 1. Create the Secret object with the credentials from the cloud storage where you made the backup to. The Operator uses the same Secret for backups and restores. For example, if you named the Secret `deploy/backup/backup-s3-secret.yaml`, run the following command to create the Secrets object on the replica site. Replace the `<namespace>` placeholder with your namespace.
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/backup-s3-secret.yaml -n <namespace>
    ```
 
@@ -102,9 +102,9 @@ Let’s create `cluster2` on the replica site.
 
    - `spec.backupSource.s3.bucket` - the name of the bucket where the backup is stored
    - `spec.backupSource.s3.credentialsSecret` - the name of the Secrets object with the credentials from the backup storage that you created in step 1.
-   - `spec.backupSource.s3.region` - the region where the bucket is located. It must match the region that you defined in the `deploy/cr.yaml` file on when you [made a backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.html#create-a-backup-from-the-primary-site).
+   - `spec.backupSource.s3.region` - the region where the bucket is located. It must match the region that you defined in the `deploy/cr.yaml` file on when you [made a backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.md#create-a-backup-from-the-primary-site).
 
-   ```
+   ```yaml
    apiVersion: pxc.percona.com/v1
    kind: PerconaXtraDBClusterRestore
    metadata:
@@ -121,19 +121,19 @@ Let’s create `cluster2` on the replica site.
 
 1. Run the following command to start a restore:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n <namespace>
    ```
 
 1. Check the cluster status to see if the restore was successful:
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
    cluster2   cluster2-haproxy.<namespace>   ready    3                3         36m
    ```

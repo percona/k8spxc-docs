@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6865,11 +6865,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="what-to-expect">What to expect<a data-markdown-ignore class="headerlink" href="#what-to-expect" title="Permanent link">¶</a></h2>
 <p>Automatic recovery handles the failure itself. Two behaviors are not obvious from the mechanics above, and both can affect your application directly.</p>
 <p><strong>Failback forcibly closes the active session.</strong> When <code>pxc-0</code> recovers, HAProxy does not leave traffic on the backup node it failed over to. It closes the sessions to the backup node as soon as it marks <code>pxc-0</code> up again. HAProxy does that at its next check, up to 10 seconds after <code>pxc-0</code> is <code>Synced</code>. If the <code>pxc-0</code> Pod was restarted, failback happens when <code>pxc-monit</code> adds the Pod back, 2 to 15 seconds after it becomes ready. Each HAProxy Pod fails back on its own, so the session drops can be spread over several seconds. You may see the following error for a client that was connected to the backup node and then failed:</p>
-<div class="no-copy highlight"><pre><span></span><code>ERROR 2013 (HY000): Lost connection to MySQL server during query
+<div class="language-text no-copy highlight"><pre><span></span><code>ERROR 2013 (HY000): Lost connection to MySQL server during query
 </code></pre></div>
 <p>This can happen <em>after</em> <code>kubectl get pxc</code> already reports the cluster as <code>ready</code>. Cluster-ready status confirms the Operator reconciled, not that every existing connection is still valid. Design your application to reconnect on error rather than treat a long-lived connection as safe.</p>
 <p><strong>Losing two of three nodes is a Galera-level failure, not just a proxy one.</strong> If a cluster loses two of three nodes at once, the survivor no longer has a majority of the cluster’s last known membership, so by default Galera takes it out of the Primary Component. Once that happens, the node stops accepting <em>any</em> query, including both reads and writes, and returns an error like this:</p>
-<div class="no-copy highlight"><pre><span></span><code>ERROR 1047 (08S01): WSREP has not yet prepared node for application use
+<div class="language-text no-copy highlight"><pre><span></span><code>ERROR 1047 (08S01): WSREP has not yet prepared node for application use
 </code></pre></div>
 <p>This is a Galera quorum issue, and no proxy setting can route around a node that refuses queries at the database layer. What happens next is driven by the probes and the Operator, not by the survivor alone:</p>
 <ol>
@@ -6889,16 +6889,16 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="take-a-node-out-of-rotation-for-maintenance">Take a node out of rotation for maintenance<a data-markdown-ignore class="headerlink" href="#take-a-node-out-of-rotation-for-maintenance" title="Permanent link">¶</a></h2>
 <p>The behavior above applies to an unplanned failure. To perform maintenance without triggering one, take a node out of rotation deliberately instead of stopping MySQL and forcing a failover.</p>
 <p><strong>With either proxy</strong>, use <code>pxc_maint_mode</code>:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SET GLOBAL pxc_maint_mode='MAINTENANCE';
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SET GLOBAL pxc_maint_mode='MAINTENANCE';
 </code></pre></div>
 <p>With ProxySQL, the proxy stops routing new connections to the node once it is in maintenance mode. The node itself stays online. If it is the current writer, ProxySQL routes writes to a backup-writer node instead.</p>
 <p>With HAProxy, the health check fails for a node in maintenance mode, and HAProxy marks the node down 10 to 20 seconds later. From then on, HAProxy sends no new connections to it. When HAProxy marks the node down, it closes the connections that are still open to that node, so your application sees <code>ERROR 2013 (HY000): Lost connection to MySQL server during query</code> and must reconnect. The <code>SET</code> statement returns after <code>pxc_maint_transition_period</code> (10 seconds), which can be before HAProxy has reacted. Wait at least 20 seconds before you stop MySQL. If you maintain <code>cluster1-pxc-0</code>, expect the failback session drop when it comes back (see <a href="#what-to-expect">What to expect</a> above).</p>
 <p>Once maintenance is complete, restore the node to normal operation:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SET GLOBAL pxc_maint_mode='DISABLED';
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SET GLOBAL pxc_maint_mode='DISABLED';
 </code></pre></div>
 <p><code>pxc_maint_mode</code> does not persist across a MySQL restart. If maintenance includes restarting the node, also set the variable in <code>my.cnf</code> before the restart, and remove it once the node is back in rotation.</p>
 <p><strong>Without a proxy, on Galera directly</strong>, use <code>wsrep_desync</code> to exempt a node from flow control during a long-running operation:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SET GLOBAL wsrep_desync=ON;
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SET GLOBAL wsrep_desync=ON;
 -- perform maintenance --
 mysql&gt; SET GLOBAL wsrep_desync=OFF;
 </code></pre></div>
@@ -6908,7 +6908,7 @@ mysql&gt; SET GLOBAL wsrep_desync=OFF;
 <ol>
 <li>
 <p>Check the Galera status on every node individually, not just one:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;cluster-name&gt;-pxc-0<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;cluster-name&gt;-pxc-0<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span>
 <span class="s2">  SHOW STATUS LIKE 'wsrep_cluster_status';</span>
 <span class="s2">  SHOW STATUS LIKE 'wsrep_cluster_size';</span>
 <span class="s2">  SHOW STATUS LIKE 'wsrep_local_state_comment';</span>
@@ -6926,7 +6926,7 @@ mysql&gt; SET GLOBAL wsrep_desync=OFF;
 </li>
 <li>
 <p>Confirm the proxy serves a write through the same endpoint the application uses, not a direct connection to a single Pod. Use a dedicated check table rather than application data:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; CREATE DATABASE IF NOT EXISTS healthcheck;
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; CREATE DATABASE IF NOT EXISTS healthcheck;
 mysql&gt; CREATE TABLE IF NOT EXISTS healthcheck.failover_probe (id INT PRIMARY KEY, checked_at TIMESTAMP);
 mysql&gt; REPLACE INTO healthcheck.failover_probe VALUES (1, NOW());
 </code></pre></div>

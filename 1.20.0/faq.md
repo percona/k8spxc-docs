@@ -28,7 +28,7 @@ Generally, rely on the quickstart guide if you are a beginner user of the specif
 
 Percona Operator for MySQL based on Percona XtraDB Cluster provides a ready-to-use installation of the MySQL-based Percona XtraDB Cluster inside your Kubernetes installation. It works with both MySQL 8.0 and 5.7 branches, and the exact version is determined by the Docker image in use.
 
-Percona-certified Docker images used by the Operator are listed [here](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html). As you can see, both Percona XtraDB Cluster 8.0 and 5.7 are supported with the following recommended versions: 8.0.45-36.1 and 5.7.44-31.65. Three major numbers in the XtraDB Cluster version refer to the version of Percona Server in use. More details on the exact Percona Server version can be found in the release notes ([8.0](https://www.percona.com/doc/percona-server/8.0/release-notes/release-notes_index.html) , [5.7](https://www.percona.com/doc/percona-server/5.7/release-notes/release-notes_index.html) ).
+Percona-certified Docker images used by the Operator are listed [here](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md). As you can see, both Percona XtraDB Cluster 8.0 and 5.7 are supported with the following recommended versions: 8.0.45-36.1 and 5.7.44-31.65. Three major numbers in the XtraDB Cluster version refer to the version of Percona Server in use. More details on the exact Percona Server version can be found in the release notes ([8.0](https://www.percona.com/doc/percona-server/8.0/release-notes/release-notes_index.html) , [5.7](https://www.percona.com/doc/percona-server/5.7/release-notes/release-notes_index.html) ).
 
 ## How is HAProxy better than ProxySQL?
 
@@ -40,9 +40,9 @@ Both projects do a really good job with the Operator. The proxy choice should de
 
 ## How can I create a directory on the node to use it as a local storage
 
-You can [configure hostPath volume](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/storage.html#hostpath) to mount some existing file or directory from the node’s filesystem into the Pod and use it as a local storage. The directory used for local storage should already exist in the node’s filesystem. You can create it through the shell access to the node, with `mkdir` command, as all other directories. Alternatively you can create a Pod which will do this job. Let’s suppose you are going to use `/var/run/data-dir` directory as your local storage, describing it in the `deploy/cr.yaml` configuration file as follows:
+You can [configure hostPath volume](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/storage.md#hostpath) to mount some existing file or directory from the node’s filesystem into the Pod and use it as a local storage. The directory used for local storage should already exist in the node’s filesystem. You can create it through the shell access to the node, with `mkdir` command, as all other directories. Alternatively you can create a Pod which will do this job. Let’s suppose you are going to use `/var/run/data-dir` directory as your local storage, describing it in the `deploy/cr.yaml` configuration file as follows:
 
-```
+```yaml
 ...
 pxc:
   ...
@@ -62,7 +62,7 @@ pxc:
 
 Create the yaml file (e.g. `mypod.yaml`), with the following contents:
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -88,7 +88,7 @@ spec:
 
 Don’t forget to apply it as usual:
 
-```
+```bash
 kubectl apply -f mypod.yaml
 ```
 
@@ -96,7 +96,7 @@ kubectl apply -f mypod.yaml
 
 The Operator allows you to deploy additional (so-called *sidecar*) containers to the Pod. You can use this feature to run debugging tools, some specific monitoring solutions, etc. Add such sidecar container to the `deploy/cr.yaml` configuration file, specifying its name and image, and possibly a command to run:
 
-```
+```yaml
 spec:
   pxc:
     ....
@@ -114,7 +114,7 @@ Note
 
 Custom sidecar containers [can easily access other components of your cluster](https://kubernetes.io/docs/concepts/workloads/pods/#resource-sharing-and-communication) . Therefore they should be used carefully and by experienced users only.
 
-Find more information on sidecar containers in the appropriate [documentation page](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html).
+Find more information on sidecar containers in the appropriate [documentation page](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md).
 
 ## How to get core dumps in case of the Percona XtraDB Cluster crash
 
@@ -122,14 +122,14 @@ In the Percona XtraDB Cluster crash case, gathering all possible information for
 
 Percona XtraDB Cluster can create core dumps on crush [using libcoredumper](https://www.percona.com/doc/percona-server/5.7/diagnostics/libcoredumper.html) . The Operator has this feature turned on by default. Core dumps are saved to `DATADIR` (`var/lib/mysql/`). You can find appropriate core files in the following way (substitute `some-name-pxc-1` with the name of your Pod):
 
-```
+```bash
 kubectl exec some-name-pxc-1 -c pxc -it -- sh -c 'ls -alh /var/lib/mysql/ | grep core'
 -rw------- 1 mysql mysql 1.3G Jan 15 09:30 core.20210015093005
 ```
 
 When identified, the appropriate core dump can be downloaded as follows:
 
-```
+```bash
 kubectl cp some-name-pxc-1:/var/lib/mysql/core.20210015093005  /tmp/core.20210015093005
 ```
 
@@ -137,7 +137,7 @@ Note
 
 It is useful to provide Build ID and Server Version in addition to core dump when Creating a support ticket. Both can be found from logs:
 
-```
+```bash
 kubectl logs some-name-pxc-1 -c logs
 
 [1] init-deploy-949.some-name-pxc-1.mysqld-error.log: [1610702394.259356066, {"log"=>"09:19:54 UTC - mysqld got signal 11 ;"}]
@@ -155,15 +155,15 @@ The main difference is that HAProxy operates in TCP mode as an [OSI level 4 prox
 
 From the other side, utilizing HAProxy for the service is the easier way to go, and getting use of the ProxySQL level 7 specifics requires good understanding of Kubernetes and ProxySQL.
 
-You can switch between HAProxy and ProxySQL on a running cluster starting with Operator version 1.19.0. See [Switching from one proxy to another](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.html) for the steps and version requirements.
+You can switch between HAProxy and ProxySQL on a running cluster starting with Operator version 1.19.0. See [Switching from one proxy to another](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md) for the steps and version requirements.
 
 See more detailed functionality and performance comparison of using the Operator with both solutions in [this blog post](https://www.percona.com/blog/2021/01/11/percona-kubernetes-operator-for-percona-xtradb-cluster-haproxy-or-proxysql/) .
 
 ## Which additional access permissions are used by the Custom Resource validation webhook?
 
-The `spec.enableCRValidationWebhook` key in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file enables or disables schema validation done by the Operator before applying `cr.yaml` file. This feature works only in [cluster-wide mode](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html) due to access restrictions. It uses the following additional [RBAC permissions](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) :
+The `spec.enableCRValidationWebhook` key in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file enables or disables schema validation done by the Operator before applying `cr.yaml` file. This feature works only in [cluster-wide mode](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md) due to access restrictions. It uses the following additional [RBAC permissions](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) :
 
-```
+```yaml
 - apiGroups:
   - admissionregistration.k8s.io
   resources:

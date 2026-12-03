@@ -18,7 +18,7 @@ The metadata part contains the following keys:
   - `percona.com/delete-pods-in-order` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which controls the proper Pods deletion order in case of the cluster deletion event (on by default).
   - `percona.com/delete-pxc-pvc` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes [Persistent Volume Claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for Percona XtraDB Cluster Pods after the cluster deletion event (off by default). It also deletes user Secrets.
   - `percona.com/delete-proxysql-pvc` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for ProxySQL Pod after the cluster deletion event (off by default).
-  - `percona.com/delete-ssl` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes [objects, created for SSL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.html) (Secret, certificate, and issuer) after the cluster deletion event (off by default).
+  - `percona.com/delete-ssl` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes [objects, created for SSL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.md) (Secret, certificate, and issuer) after the cluster deletion event (off by default).
 
 The toplevel spec elements of the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/main/deploy/cr.yaml) are the following ones:
 
@@ -41,7 +41,7 @@ Prevents users from configuring a cluster with unsafe parameters such as:
 
 ### `enableCRValidationWebhook`
 
-Enables or disables schema validation before applying `cr.yaml` file (works only in [cluster-wide mode](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html) due to [access restrictions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/faq.html#which-additional-access-permissions-are-used-by-the-custom-resource-validation-webhook)).
+Enables or disables schema validation before applying `cr.yaml` file (works only in [cluster-wide mode](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md) due to [access restrictions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/faq.md#which-additional-access-permissions-are-used-by-the-custom-resource-validation-webhook)).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -49,7 +49,7 @@ Enables or disables schema validation before applying `cr.yaml` file (works only
 
 ### `enableVolumeExpansion`
 
-Enables or disables [automatic storage scaling / volume expansion](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html#storage-resizing-with-volume-expansion-capability).
+Enables or disables [automatic storage scaling / volume expansion](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -59,7 +59,7 @@ This option is deprecated and will be removed in version 1.23.0. Use the [`stora
 
 ### `storageScaling.enableVolumeScaling`
 
-Enables or disables [storage scaling / volume expansion](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html#storage-resizing-with-volume-expansion-capability) with Volume Expansion capability.
+Enables or disables [storage scaling / volume expansion](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability) with Volume Expansion capability.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -67,7 +67,7 @@ Enables or disables [storage scaling / volume expansion](https://docs.percona.co
 
 ### `storageScaling.enableExternalAutoscaling`
 
-Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Storage resizing with Volume Expansion capability](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html#storage-resizing-with-volume-expansion-capability)
+Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Storage resizing with Volume Expansion capability](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability)
 
 | Value type | Example |
 | ---------- | ------- |
@@ -75,7 +75,7 @@ Enables or disables the use of external volume autoscaler. When disabled, the Op
 
 ### `storageScaling.autoscaling.enabled`
 
-Enables or disables automatic storage resizing based on user-defined thresholds. Read more about this feature in [Automatic storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html#automatic-storage-resizing).
+Enables or disables automatic storage resizing based on user-defined thresholds. Read more about this feature in [Automatic storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md#automatic-storage-resizing).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -115,7 +115,7 @@ Pause/resume: setting it to `true` gracefully stops the cluster, and setting it 
 
 ### `secretsName`
 
-A name for [users secrets](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#users).
+A name for [users secrets](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#users).
 
 | Value type | Example            |
 | ---------- | ------------------ |
@@ -131,7 +131,7 @@ Version of the Operator the Custom Resource belongs to.
 
 ### `ignoreAnnotations`
 
-The list of annotations [to be ignored](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.html#annotations-ignore) by the Operator.
+The list of annotations [to be ignored](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.md#annotations-ignore) by the Operator.
 
 | Value type | Example                  |
 | ---------- | ------------------------ |
@@ -139,7 +139,7 @@ The list of annotations [to be ignored](https://docs.percona.com/percona-operato
 
 ### `ignoreLabels`
 
-The list of labels [to be ignored](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.html#annotations-ignore) by the Operator.
+The list of labels [to be ignored](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/annotations.md#annotations-ignore) by the Operator.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -147,7 +147,7 @@ The list of labels [to be ignored](https://docs.percona.com/percona-operator-for
 
 ### `vaultSecretName`
 
-A secret for the [HashiCorp Vault](https://www.vaultproject.io/) to carry on [Data at Rest Encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.html).
+A secret for the [HashiCorp Vault](https://www.vaultproject.io/) to carry on [Data at Rest Encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.md).
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -155,7 +155,7 @@ A secret for the [HashiCorp Vault](https://www.vaultproject.io/) to carry on [Da
 
 ### `sslSecretName`
 
-A secret with TLS certificate generated for *external* communications, see [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.html) for details.
+A secret with TLS certificate generated for *external* communications, see [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.md) for details.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -163,7 +163,7 @@ A secret with TLS certificate generated for *external* communications, see [Tran
 
 ### `sslInternalSecretName`
 
-A secret with TLS certificate generated for *internal* communications, see [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.html) for details.
+A secret with TLS certificate generated for *internal* communications, see [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.md) for details.
 
 | Value type | Example                 |
 | ---------- | ----------------------- |
@@ -171,7 +171,7 @@ A secret with TLS certificate generated for *internal* communications, see [Tran
 
 ### `logCollectorSecretName`
 
-A secret for the [Fluent Bit Log Collector](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/persistent-logging.html).
+A secret for the [Fluent Bit Log Collector](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/persistent-logging.md).
 
 | Value type | Example                    |
 | ---------- | -------------------------- |
@@ -187,7 +187,7 @@ An alternative image for the initial Operator installation. **This option is dep
 
 ### `updateStrategy`
 
-A strategy the Operator uses for [upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.html#update-strategies).
+A strategy the Operator uses for [upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.md#update-strategies).
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -293,11 +293,11 @@ The [Kubernetes memory requests](https://kubernetes.io/docs/concepts/configurati
 
 ## TLS (extended cert-manager configuration section)
 
-The `tls` section in the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/main/deploy/cr.yaml) file contains various configuration options for additional customization of the [TLS cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.html).
+The `tls` section in the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/main/deploy/cr.yaml) file contains various configuration options for additional customization of the [TLS cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.md).
 
 ### `tls.enabled`
 
-Enables or disables the [TLS encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.html). If set to `false`, it also requires setting `unsafeFlags.tls option to`true\`.
+Enables or disables the [TLS encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/TLS.md). If set to `false`, it also requires setting `unsafeFlags.tls option to`true\`.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -365,7 +365,7 @@ The Version Service URL used to check versions compatibility for upgrade.
 
 ### `upgradeOptions.apply`
 
-Specifies how [updates are processed](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-automatic.html) by the Operator. `Never` or `Disabled` will completely disable automatic upgrades, otherwise it can be set to `Latest` or `Recommended` or to a specific version string of Percona XtraDB Cluster (e.g. `8.0.19-10.1`) that is wished to be version-locked (so that the user can control the version running, but use automatic upgrades to move between them).
+Specifies how [updates are processed](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-automatic.md) by the Operator. `Never` or `Disabled` will completely disable automatic upgrades, otherwise it can be set to `Latest` or `Recommended` or to a specific version string of Percona XtraDB Cluster (e.g. `8.0.19-10.1`) that is wished to be version-locked (so that the user can control the version running, but use automatic upgrades to move between them).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -393,7 +393,7 @@ The size of the Percona XtraDB cluster must be 3 or 5 for [High Availability](ht
 
 ### `pxc.image`
 
-The Docker image of the Percona cluster used (actual image names for Percona XtraDB Cluster 8.0 and Percona XtraDB Cluster 5.7 can be found [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html)).
+The Docker image of the Percona cluster used (actual image names for Percona XtraDB Cluster 8.0 and Percona XtraDB Cluster 5.7 can be found [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md)).
 
 | Value type | Example                                      |
 | ---------- | -------------------------------------------- |
@@ -401,7 +401,7 @@ The Docker image of the Percona cluster used (actual image names for Percona Xtr
 
 ### `pxc.autoRecovery`
 
-Turns [Automatic Crash Recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/recovery.html#automatic-crash-recovery) on or off.
+Turns [Automatic Crash Recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/recovery.md#automatic-crash-recovery) on or off.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -411,7 +411,7 @@ Turns [Automatic Crash Recovery](https://docs.percona.com/percona-operator-for-x
 
 Limits how many State Snapshot Transfer (SST) retries a joining node can perform before it stops retrying and remains running but unready.
 
-Use this option to avoid endless SST retry loops and make recovery behavior predictable. For details about behavior and recovery steps, see [Limit SST retries](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.html).
+Use this option to avoid endless SST retry loops and make recovery behavior predictable. For details about behavior and recovery steps, see [Limit SST retries](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md).
 
 | Value type        | Example |
 | ----------------- | ------- |
@@ -495,7 +495,7 @@ The [Kubernetes annotations](https://kubernetes.io/docs/concepts/overview/workin
 
 ### `pxc.replicationChannels.name`
 
-Name of the replication channel for [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html).
+Name of the replication channel for [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -503,7 +503,7 @@ Name of the replication channel for [cross-site replication](https://docs.percon
 
 ### `pxc.replicationChannels.isSource`
 
-Should the cluster act as Source (`true`) or Replica (`false`) in [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html).
+Should the cluster act as Source (`true`) or Replica (`false`) in [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -527,7 +527,7 @@ The interval between reconnection attempts in seconds to be used by Replica when
 
 ### `pxc.replicationChannels.configuration.ssl`
 
-Turns SSL for [replication channels](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) on or off.
+Turns SSL for [replication channels](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) on or off.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -535,7 +535,7 @@ Turns SSL for [replication channels](https://docs.percona.com/percona-operator-f
 
 ### `pxc.replicationChannels.configuration.sslSkipVerify`
 
-Turns the host name identity verification for SSL-based [replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) on or off.
+Turns the host name identity verification for SSL-based [replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) on or off.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -543,7 +543,7 @@ Turns the host name identity verification for SSL-based [replication](https://do
 
 ### `pxc.replicationChannels.configuration.ca`
 
-The path name of the Certificate Authority (CA) certificate file to be used if the SSL for [replication channels](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) is turned on.
+The path name of the Certificate Authority (CA) certificate file to be used if the SSL for [replication channels](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) is turned on.
 
 | Value type | Example                 |
 | ---------- | ----------------------- |
@@ -551,7 +551,7 @@ The path name of the Certificate Authority (CA) certificate file to be used if t
 
 ### `pxc.replicationChannels.sourcesList.host`
 
-For the [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) Replica cluster, this key should contain the hostname or IP address of the Source cluster.
+For the [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) Replica cluster, this key should contain the hostname or IP address of the Source cluster.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -559,7 +559,7 @@ For the [cross-site replication](https://docs.percona.com/percona-operator-for-x
 
 ### `pxc.replicationChannels.sourcesList.port`
 
-For the [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) Replica cluster, this key should contain the Source port number.
+For the [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) Replica cluster, this key should contain the Source port number.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -567,7 +567,7 @@ For the [cross-site replication](https://docs.percona.com/percona-operator-for-x
 
 ### `pxc.replicationChannels.sourcesList.weight`
 
-For the [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) Replica cluster, this key should contain the Source cluster weight (varies from `1` to `100`, the cluster with the higher number will be selected as the replication source first).
+For the [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) Replica cluster, this key should contain the Source cluster weight (varies from `1` to `100`, the cluster with the higher number will be selected as the replication source first).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -723,7 +723,7 @@ When the [liveness probe](https://kubernetes.io/docs/tasks/configure-pod-contain
 
 ### `pxc.envVarsSecret`
 
-A secret with environment variables, see [Define environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.html) for details.
+A secret with environment variables, see [Define environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md) for details.
 
 | Value type | Example              |
 | ---------- | -------------------- |
@@ -735,7 +735,7 @@ Specifies which memory allocator to use for the MySQL process. Available since O
 
 Supported values: `jemalloc`, `tcmalloc`. When left empty or omitted, the default `libc` allocator is used.
 
-For how the Operator handles `jemalloc` memory allocator, see [Correct `jemalloc` path on ARM64 based on Percona XtraDB Cluster version](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.html#version-aware-jemalloc-path-selection-on-arm64-architectures-for-optimized-memory-usage).
+For how the Operator handles `jemalloc` memory allocator, see [Correct `jemalloc` path on ARM64 based on Percona XtraDB Cluster version](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.md#version-aware-jemalloc-path-selection-on-arm64-architectures-for-optimized-memory-usage).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -939,7 +939,7 @@ The [Kubernetes API group](https://kubernetes.io/docs/reference/using-api/#api-g
 
 ### `pxc.extraPVCs.name`
 
-The name of the volume provisioned for the external PersistentVolumeClaim that you mount to Percona XtraDB Cluster pods. In such a way you can attach pre-existing storage volumes to your database instances for use cases such as importing data, sharing configuration files, or accessing external datasets. For more information, see [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.html). You can configure external PVCs for both new and running clusters.
+The name of the volume provisioned for the external PersistentVolumeClaim that you mount to Percona XtraDB Cluster pods. In such a way you can attach pre-existing storage volumes to your database instances for use cases such as importing data, sharing configuration files, or accessing external datasets. For more information, see [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.md). You can configure external PVCs for both new and running clusters.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -1027,7 +1027,7 @@ Name of the [Kubernetes Runtime Class](https://kubernetes.io/docs/concepts/conta
 
 ### `pxc.sidecars.image`
 
-Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for Percona XtraDB Cluster Pods.
+Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for Percona XtraDB Cluster Pods.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -1035,7 +1035,7 @@ Image for the [custom sidecar container](https://docs.percona.com/percona-operat
 
 ### `pxc.sidecars.command`
 
-Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for Percona XtraDB Cluster Pods.
+Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for Percona XtraDB Cluster Pods.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -1043,7 +1043,7 @@ Command for the [custom sidecar container](https://docs.percona.com/percona-oper
 
 ### `pxc.sidecars.args`
 
-Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for Percona XtraDB Cluster Pods.
+Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for Percona XtraDB Cluster Pods.
 
 | Value type | Example                                                                        |
 | ---------- | ------------------------------------------------------------------------------ |
@@ -1051,7 +1051,7 @@ Command arguments for the [custom sidecar container](https://docs.percona.com/pe
 
 ### `pxc.sidecars.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for Percona XtraDB Cluster Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for Percona XtraDB Cluster Pods.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -1171,7 +1171,7 @@ This field is deprecated and will be removed in version 1.22.0. Use the [`haprox
 
 ### `haproxy.configuration`
 
-The [custom HAProxy configuration file](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html#passing-custom-configuration-options-to-haproxy) contents.
+The [custom HAProxy configuration file](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md#passing-custom-configuration-options-to-haproxy) contents.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1315,7 +1315,7 @@ The [Kubernetes memory requests](https://kubernetes.io/docs/concepts/configurati
 
 ### `haproxy.envVarsSecret`
 
-A secret with environment variables, see [Define environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.html) for details.
+A secret with environment variables, see [Define environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md) for details.
 
 | Value type | Example              |
 | ---------- | -------------------- |
@@ -1435,7 +1435,7 @@ If available it makes a [topologyKey](https://kubernetes.io/docs/concepts/config
 
 ### `haproxy.extraPVCs.name`
 
-The name of the volume provisioned for the external PersistentVolumeClaim that you mount to HAProxy pods. In such a way you can attach pre-existing storage volumes to your database instances for use cases such as importing data, sharing configuration files, or accessing external datasets. For more information, see [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.html). You can configure external PVCs for both new and running clusters.
+The name of the volume provisioned for the external PersistentVolumeClaim that you mount to HAProxy pods. In such a way you can attach pre-existing storage volumes to your database instances for use cases such as importing data, sharing configuration files, or accessing external datasets. For more information, see [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.md). You can configure external PVCs for both new and running clusters.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -1747,7 +1747,7 @@ Name of the [Kubernetes Runtime Class](https://kubernetes.io/docs/concepts/conta
 
 ### `haproxy.sidecars.image`
 
-Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the HAProxy Pod.
+Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the HAProxy Pod.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -1755,7 +1755,7 @@ Image for the [custom sidecar container](https://docs.percona.com/percona-operat
 
 ### `haproxy.sidecars.command`
 
-Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the HAProxy Pod.
+Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the HAProxy Pod.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -1763,7 +1763,7 @@ Command for the [custom sidecar container](https://docs.percona.com/percona-oper
 
 ### `haproxy.sidecars.args`
 
-Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the HAProxy Pod.
+Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the HAProxy Pod.
 
 | Value type | Example                                                                        |
 | ---------- | ------------------------------------------------------------------------------ |
@@ -1771,7 +1771,7 @@ Command arguments for the [custom sidecar container](https://docs.percona.com/pe
 
 ### `haproxy.sidecars.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the HAProxy Pod.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the HAProxy Pod.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -1833,7 +1833,7 @@ The `proxysql` section in the [deploy/cr.yaml](https://github.com/percona/percon
 
 Enables or disables [load balancing with ProxySQL](https://docs.percona.com/percona-xtradb-cluster/8.4/load-balance-proxysql.html) Services.
 
-You can also switch to ProxySQL on a running cluster starting with Operator 1.19.0. See [Switching from one proxy to another](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.html).
+You can also switch to ProxySQL on a running cluster starting with Operator 1.19.0. See [Switching from one proxy to another](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1873,7 +1873,7 @@ The [Kubernetes imagePullSecrets](https://kubernetes.io/docs/concepts/configurat
 
 ### `proxysql.configuration`
 
-The [custom ProxySQL configuration file](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html#passing-custom-configuration-options-to-proxysql) contents.
+The [custom ProxySQL configuration file](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md#passing-custom-configuration-options-to-proxysql) contents.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2037,7 +2037,7 @@ The [Kubernetes memory requests](https://kubernetes.io/docs/concepts/configurati
 
 ### `proxysql.envVarsSecret`
 
-A secret with environment variables, see [Define environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.html) for details.
+A secret with environment variables, see [Define environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md) for details.
 
 | Value type | Example              |
 | ---------- | -------------------- |
@@ -2047,7 +2047,7 @@ A secret with environment variables, see [Define environment variables](https://
 
 Enables the external ProxySQL scheduler for even distribution of read/write traffic across Percona XtraDB Cluster nodes. Available since Operator version 1.19.0
 
-See [ProxySQL scheduler](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html#proxysql-scheduler-tech-preview) for more information.
+See [ProxySQL scheduler](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md#proxysql-scheduler-tech-preview) for more information.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2271,7 +2271,7 @@ The [Kubernetes PersistentVolumeClaim](https://kubernetes.io/docs/concepts/stora
 
 ### `proxysql.extraPVCs.name`
 
-The name of the volume provisioned for the external PersistentVolumeClaim that you mount to ProxySQL pods. In such a way you can attach pre-existing storage volumes to your database instances for use cases such as importing data, sharing configuration files, or accessing external datasets. For more information, see [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.html). You can configure external PVCs for both new and running clusters.
+The name of the volume provisioned for the external PersistentVolumeClaim that you mount to ProxySQL pods. In such a way you can attach pre-existing storage volumes to your database instances for use cases such as importing data, sharing configuration files, or accessing external datasets. For more information, see [Add external PersistentVolumeClaims to the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/external-pvc.md). You can configure external PVCs for both new and running clusters.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -2367,7 +2367,7 @@ Name of the [Kubernetes Runtime Class](https://kubernetes.io/docs/concepts/conta
 
 ### `proxysql.sidecars.image`
 
-Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the ProxySQL Pod.
+Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the ProxySQL Pod.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -2375,7 +2375,7 @@ Image for the [custom sidecar container](https://docs.percona.com/percona-operat
 
 ### `proxysql.sidecars.command`
 
-Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the ProxySQL Pod.
+Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the ProxySQL Pod.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -2383,7 +2383,7 @@ Command for the [custom sidecar container](https://docs.percona.com/percona-oper
 
 ### `proxysql.sidecars.args`
 
-Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the ProxySQL Pod.
+Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the ProxySQL Pod.
 
 | Value type | Example                                                                        |
 | ---------- | ------------------------------------------------------------------------------ |
@@ -2391,7 +2391,7 @@ Command arguments for the [custom sidecar container](https://docs.percona.com/pe
 
 ### `proxysql.sidecars.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for the ProxySQL Pod.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for the ProxySQL Pod.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -2459,7 +2459,7 @@ The `logcollector` section in the [deploy/cr.yaml](https://github.com/percona/pe
 
 ### `logcollector.enabled`
 
-Enables or disables [cluster-level logging with Fluent Bit](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/persistent-logging.html).
+Enables or disables [cluster-level logging with Fluent Bit](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/persistent-logging.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2523,7 +2523,7 @@ References a ConfigMap containing additional logrotate configuration. The key na
 
 ## Users section
 
-The `users` section in the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/main/deploy/cr.yaml) file contains various configuration options [to configure custom MySQL users via the Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#create-users-in-the-custom-resource).
+The `users` section in the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/main/deploy/cr.yaml) file contains various configuration options [to configure custom MySQL users via the Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#create-users-in-the-custom-resource).
 
 ### `users.name`
 
@@ -2857,7 +2857,7 @@ The [Amazon S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingBuck
 
 The [AWS region](https://docs.aws.amazon.com/general/latest/gr/rande.html) to use. Set this explicitly for Amazon S3 and S3-compatible storage alike — the Operator derives the storage endpoint from it whenever you don’t also set `endpointUrl`, and a real cloud provider rejects a request signed for the wrong region.
 
-If you leave `region` unset, the fallback depends on which component reads it: the backup and restore Jobs fall back to `us-west-2`, while [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html) requires the value explicitly and fails to start without it. Don’t rely on either fallback — set `region` to the value your storage actually uses.
+If you leave `region` unset, the fallback depends on which component reads it: the backup and restore Jobs fall back to `us-west-2`, while [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md) requires the value explicitly and fails to start without it. Don’t rely on either fallback — set `region` to the value your storage actually uses.
 
 | Value type | Example     |
 | ---------- | ----------- |
@@ -2905,7 +2905,7 @@ Enables you to specify the checksum algorithm used to verify data integrity duri
 
 See the [list of supported checksum algorithms](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html) .
 
-This option applies to [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html) binary log uploads and to backups made with the [XtraBackup sidecar method](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.html). The default SST backup method doesn’t use it.
+This option applies to [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md) binary log uploads and to backups made with the [XtraBackup sidecar method](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-methods.md). The default SST backup method doesn’t use it.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -2913,7 +2913,7 @@ This option applies to [point-in-time recovery](https://docs.percona.com/percona
 
 ### `backup.storages.STORAGE-NAME.s3.caBundle.name`
 
-The name of the Secret that stores custom TLS certificates for TLS communication with S3 storage. See [Configure TLS verification with custom certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.html#configure-tls-verification-with-custom-certificates) for more information.
+The name of the Secret that stores custom TLS certificates for TLS communication with S3 storage. See [Configure TLS verification with custom certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.md#configure-tls-verification-with-custom-certificates) for more information.
 
 | Value type | Example               |
 | ---------- | --------------------- |
@@ -2921,7 +2921,7 @@ The name of the Secret that stores custom TLS certificates for TLS communication
 
 ### `backup.storages.STORAGE-NAME.s3.caBundle.key`
 
-The custom CA certificate for TLS communication with S3 storage. See [Configure TLS verification with custom certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.html#configure-tls-verification-with-custom-certificates) for more information.
+The custom CA certificate for TLS communication with S3 storage. See [Configure TLS verification with custom certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.md#configure-tls-verification-with-custom-certificates) for more information.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -3217,7 +3217,7 @@ The name of the storage for the backups configured in the `storages` or `fs-pvc`
 
 ### `backup.pitr.enabled`
 
-Enables or disables [point-in-time-recovery functionality](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html).
+Enables or disables [point-in-time-recovery functionality](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md).
 
 | Value type | Example |
 | ---------- | ------- |

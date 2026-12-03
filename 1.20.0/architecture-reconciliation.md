@@ -2,7 +2,7 @@
 
 # How the Operator reacts to changes
 
-This page explains what the Operator does after you change the [Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.html#custom-resource): when it acts, in which order, which changes restart Pods, and what the cluster status tells you while the change is applied.
+This page explains what the Operator does after you change the [Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md#custom-resource): when it acts, in which order, which changes restart Pods, and what the cluster status tells you while the change is applied.
 
 ## What a reconcile is
 
@@ -11,7 +11,7 @@ The `PerconaXtraDBCluster` Custom Resource describes the *desired state* of the 
 ## What triggers a reconcile
 
 - **A change to the Custom Resource**, or to the users Secret named in `spec.secretsName`.
-- **A periodic re-check.** After each successful pass, the Operator reconciles the cluster again about 5 seconds later. Because of this, manual edits to the objects the Operator manages, such as a [StatefulSet](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.html#statefulset) or a Service, are reverted within seconds. Make changes in the Custom Resource instead.
+- **A periodic re-check.** After each successful pass, the Operator reconciles the cluster again about 5 seconds later. Because of this, manual edits to the objects the Operator manages, such as a [StatefulSet](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md#statefulset) or a Service, are reverted within seconds. Make changes in the Custom Resource instead.
 - **A retry after an error.** If a pass fails, the Operator retries it with an increasing delay.
 
 Why the Operator seems to do nothing after an error
@@ -20,15 +20,15 @@ After a failed pass, the Operator doesn’t re-check the cluster every 5 seconds
 
 Any change to the Custom Resource starts a new pass immediately. To trigger one without changing the configuration, add or update an annotation:
 
-```
+```bash
 kubectl annotate pxc cluster1 percona.com/reconcile-trigger="$(date +%s)" --overwrite
 ```
 
 The annotation name is arbitrary; the Operator doesn’t read it. Restarting the Operator Pod also resets the backoff.
 
-Only one Operator Pod is active at a time; if you run several replicas, they elect a leader. The Operator watches the namespaces listed in the `WATCH_NAMESPACE` environment variable, or all namespaces if it is empty. See [Single-namespace and multi-namespace deployment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html).
+Only one Operator Pod is active at a time; if you run several replicas, they elect a leader. The Operator watches the namespaces listed in the `WATCH_NAMESPACE` environment variable, or all namespaces if it is empty. See [Single-namespace and multi-namespace deployment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md).
 
-The `MAX_CONCURRENT_RECONCILES` environment variable of the Operator Deployment sets how many objects of each kind the Operator reconciles in parallel. It applies separately to clusters, backups and restores. The default is `1`: the Operator reconciles one cluster at a time, and other clusters wait in the queue. A pass can take long, because a [Smart Update](#how-smart-update-works) waits inside the pass for each restarted Pod. If you run many clusters with one Operator, raise this value. See [Configure concurrency for a cluster reconciliation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.html) and [`MAX_CONCURRENT_RECONCILES`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.html#max_concurrent_reconciles).
+The `MAX_CONCURRENT_RECONCILES` environment variable of the Operator Deployment sets how many objects of each kind the Operator reconciles in parallel. It applies separately to clusters, backups and restores. The default is `1`: the Operator reconciles one cluster at a time, and other clusters wait in the queue. A pass can take long, because a [Smart Update](#how-smart-update-works) waits inside the pass for each restarted Pod. If you run many clusters with one Operator, raise this value. See [Configure concurrency for a cluster reconciliation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/reconciliation-concurrency.md) and [`MAX_CONCURRENT_RECONCILES`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md#max_concurrent_reconciles).
 
 ## Order of operations
 
@@ -52,26 +52,26 @@ flowchart TD
 
 ## What happens when I change a field
 
-| Field                                                                                         | What the Operator does                                                                                                                                                                                                                                                                 | Restart?                                                            |
-| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `pxc.size`, `haproxy.size`, `proxysql.size`                                                   | Changes the number of replicas. The new size must pass the safety checks, see [Unsafe configurations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-responsibilities.html#unsafe-configurations)                                                    | No                                                                  |
-| Image, resources, environment variables, affinity, sidecars                                   | Updates the Pod template                                                                                                                                                                                                                                                               | Yes, a rolling restart; for database Pods in the Smart Update order |
-| `pxc.configuration`                                                                           | Updates the ConfigMap. The `percona.com/configuration-hash` annotation on the Pods changes                                                                                                                                                                                             | Yes                                                                 |
-| Contents of the TLS Secrets, the Vault Secret, or the environment variables Secret            | The hash annotations on the Pods change                                                                                                                                                                                                                                                | Yes                                                                 |
-| A system user password in the users Secret                                                    | Changes the password in the database, then restarts only the components that use this user. See [System users](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#system-users)                                                                            | Yes, selectively                                                    |
-| Storage size, `pxc.volumeSpec.persistentVolumeClaim.resources.requests.storage` (larger only) | Patches the PVCs and recreates the StatefulSet without deleting its Pods. Requires `storageScaling.enableVolumeScaling`. See [Resize storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html)                                         | No                                                                  |
-| `haproxy.enabled`, `proxysql.enabled`                                                         | Creates or deletes the proxy StatefulSet and Services. HAProxy has no PVCs. The ProxySQL PVCs are kept unless the `percona.com/delete-proxysql-pvc` finalizer is set. See [Switch the proxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.html) | Proxy Pods only                                                     |
-| `pause: true`                                                                                 | Scales all components to 0 and removes the binlog collector                                                                                                                                                                                                                            | Pods stop                                                           |
-| `tls.enabled`                                                                                 | Pauses the cluster, changes the certificates, and starts the cluster again                                                                                                                                                                                                             | Full stop and start                                                 |
-| `upgradeOptions.apply`                                                                        | On the `upgradeOptions.schedule`, checks for new versions and writes new images into the Custom Resource, which triggers a Smart Update                                                                                                                                                | Yes, when a new version is applied                                  |
+| Field                                                                                         | What the Operator does                                                                                                                                                                                                                                                               | Restart?                                                            |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `pxc.size`, `haproxy.size`, `proxysql.size`                                                   | Changes the number of replicas. The new size must pass the safety checks, see [Unsafe configurations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-responsibilities.md#unsafe-configurations)                                                    | No                                                                  |
+| Image, resources, environment variables, affinity, sidecars                                   | Updates the Pod template                                                                                                                                                                                                                                                             | Yes, a rolling restart; for database Pods in the Smart Update order |
+| `pxc.configuration`                                                                           | Updates the ConfigMap. The `percona.com/configuration-hash` annotation on the Pods changes                                                                                                                                                                                           | Yes                                                                 |
+| Contents of the TLS Secrets, the Vault Secret, or the environment variables Secret            | The hash annotations on the Pods change                                                                                                                                                                                                                                              | Yes                                                                 |
+| A system user password in the users Secret                                                    | Changes the password in the database, then restarts only the components that use this user. See [System users](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#system-users)                                                                            | Yes, selectively                                                    |
+| Storage size, `pxc.volumeSpec.persistentVolumeClaim.resources.requests.storage` (larger only) | Patches the PVCs and recreates the StatefulSet without deleting its Pods. Requires `storageScaling.enableVolumeScaling`. See [Resize storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md)                                         | No                                                                  |
+| `haproxy.enabled`, `proxysql.enabled`                                                         | Creates or deletes the proxy StatefulSet and Services. HAProxy has no PVCs. The ProxySQL PVCs are kept unless the `percona.com/delete-proxysql-pvc` finalizer is set. See [Switch the proxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md) | Proxy Pods only                                                     |
+| `pause: true`                                                                                 | Scales all components to 0 and removes the binlog collector                                                                                                                                                                                                                          | Pods stop                                                           |
+| `tls.enabled`                                                                                 | Pauses the cluster, changes the certificates, and starts the cluster again                                                                                                                                                                                                           | Full stop and start                                                 |
+| `upgradeOptions.apply`                                                                        | On the `upgradeOptions.schedule`, checks for new versions and writes new images into the Custom Resource, which triggers a Smart Update                                                                                                                                              | Yes, when a new version is applied                                  |
 
 ## Update strategies
 
-When a change requires restarting Pods, the `updateStrategy` option in the Custom Resource decides how it happens. See also [Update strategies](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.html#update-strategies).
+When a change requires restarting Pods, the `updateStrategy` option in the Custom Resource decides how it happens. See also [Update strategies](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update.md#update-strategies).
 
 - **`SmartUpdate`** (default). The Operator restarts database Pods itself, one at a time, and is aware of the client traffic: it asks the proxy which node currently receives writes and restarts that node last. With ProxySQL, it also waits until each restarted node is back in its hostgroup before it moves on. Proxy Pods use a regular Kubernetes rolling update.
-- **`RollingUpdate`**. Kubernetes restarts the Pods with a native StatefulSet rolling update, without [Galera](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.html#galera) awareness. It waits for each Pod to become ready, but it doesn’t pause for a running backup, doesn’t wait for ProxySQL to bring the node online, doesn’t require a ready proxy, and doesn’t stop early when a Pod can’t start.
-- **`OnDelete`**. Nothing restarts until you delete a Pod; Kubernetes then recreates it with the new configuration. See [Manual upgrade](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.html).
+- **`RollingUpdate`**. Kubernetes restarts the Pods with a native StatefulSet rolling update, without [Galera](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md#galera) awareness. It waits for each Pod to become ready, but it doesn’t pause for a running backup, doesn’t wait for ProxySQL to bring the node online, doesn’t require a ready proxy, and doesn’t stop early when a Pod can’t start.
+- **`OnDelete`**. Nothing restarts until you delete a Pod; Kubernetes then recreates it with the new configuration. See [Manual upgrade](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md).
 
 ### How Smart Update works
 
@@ -101,9 +101,9 @@ Smart Update requires an enabled proxy (HAProxy or ProxySQL) that is ready. It s
 
 ### Automatic upgrades
 
-With `upgradeOptions.apply` set to `Recommended`, `Latest` or a specific version, the Operator checks the Percona Version Service on the `upgradeOptions.schedule` (by default, daily at 04:00) and, if a new version is available, writes the new images into the Custom Resource. The Smart Update then rolls them out. The check runs only when the cluster is `ready`. The default value `Disabled` turns automatic upgrades off. See [Automatic minor upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-automatic.html).
+With `upgradeOptions.apply` set to `Recommended`, `Latest` or a specific version, the Operator checks the Percona Version Service on the `upgradeOptions.schedule` (by default, daily at 04:00) and, if a new version is available, writes the new images into the Custom Resource. The Smart Update then rolls them out. The check runs only when the cluster is `ready`. The default value `Disabled` turns automatic upgrades off. See [Automatic minor upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-automatic.md).
 
-Upgrade the Operator itself and its CRDs before you raise `spec.crVersion`. See [Upgrade CRD and the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-operator.html).
+Upgrade the Operator itself and its CRDs before you raise `spec.crVersion`. See [Upgrade CRD and the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-operator.md).
 
 ## Status
 
@@ -130,12 +130,12 @@ The cluster is `ready` only when all of the following are true:
 If the cluster stays in `initializing` for a long time, one of the conditions above is not met. A `ready` cluster also goes back to `initializing` as soon as one of its Pods becomes unready, for example after a container restart. Compare `status.pxc.ready` with `status.pxc.size`, and the same fields under `status.haproxy` or `status.proxysql`, to see which component is affected. The usual causes:
 
 - **A rollout is pending.** Some Pods still run the previous revision, for example because a Smart Update is waiting for a backup to finish or for a node to become `Synced`. Check the Operator logs.
-- **A database node isn’t `Synced`.** The node is still receiving an [SST](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.html#sst), or it cannot join the cluster. Check the `pxc` container logs.
-- **A [PVC](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.html#pvc) resize is in progress.** The cluster stays in `initializing` until the resize finishes. Check the PVC events.
+- **A database node isn’t `Synced`.** The node is still receiving an [SST](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md#sst), or it cannot join the cluster. Check the `pxc` container logs.
+- **A [PVC](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/glossary.md#pvc) resize is in progress.** The cluster stays in `initializing` until the resize finishes. Check the PVC events.
 - **No endpoint has been assigned.** The `LoadBalancer` Service is waiting for the cloud provider. Check `kubectl get svc`.
 - **A Pod cannot be scheduled.** The status message shows the scheduler’s reason.
 
-The status does not show everything. If the state looks wrong but there is no message, read the Operator logs. See [Which layer is it?](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.html#which-layer-is-it).
+The status does not show everything. If the state looks wrong but there is no message, read the Operator logs. See [Which layer is it?](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md#which-layer-is-it).
 
 ## Pause
 
@@ -146,14 +146,14 @@ Setting `spec.pause: true` stops the cluster gracefully:
 - Smart Updates are not run.
 - The status changes to `paused` when all Pods have stopped.
 
-Set `spec.pause: false` to start the cluster again. The Operator also pauses the cluster itself during a restore and when you turn TLS on or off. See [Pause/resume Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.html).
+Set `spec.pause: false` to start the cluster again. The Operator also pauses the cluster itself during a restore and when you turn TLS on or off. See [Pause/resume Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md).
 
 ## Next steps
 
-[Key workflows](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-workflows.html)
+[Key workflows](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture-workflows.md)
 
 ## See also
 
-- [Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html)
-- [Pause/resume Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.html)
-- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.html)
+- [Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md)
+- [Pause/resume Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md)
+- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug.md)

@@ -6,13 +6,13 @@
 
 Events can be checked by the following command
 
-```
+```bash
 kubectl get events
 ```
 
 Expected output
 
-```
+```text
 LAST SEEN   TYPE      REASON                   OBJECT                                                                   MESSAGE
 38m         Normal    Provisioning             persistentvolumeclaim/xb-cron-pxc-pxc-backup-stora-202211231300-3qf7g    External provisioner is provisioning volume for claim "default/xb-cron-pxc-pxc-backup-stora-202211231300-3qf7g"
 ...
@@ -20,13 +20,13 @@ LAST SEEN   TYPE      REASON                   OBJECT                           
 
 Events capture many information happening at Kubernetes level and provide valuable information. By default, the ordering of events cannot be guaranteed. Use the following command to sort the output in a reverse chronological fashion.
 
-```
+```bash
 kubectl get events --sort-by=".lastTimestamp"
 ```
 
 Expected output
 
-```
+```text
 LAST SEEN   TYPE      REASON                   OBJECT                                                                   MESSAGE
 13m         Normal    Created                  pod/xb-cron-pxc-pxc-backup-stora-2022112313300-3qf7g-brxmv               Created container xtrabackup
 13m         Normal    Started                  pod/xb-cron-pxc-pxc-backup-stora-2022112313300-3qf7g-brxmv               Started container xtrabackup
@@ -38,13 +38,13 @@ When there are too many events and there is a need of filtering output, tools li
 
 Example:
 
-```
+```bash
 kubectl get events -oyaml | yq .items[0]
 ```
 
 Expected output
 
-```
+```text
 apiVersion: v1
 count: 2
 eventTime: null
@@ -75,19 +75,19 @@ type: Warning
 
 Flag `--field-selector` can be used to filter out the output as well. For example, the following command provides events of Pod only:
 
-```
+```bash
 kubectl get events --field-selector involvedObject.kind=Pod
 ```
 
 More fields can be added to the field-selector flag for filtering events further. Example: the following command provides events of Pod by name `xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s`.
 
-```
+```bash
 kubectl get events --field-selector involvedObject.kind=Pod,involvedObject.name=xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s
 ```
 
 Expected output
 
-```
+```text
 LAST SEEN   TYPE      REASON                   OBJECT                                                      MESSAGE
 53m         Warning   FailedScheduling         pod/xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s   0/6 nodes are available: 6 pod has unbound immediate PersistentVolumeClaims.
 53m         Normal    NotTriggerScaleUp        pod/xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s   pod didn't trigger scale-up: 3 pod has unbound immediate PersistentVolumeClaims
@@ -95,13 +95,13 @@ LAST SEEN   TYPE      REASON                   OBJECT                           
 
 Same way you can query events for other Kubernetes object (StatefulSet, Custom Resource, etc.) to investigate any problems to them:
 
-```
+```bash
 kubectl get events --field-selector involvedObject.kind=PerconaXtraDBCluster,involvedObject.name=cluster1
 ```
 
 Expected output
 
-```
+```text
 LAST SEEN   TYPE      REASON                     OBJECT                        MESSAGE
 10m         Warning   AsyncReplicationNotReady   perconaservermysql/cluster1   cluster1-mysql-1: [not_replicating]
 ...
@@ -109,13 +109,13 @@ LAST SEEN   TYPE      REASON                     OBJECT                        M
 
 Alternatively, you can see events for a specific object in the output of `kubectl describe` command:
 
-```
+```bash
 kubectl describe ps cluster1
 ```
 
 Expected output
 
-```
+```text
 Name:         cluster1
 ...
 Events:

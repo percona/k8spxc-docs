@@ -44,5 +44,5 @@ To restore from an encrypted backup, you **must have the original master encrypt
 
 Choose a setup guide based on your security requirements:
 
-- [Configure data-at-rest encryption without TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup.html) - For development and testing environments
-- [Configure data-at-rest encryption with TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup-tls.html) - For production environments requiring encrypted communication
+- [Configure data-at-rest encryption without TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup.md) - For development and testing environments
+- [Configure data-at-rest encryption with TLS](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup-tls.md) - For production environments requiring encrypted communication

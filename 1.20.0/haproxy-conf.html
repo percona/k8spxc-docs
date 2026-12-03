@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6880,7 +6880,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1 id="configuring-load-balancing-with-haproxy">Configuring Load Balancing with HAProxy<a data-markdown-ignore class="headerlink" href="#configuring-load-balancing-with-haproxy" title="Permanent link">¶</a></h1>
 <p>This page describes how to configure and customize HAProxy for your Percona XtraDB Cluster. For information about choosing between HAProxy and ProxySQL, see <a href="load-balancing.html">Configure load balancing</a>.</p>
 <p>Use the following command to enable HAProxy:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">     "haproxy": {</span>
 <span class="s1">        "enabled": true,</span>
@@ -6936,7 +6936,7 @@ Custom Resource option enables or disables <code>cluster1-haproxy-replicas</code
 <li><code>haproxy.exposePrimary.annotations</code> key to expose the primary HAProxy Pod</li>
 <li>
 <p><code>haproxy.exposeReplicas.annotations</code> key to expose the HAProxy replica Pods</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">haproxy</span><span class="p">:</span>
 <span class="w">     </span><span class="nt">exposePrimary</span><span class="p">:</span>
 <span class="w">       </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -6961,7 +6961,7 @@ the readers, then the writer Percona XtraDB Cluster member is finally upgraded.<
 <p>You can expose HAProxy, so that clients can connect to your database cluster from the outside. To do so, you need to set the service type <code>LoadBalancer</code> for the <code>haproxy-primary</code> service. </p>
 <p>By default, the HAProxy is available for all clients. If you need to restrict the client IP addresses from which the load balancer should be reachable, list these IP addresses in the <code>loadBalancerSourceRanges</code> option. </p>
 <p>Edit the <code>deploy/cr.yaml</code> Custom Resource manifest and specify the following configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">haproxy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">exposePrimary</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LoadBalancer</span>
@@ -6969,7 +6969,7 @@ the readers, then the writer Percona XtraDB Cluster member is finally upgraded.<
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/8</span>
 </code></pre></div>
 <p>Note that the <code>haproxy-replica</code> service inherits this setup. You can override it for the <code>haproxy-replica</code> service by setting the IP ranges to access the cluster for read requests. The configuration for the <code>haproxy-replica</code> service will be as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">haproxy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">exposeReplicas</span><span class="p">:</span>
@@ -6998,7 +6998,7 @@ compatible with the new variant.</p>
 <p>You can add options from the <a href="https://www.haproxy.com/blog/the-four-essential-sections-of-an-haproxy-configuration/">haproxy.cfg <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 configuration file by editing  <code>haproxy.configuration</code> key in the
 <code>deploy/cr.yaml</code> file. Here is an example:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">haproxy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
@@ -7054,7 +7054,7 @@ resources, for more information see <a href="https://kubernetes.io/docs/tasks/co
 ConfigMap <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p>For example, you define a <code>haproxy.cfg</code> configuration file with the following
 setting:</p>
-<div class="highlight"><pre><span></span><code>global
+<div class="language-text highlight"><pre><span></span><code>global
   maxconn 2048
   external-check
   stats socket /var/run/haproxy.sock mode 600 expose-fd listeners level user
@@ -7096,17 +7096,17 @@ frontend stats
 <p>You should use the combination of the cluster name with the <code>-haproxy</code>
 suffix as the naming convention for the configmap. To find the cluster
 name, you can use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
 </code></pre></div>
 <p>The syntax for <code>kubectl create configmap</code> command is:</p>
-<div class="highlight"><pre><span></span><code>kubectl create configmap &lt;cluster-name&gt;-haproxy &lt;resource-type=resource-name&gt;
+<div class="language-text highlight"><pre><span></span><code>kubectl create configmap &lt;cluster-name&gt;-haproxy &lt;resource-type=resource-name&gt;
 </code></pre></div>
 <p>The following example defines <code>cluster1-haproxy</code> as the configmap name and
 the <code>haproxy.cfg</code> file as the data source:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>cluster1-haproxy<span class="w"> </span>--from-file<span class="o">=</span>haproxy.cfg
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>cluster1-haproxy<span class="w"> </span>--from-file<span class="o">=</span>haproxy.cfg
 </code></pre></div>
 <p>To view the created configmap, use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>configmaps<span class="w"> </span>cluster1-haproxy
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>configmaps<span class="w"> </span>cluster1-haproxy
 </code></pre></div>
 <h3 id="use-a-secret-object">Use a Secret Object<a data-markdown-ignore class="headerlink" href="#use-a-secret-object" title="Permanent link">¶</a></h3>
 <p>The Operator can also store configuration options in <a href="https://kubernetes.io/docs/concepts/configuration/secret/">Kubernetes Secrets <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.
@@ -7116,7 +7116,7 @@ name and the <code>haproxy</code> suffix.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>To find the cluster name, you can use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
 </code></pre></div>
 </div>
 <p>Configuration options should be put inside a specific key inside of the <code>data</code>
@@ -7124,7 +7124,7 @@ section. The name of this key is <code>haproxy.cfg</code> for ProxySQL Pods.</p>
 <p>Actual options should be encoded with <a href="https://en.wikipedia.org/wiki/Base64">Base64 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p>For example, let’s define a <code>haproxy.cfg</code> configuration file and put there
 options we used in the previous example:</p>
-<div class="highlight"><pre><span></span><code>global
+<div class="language-text highlight"><pre><span></span><code>global
   maxconn 2048
   external-check
   stats socket /var/run/haproxy.sock mode 600 expose-fd listeners level user
@@ -7166,11 +7166,11 @@ follows:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">in Linux</label><label for="__tabbed_1_2">in macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>haproxy.cfg<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>haproxy.cfg<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>haproxy.cfg<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>haproxy.cfg<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 </code></pre></div>
 </div>
 </div>
@@ -7178,7 +7178,7 @@ follows:</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Similarly, you can read the list of options from a Base64 encoded string:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"IGdsb2JhbAogICBtYXhjb25uIDIwNDgKICAgZXh0ZXJuYWwtY2hlY2sKICAgc3RhdHMgc29ja2V0\</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"IGdsb2JhbAogICBtYXhjb25uIDIwNDgKICAgZXh0ZXJuYWwtY2hlY2sKICAgc3RhdHMgc29ja2V0\</span>
 <span class="s2">  IC92YXIvcnVuL2hhcHJveHkuc29jayBtb2RlIDYwMCBleHBvc2UtZmQgbGlzdGVuZXJzIGxldmVs\</span>
 <span class="s2">  IHVzZXIKIGRlZmF1bHRzCiAgIGxvZyBnbG9iYWwKICAgbW9kZSB0Y3AKICAgcmV0cmllcyAxMAog\</span>
 <span class="s2">  ICB0aW1lb3V0IGNsaWVudCAxMDAwMAogICB0aW1lb3V0IGNvbm5lY3QgMTAwNTAwCiAgIHRpbWVv\</span>
@@ -7191,7 +7191,7 @@ follows:</p>
 </div>
 <p>Finally, use a yaml file to create the Secret object. For example, you can
 create a <code>deploy/my-haproxy-secret.yaml</code> file with the following contents:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1-haproxy</span>
@@ -7207,7 +7207,7 @@ create a <code>deploy/my-haproxy-secret.yaml</code> file with the following cont
 <span class="w">     </span><span class="s">b3B0aW9uIGNsaXRjcGthCiAgIGRlZmF1bHRfYmFja2VuZCBnYWxlcmEtcmVwbGljYS1ub2Rlcwo="</span>
 </code></pre></div>
 <p>When ready, apply it with the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/my-haproxy-secret.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/my-haproxy-secret.yaml
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

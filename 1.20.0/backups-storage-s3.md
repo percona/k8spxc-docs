@@ -15,19 +15,19 @@ Encode each key with the following command:
 
 **in Linux**
 
-```
+```bash
 echo -n 'plain-text-string' | base64 --wrap=0
 ```
 
 **in macOS**
 
-```
+```bash
 echo -n 'plain-text-string' | base64
 ```
 
 Save the encoded values in the Secret file:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -40,7 +40,7 @@ data:
 
 Apply the file to create the Secret object:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup-secret-s3.yaml -n <namespace>
 ```
 
@@ -57,7 +57,7 @@ Edit the [`deploy/cr.yaml`](https://github.com/percona/percona-xtradb-cluster-op
 
 This example shows configuration for the storage named `s3-us-west`:
 
-```
+```yaml
 ...
 backup:
   ...
@@ -77,7 +77,7 @@ If the storage uses a custom or self-signed TLS certificate, add those with the 
 
 To use S3-compatible storage instead of Amazon S3, add `endpointUrl` in the `s3` subsection and point it at your storage service’s endpoint:
 
-```
+```yaml
 backup:
   ...
   storages:
@@ -93,17 +93,17 @@ backup:
 
 Depending on your provider, you may also need:
 
-- **[`forcePathStyle`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-names3forcepathstyle)** — set to `true` if your provider addresses buckets as `endpoint/bucket` instead of `bucket.endpoint`. Without it, the Operator uses virtual-hosted-style addressing, which fails against providers that don’t support it.
-- **[`verifyTLS`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-nameverifytls)** — set to `false` if your provider uses a self-issued TLS certificate and you don’t want to configure a [custom CA bundle](#configure-tls-verification-with-custom-certificates) instead. Prefer the CA bundle option in production: disabling verification removes protection against a man-in-the-middle attack.
-- **[`skipBucketExistsCheck`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-names3skipbucketexistscheck)** — set to `true` if the credentials you’re using can’t run a bucket-existence check, for example a scoped IAM or API policy without that permission. Otherwise the Operator’s default check fails before the backup even starts.
+- **[`forcePathStyle`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-names3forcepathstyle)** — set to `true` if your provider addresses buckets as `endpoint/bucket` instead of `bucket.endpoint`. Without it, the Operator uses virtual-hosted-style addressing, which fails against providers that don’t support it.
+- **[`verifyTLS`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-nameverifytls)** — set to `false` if your provider uses a self-issued TLS certificate and you don’t want to configure a [custom CA bundle](#configure-tls-verification-with-custom-certificates) instead. Prefer the CA bundle option in production: disabling verification removes protection against a man-in-the-middle attack.
+- **[`skipBucketExistsCheck`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-names3skipbucketexistscheck)** — set to `true` if the credentials you’re using can’t run a bucket-existence check, for example a scoped IAM or API policy without that permission. Otherwise the Operator’s default check fails before the backup even starts.
 
-Set `region` regardless of provider — see [`s3.region`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-names3region) for why.
+Set `region` regardless of provider — see [`s3.region`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-names3region) for why.
 
 ### Google Cloud Storage
 
 Google Cloud Storage (GCS) doesn’t have a dedicated storage type. Use `type: s3` and set `endpointUrl` to GCS’s S3-compatible endpoint. Create the Secret with a GCS [HMAC key pair](https://cloud.google.com/storage/docs/authentication/hmackeys) as the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` values.
 
-```
+```yaml
 backup:
   ...
   storages:
@@ -116,7 +116,7 @@ backup:
   ...
 ```
 
-`forcePathStyle` is optional for GCS. `region` is optional for GCS backups specifically, since this example sets `endpointUrl` directly. However, it is required if you also use GCS storage for [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html) binlogs — the binlog collector requires it regardless of storage provider.
+`forcePathStyle` is optional for GCS. `region` is optional for GCS backups specifically, since this example sets `endpointUrl` directly. However, it is required if you also use GCS storage for [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md) binlogs — the binlog collector requires it regardless of storage provider.
 
 If the credentials can’t access the bucket, the backup Job fails with the generic error `xbcloud: Probe failed. Please check your credentials and endpoint settings`. Check the bucket permissions for the HMAC key before you troubleshoot anything else.
 
@@ -128,7 +128,7 @@ A [Google Cloud Storage retention period](https://cloud.google.com/storage/docs/
 
 ## Configure TLS verification with custom certificates
 
-Version added: [1.19.0](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.html)
+Version added: [1.19.0](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.md)
 
 You can use your organization’s custom TLS / SSL certificates and instruct the Operator to securely verify TLS communication with the S3 storage.
 
@@ -143,7 +143,7 @@ To configure TLS verification with custom certificates, do the following:
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    ...
    backup:
      ...
@@ -162,8 +162,8 @@ To configure TLS verification with custom certificates, do the following:
 
    The Operator will use this configuration to securely verify TLS communication with S3 storage during backups and restores.
 
-For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#operator-backup-section).
+For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#operator-backup-section).
 
 ## Next step
 
-[On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.html) [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.html)
+[On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.md) [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.md)

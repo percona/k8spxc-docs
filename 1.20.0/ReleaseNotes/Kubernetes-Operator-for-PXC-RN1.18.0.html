@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.18.0.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.18.0.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.18.0.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7031,7 +7031,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="improved-monitoring-for-clusters-in-multi-region-or-multi-namespace-deployments-in-pmm">Improved monitoring for clusters in multi-region or multi-namespace deployments in PMM<a data-markdown-ignore class="headerlink" href="#improved-monitoring-for-clusters-in-multi-region-or-multi-namespace-deployments-in-pmm" title="Permanent link">¶</a></h3>
 <p>Now you can define a custom name for your clusters deployed in different data centers. This name helps Percona Management and Monitoring (PMM) Server to correctly recognize clusters as connected and monitor them as one deployment. Similarly, PMM Server identifies clusters deployed with the same names in different namespaces as separate ones and correctly displays performance metrics for you on dashboards.</p>
 <p>To assign a custom name, define this configuration in the Custom Resource manifest for your cluster:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pmm</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">customClusterName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">testClusterName</span>
 </code></pre></div>
@@ -7043,7 +7043,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>A new backup retention configuration gives you more control over how backups are managed in storage and retained in Kubernetes.</p>
 <p>With the <code>deleteFromStorage</code> flag , you can disable automatic deletion from AWS S3 or Azure Blob storage and instead rely on native cloud lifecycle policies. This makes backup cleanup more efficient and better aligned with flexible storage strategies. </p>
 <p>The legacy <code>keep</code> option is now deprecated and mapped to the new <code>retention</code> block for compatibility. We encourage you to start using the <code>backup.schedule.retention</code> configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">schedule</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">schedule</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"sat-night-backup"</span>
 <span class="w">    </span><span class="nt">schedule</span><span class="p">:</span><span class="w"> </span><span class="s">"0</span><span class="nv"> </span><span class="s">0</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">6"</span>
 <span class="w">    </span><span class="nt">retention</span><span class="p">:</span>
@@ -7067,7 +7067,7 @@ due to its inconsistent behavior across cloud providers and lack of dual-stack s
 <ul>
 <li>
 <p>The <code>backup.schedule.keep</code> field is deprecated and will be removed after release 1.21.0. We recommend using the <code>backup.schedule.retention</code> instead as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">schedule</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">schedule</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"sat-night-backup"</span>
 <span class="w">    </span><span class="nt">schedule</span><span class="p">:</span><span class="w"> </span><span class="s">"0</span><span class="nv"> </span><span class="s">0</span><span class="nv"> </span><span class="s">**</span><span class="nv"> </span><span class="s">6"</span>
 <span class="w">    </span><span class="nt">retention</span><span class="p">:</span>
@@ -7105,7 +7105,7 @@ due to its inconsistent behavior across cloud providers and lack of dual-stack s
 <ol>
 <li>Clone the Operator repository:</li>
 </ol>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.18.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.18.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
 <span class="nb">cd</span><span class="w"> </span>percona-xtradb-cluster-operator
 </code></pre></div>
 <ol>
@@ -7115,17 +7115,17 @@ due to its inconsistent behavior across cloud providers and lack of dual-stack s
 <li>Locate the Deployment custom resource for the Operator.</li>
 <li>Update the <code>spec.image</code> field to </li>
 </ul>
-<div class="highlight"><pre><span></span><code>docker.io/percona/percona-xtradb-cluster-operator:1.20.0
+<div class="language-text highlight"><pre><span></span><code>docker.io/percona/percona-xtradb-cluster-operator:1.20.0
 </code></pre></div>
 </li>
 <li>
 <p>Apply the updated <code>deploy/bundle.yaml</code> file</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Install Percona XtraDB Cluster:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/secrets.yaml
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/secrets.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -7141,7 +7141,7 @@ due to its inconsistent behavior across cloud providers and lack of dual-stack s
 </li>
 <li>
 <p>Apply a patch to the clusters with undefined <code>initContainer.image</code> to define this image with the <code>docker.io</code> registry in the image path:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">    "initcontainer": {</span>
 <span class="s1">      "image": "docker.io/percona/percona-xtradb-cluster-operator:1.17.0"</span>
@@ -7155,13 +7155,13 @@ due to its inconsistent behavior across cloud providers and lack of dual-stack s
 <ol>
 <li>
 <p>Update the Operator deployment and specify the <code>docker.io</code> registry name in the image path:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-xtradb-cluster-operator<span class="w"> </span><span class="se">\</span>
 -p<span class="s1">'{"spec":{"template":{"spec":{"containers":[{"name":"percona-xtradb-cluster-operator","image":"docker.io/percona/percona-xtradb-cluster-operator:1.20.0"}]}}}}'</span>
 </code></pre></div>
 </li>
 <li>
 <p>Update the Custom Resource version and the database cluster. Specify the <code>initContainer</code> image with the <code>docker.io</code> registry name in the path. Pay attention to the changed repositories for PXB and logcollector:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">    "crVersion": "1.20.0",</span>
 <span class="s1">    "initContainer": "docker.io/percona/percona-xtradb-cluster-operator:1.20.0",</span>

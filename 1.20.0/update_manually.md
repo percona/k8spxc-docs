@@ -15,7 +15,7 @@ Running a manual database upgrade allows you to do just that. You can use one of
 
 1. We recommend to [update PMM Server](https://docs.percona.com/percona-monitoring-and-management/2/how-to/upgrade.html) **before** upgrading PMM Client.
 
-1. If you are using [custom configuration for HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html#passing-custom-configuration-options-to-haproxy), check the HAProxy configuration file provided by the Operator **before the upgrade**. Find the `haproxy-global.cfg` for the Operator version 1.20.0 [here](https://github.com/percona/percona-docker/blob/pxc-operator-1.20.0/haproxy/dockerdir/etc/haproxy/haproxy-global.cfg) ).
+1. If you are using [custom configuration for HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md#passing-custom-configuration-options-to-haproxy), check the HAProxy configuration file provided by the Operator **before the upgrade**. Find the `haproxy-global.cfg` for the Operator version 1.20.0 [here](https://github.com/percona/percona-docker/blob/pxc-operator-1.20.0/haproxy/dockerdir/etc/haproxy/haproxy-global.cfg) ).
 
    Make sure that your custom config is still compatible with the new variant, and make necessary additions, if needed.
 
@@ -23,19 +23,19 @@ Running a manual database upgrade allows you to do just that. You can use one of
 
 To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
-1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to the [Operator upgrade guide](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-operator.html).
+1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to the [Operator upgrade guide](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-operator.md).
 
 1. Edit the `deploy/cr.yaml` file and set the `updateStrategy` key to `RollingUpdate`.
 
 1. Check the current version of the Custom Resource and what versions of the database and cluster components are compatible with it. Use the following command:
 
-   ```
+   ```bash
    curl https://check.percona.com/versions/v1/pxc-operator/1.20.0 |jq -r ‘.versions[].matrix’
    ```
 
-   You can also find this information in the [Versions compatibility](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/versions.html) matrix.
+   You can also find this information in the [Versions compatibility](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/versions.md) matrix.
 
-1. Update the Custom Resource, the database, backup, proxy and PMM Client image names with a newer version tag. Find the image names [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html).
+1. Update the Custom Resource, the database, backup, proxy and PMM Client image names with a newer version tag. Find the image names [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md).
 
    We recommend to update the PMM Server **before** the upgrade of PMM Client. In order to use PMM3, [upgrade your PMM Server to version 3](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html) .
 
@@ -49,7 +49,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
    **For Percona XtraDB Cluster 8.4**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -64,7 +64,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
    **For Percona XtraDB Cluster 8.0**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -79,7 +79,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
    **For Percona XtraDB Cluster 5.7**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -96,7 +96,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
    **For Percona XtraDB Cluster 8.4**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -111,7 +111,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
    **For Percona XtraDB Cluster 8.0**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -126,7 +126,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
    **For Percona XtraDB Cluster 5.7**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -141,7 +141,7 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
 1. After you applied the patch, the deployment rollout will be triggered automatically. You can track the rollout process in real time using the `kubectl rollout status` command with the name of your cluster:
 
-   ```
+   ```bash
    kubectl rollout status sts cluster1-pxc
    ```
 
@@ -149,19 +149,19 @@ To run a semi-automatic update of Percona XtraDB Cluster, do the following:
 
 To update Percona XtraDB Cluster manually, do the following:
 
-1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to the [Operator upgrade guide](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-db.html).
+1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to the [Operator upgrade guide](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update-db.md).
 
 1. Edit the `deploy/cr.yaml` file and set the `updateStrategy` key to `OnDelete`.
 
 1. Check the current version of the Custom Resource and what versions of the database and cluster components are compatible with it. Use the following command:
 
-   ```
+   ```bash
    curl https://check.percona.com/versions/v1/pxc-operator/1.20.0 |jq -r ‘.versions[].matrix’
    ```
 
-   You can also find this information in the [Versions compatibility](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/versions.html) matrix.
+   You can also find this information in the [Versions compatibility](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/versions.md) matrix.
 
-1. Update the Custom Resource, the database, backup, proxy and PMM Client image names with a newer version tag. Find the image names [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html).
+1. Update the Custom Resource, the database, backup, proxy and PMM Client image names with a newer version tag. Find the image names [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md).
 
    We recommend to update the PMM Server **before** the upgrade of PMM Client. In order to use PMM3, [upgrade your PMM Server to version 3](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html) .
 
@@ -175,7 +175,7 @@ To update Percona XtraDB Cluster manually, do the following:
 
    **For Percona XtraDB Cluster 8.4**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -190,7 +190,7 @@ To update Percona XtraDB Cluster manually, do the following:
 
    **For Percona XtraDB Cluster 8.0**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -205,7 +205,7 @@ To update Percona XtraDB Cluster manually, do the following:
 
    **For Percona XtraDB Cluster 5.7**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -222,7 +222,7 @@ To update Percona XtraDB Cluster manually, do the following:
 
    **For Percona XtraDB Cluster 8.4**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -237,7 +237,7 @@ To update Percona XtraDB Cluster manually, do the following:
 
    **For Percona XtraDB Cluster 8.0**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -252,7 +252,7 @@ To update Percona XtraDB Cluster manually, do the following:
 
    **For Percona XtraDB Cluster 5.7**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -269,19 +269,19 @@ To update Percona XtraDB Cluster manually, do the following:
 
    1. Delete the Pod using its name with the command like the following one:
 
-      ```
+      ```bash
       kubectl delete pod cluster1-pxc-2
       ```
 
    1. Wait until Pod becomes ready:
 
-      ```
+      ```bash
       kubectl get pod cluster1-pxc-2
       ```
 
       The output should be like this:
 
-      ```
+      ```text
       NAME             READY   STATUS    RESTARTS   AGE
       cluster1-pxc-2   1/1     Running   0          3m33s
       ```

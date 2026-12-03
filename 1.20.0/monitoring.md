@@ -2,7 +2,7 @@
 
 # Monitor database with Percona Monitoring and Management (PMM)
 
-The Operator integrates natively with [Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-monitoring-and-management/3/index.html) for comprehensive database monitoring. While [custom monitoring solutions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html#implement-custom-monitoring-solution-without-pmm) solutions are also supported, they require manual setup and are not automated by the Operator.
+The Operator integrates natively with [Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-monitoring-and-management/3/index.html) for comprehensive database monitoring. While [custom monitoring solutions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md#implement-custom-monitoring-solution-without-pmm) solutions are also supported, they require manual setup and are not automated by the Operator.
 
 The Operator is compatible with both PMM versions 2 and 3. We recommend using the latest PMM version 3 for optimal monitoring capabilities.
 
@@ -14,7 +14,7 @@ A PMM Client collects needed metrics and sends gathered data to the PMM Server. 
 
 ## Considerations
 
-1. If you are using PMM server version 2, use a PMM client image compatible with PMM 2. If you are using PMM server version 3, use a PMM client image compatible with PMM 3. Check [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html) for the right one.
+1. If you are using PMM server version 2, use a PMM client image compatible with PMM 2. If you are using PMM server version 3, use a PMM client image compatible with PMM 3. Check [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md) for the right one.
 1. If you specified both authentication methods for PMM server configuration and they have non-empty values, priority goes to PMM 3.
 1. For migration from PMM2 to PMM3, see [PMM upgrade documentation](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html) . Also check the [Automatic migration of API keys](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html#automatic-migration-of-api-keys) page.
 1. Query Analytics (QAN) reads MySQL queries from Performance Schema, which the Operator configures on each cluster node. If your applications use server-side prepared statements (common with drivers such as JDBC), expect QAN to show query examples as placeholders (`?`) rather than literal values, and EXPLAIN to be unavailable for them. This is how upstream MySQL exposes prepared statements to Performance Schema — expected behavior, not a limitation of PMM or the Operator.
@@ -49,7 +49,7 @@ When you create a service account token, you can select its lifetime: it can be 
 
 You can query your PMM Server installation for the API Key using `curl` and `jq` utilities. Replace `<login>:<password>@<server_host>` placeholders with your real PMM Server login, password, and hostname in the following command:
 
-```
+```bash
 API_KEY=$(curl --insecure -X POST -H "Content-Type: application/json" -d '{"name":"operator", "role": "Admin"}' "https://<login>:<password>@<server_host>/graph/api/auth/keys" | jq .key)
 ```
 
@@ -71,7 +71,7 @@ PMM3 Client only works with PMM Server tokens. Make sure to use the `pmmserverto
 
    Specify the service account token as the `pmmservertoken` value in the secrets file:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -85,7 +85,7 @@ PMM3 Client only works with PMM Server tokens. Make sure to use the `pmmserverto
 
    Specify the API key as the `pmmserverkey` value in the secrets file:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -97,13 +97,13 @@ PMM3 Client only works with PMM Server tokens. Make sure to use the `pmmserverto
 
 1. Create the Secrets object using the `deploy/secrets.yaml` file. Replace the `<namespace>` placeholder with your value.
 
-   ```
+   ```bash
    kubectl apply -f deploy/secrets.yaml -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    secret/cluster1-secrets created
    ```
 
@@ -112,10 +112,10 @@ PMM3 Client only works with PMM Server tokens. Make sure to use the `pmmserverto
 1. Update the `pmm` section in the [deploy/cr.yaml](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml) file.
 
    - Set `pmm.enabled`=`true`.
-   - Specify the PMM Client image path. Check [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html) for the required one.
+   - Specify the PMM Client image path. Check [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md) for the required one.
    - Specify your PMM Server hostname / an IP address for the `pmm.serverHost` option. The PMM Server IP address should be resolvable and reachable from within your cluster.
 
-   ```
+   ```yaml
      pmm:
        enabled: true
        image: percona/pmm-client:2.44.1-1
@@ -124,13 +124,13 @@ PMM3 Client only works with PMM Server tokens. Make sure to use the `pmmserverto
 
 1. Update the cluster. Replace the `<namespace>` placeholder with your value.
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
 1. Check that corresponding Pods are not in a cycle of stopping and restarting. This cycle occurs if there are errors on the previous steps:
 
-   ```
+   ```bash
    kubectl get pods -n <namespace>
    kubectl logs <pod_name> -c pmm-client
    ```
@@ -143,13 +143,13 @@ To encode a password or any other parameter, run the following command:
 
 **Linux**
 
-```
+```bash
 echo -n "password" | base64 --wrap=0
 ```
 
 **macOS**
 
-```
+```bash
 echo -n "password" | base64
 ```
 
@@ -157,13 +157,13 @@ For example, to set the new service account token in the `cluster1-secrets` obje
 
 **Linux**
 
-```
+```bash
 kubectl patch secret/cluster1-secrets -p '{"data":{"pmmservertoken": '$(echo -n <new-token> | base64 --wrap=0)'}}'
 ```
 
 **macOS**
 
-```
+```bash
 kubectl patch secret/cluster1-secrets -p '{"data":{"pmmservertoken": '$(echo -n <new-token> | base64)'}}'
 ```
 
@@ -187,13 +187,13 @@ To encode a password or any other parameter, run the following command:
 
 **on Linux**
 
-```
+```bash
 echo -n "password" | base64 --wrap=0
 ```
 
 **on macOS**
 
-```
+```bash
 echo -n "password" | base64
 ```
 
@@ -201,13 +201,13 @@ For example, to set the new PMM API key to `new_key` in the `cluster1-secrets` o
 
 **in Linux**
 
-```
+```bash
 kubectl patch secret/cluster1-secrets -p '{"data":{"pmmserverkey": "'$(echo -n new_key | base64 --wrap=0)'"}}'
 ```
 
 **on macOS**
 
-```
+```bash
 kubectl patch secret/cluster1-secrets -p '{"data":{"pmmserverkey": "'$(echo -n new_key | base64)'"}}'
 ```
 
@@ -232,7 +232,7 @@ You can do it by setting the `PMM_PREFIX` environment variable via the Secret, s
 
 Here is an example of the YAML file used to create the Secret with the `my-unique-prefix-` prefix encoded in base64 format:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -242,17 +242,17 @@ data:
   PMM_PREFIX: bXktdW5pcXVlLXByZWZpeC0=
 ```
 
-Follow the [instruction](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.html) on all details needed to create a Secret for environment variables and adding them to the Custom Resource.
+Follow the [instruction](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md) on all details needed to create a Secret for environment variables and adding them to the Custom Resource.
 
 ## Implement custom monitoring solution without PMM
 
-You can deploy your own monitoring solution instead of PMM, but since the Operator will know nothing about it, it will not gain the same level of deployment automation from the Operator side, and there will be no configuration via the Custom Resource. The approach to this is to deploy your monitoring agent as a sidecar container in Percona XtraDB Cluster Pods. See [sidecar containers documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) for details.
+You can deploy your own monitoring solution instead of PMM, but since the Operator will know nothing about it, it will not gain the same level of deployment automation from the Operator side, and there will be no configuration via the Custom Resource. The approach to this is to deploy your monitoring agent as a sidecar container in Percona XtraDB Cluster Pods. See [sidecar containers documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) for details.
 
 Note
 
-You can use the [`monitor` system user](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#system-users) for monitoring purposes as PMM Client does. The Operator tracks the `monitor` user password update in the Secrets object (technical secrets used by the Operator, and restarts Percona XtraDB Cluster Pods in cases when PMM is enabled or when the sidecar container references the internal Secrets object `internal-<clustername>` (technical users secrets used by Operator, `internal-cluster1` by default) as follows:
+You can use the [`monitor` system user](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#system-users) for monitoring purposes as PMM Client does. The Operator tracks the `monitor` user password update in the Secrets object (technical secrets used by the Operator, and restarts Percona XtraDB Cluster Pods in cases when PMM is enabled or when the sidecar container references the internal Secrets object `internal-<clustername>` (technical users secrets used by Operator, `internal-cluster1` by default) as follows:
 
-```
+```yaml
 pxc:
 sidecars:
 - name: metrics

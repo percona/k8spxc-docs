@@ -10,7 +10,7 @@ Once the primary site is fixed, you can move the services back to it.
 
 This guide explains how to set up a disaster recovery system and transfer workloads between sites when something goes wrong.
 
-If you’re dealing with a single node or the primary Pod going down inside one running cluster, see [In-cluster failover](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.html) instead.
+If you’re dealing with a single node or the primary Pod going down inside one running cluster, see [In-cluster failover](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/failover-in-cluster.md) instead.
 
 ## Assumptions
 

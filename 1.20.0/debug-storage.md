@@ -13,13 +13,13 @@ It is important to remember that PVC is namespace-scoped, but PV and Storage Cla
 
 You can check all the PVC with the following command (use your namespace name instead of the `<namespace>` placeholder):
 
-```
+```bash
 kubectl get pvc -n <namespace>
 ```
 
 Expected output
 
-```
+```text
 NAME                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 datadir-pxc-pxc-0    Bound    pvc-f3e7097f-accd-4f5d-9c9d-6f29b54a368b   24Gi       RWO            standard       42d
 datadir-pxc-pxc-1    Bound    pvc-3ec336a8-69de-4cbc-aff8-700d41696447   24Gi       RWO            standard       42d
@@ -38,13 +38,13 @@ The fields in the output of this command provide the following insights:
 
 Now you can check a specific PVC for more details using its name as follows:
 
-```
+```bash
 kubectl get pvc datadir-pxc-pxc-0 -n <namespace> -oyaml # output stripped for brevity, name of PVC may vary
 ```
 
 Expected output
 
-```
+```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -75,13 +75,13 @@ It is important to remember that PV is a cluster-scoped Object. If you see any i
 
 Check all the PV present in the Kubernetes cluster as follows:
 
-```
+```bash
 kubectl get pv
 ```
 
 Expected output
 
-```
+```text
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM                                                      STORAGECLASS   REASON   AGE
 pvc-207e8a3e-1c83-4eae-b3f2-cf126f89ba9e   24Gi       RWO            Delete           Bound       default/datadir-pxc-pxc-2                                  standard                43d
 pvc-3ec336a8-69de-4cbc-aff8-700d41696447   24Gi       RWO            Delete           Bound       default/datadir-pxc-pxc-1                                  standard                43d
@@ -90,13 +90,13 @@ pvc-f3e7097f-accd-4f5d-9c9d-6f29b54a368b   24Gi       RWO            Delete     
 
 Now you can check a specific PV for more details using its name as follows:
 
-```
+```bash
 kubectl get pv pvc-f3e7097f-accd-4f5d-9c9d-6f29b54a368b -oyaml
 ```
 
 Expected output
 
-```
+```yaml
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -151,13 +151,13 @@ You can set StorageClass in `pxc.volumeSpec.persistentVolumeClaim.storageClassNa
 
 The following command checks all the storage class present in the Kubernetes cluster, and allows to see which storage class is the default one:
 
-```
+```bash
 kubectl get sc
 ```
 
 Expected output
 
-```
+```text
 NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
 premium-rwo          pd.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   44d
 standard (default)   kubernetes.io/gce-pd    Delete          Immediate              true                   44d
@@ -168,13 +168,13 @@ If some PVC does not refer any storage class explicitly, it means that the defau
 
 You can check a specific storage class as follows:
 
-```
+```bash
 kubectl get sc standard -oyaml
 ```
 
 Expected output
 
-```
+```yaml
 allowVolumeExpansion: true
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -198,11 +198,11 @@ Important things to observe here are the following ones:
 
 - Check if the provisioner and parameters are indicating the type of storage you intend to provision.
 - Check the [volumeBindingMode](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode) especially if the storage cannot be accessed across availability zones. “WaitForFirstConsumer” volumeBindingMode ensures volume is provisioned only after a Pod requesting the Volume is created.
-- If you are going to rely on the Operator [storage scaling functionality](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html#storage-resizing-with-volume-expansion-capability), ensure the storage class supports PVC expansion (it should have `allowVolumeExpansion: true` in the output of the above command).
+- If you are going to rely on the Operator [storage scaling functionality](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability), ensure the storage class supports PVC expansion (it should have `allowVolumeExpansion: true` in the output of the above command).
 
 ## Troubleshoot storage resizing
 
-Use this guidance if [storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html) does not behave as expected.
+Use this guidance if [storage resizing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md) does not behave as expected.
 
 ### Storage does not scale when you expect it
 
@@ -220,4 +220,4 @@ If storage is not scaling, check if any PVC has reached the max size. Thresholds
 
 ### PVC resize is one-way
 
-PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Recreating PVCs can cause data loss, so make sure you have a backup strategy in place. Learn more [about backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.html).
+PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Recreating PVCs can cause data loss, so make sure you have a backup strategy in place. Learn more [about backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.md).

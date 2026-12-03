@@ -130,7 +130,7 @@ backups returned by the following command:">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.md"></head>
   
   
     
@@ -140,7 +140,7 @@ backups returned by the following command:">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6574,15 +6574,15 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Make a local copy of a previously saved backup requires not more than
 the backup name. This name can be taken from the list of available
 backups returned by the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc-backup
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc-backup
 </code></pre></div>
 <p>When the name is known, backup can be downloaded to the local machine as
 follows:</p>
-<div class="highlight"><pre><span></span><code>./deploy/backup/copy-backup.sh<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>path/to/dir
+<div class="language-bash highlight"><pre><span></span><code>./deploy/backup/copy-backup.sh<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>path/to/dir
 </code></pre></div>
 <p>For example, this downloaded backup can be restored to the local
 installation of Percona Server:</p>
-<div class="highlight"><pre><span></span><code>service<span class="w"> </span>mysqld<span class="w"> </span>stop
+<div class="language-bash highlight"><pre><span></span><code>service<span class="w"> </span>mysqld<span class="w"> </span>stop
 rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/mysql/*
 cat<span class="w"> </span>xtrabackup.stream<span class="w"> </span><span class="p">|</span><span class="w"> </span>xbstream<span class="w"> </span>-x<span class="w"> </span>-C<span class="w"> </span>/var/lib/mysql
 xtrabackup<span class="w"> </span>--prepare<span class="w"> </span>--target-dir<span class="o">=</span>/var/lib/mysql

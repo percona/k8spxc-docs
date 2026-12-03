@@ -8,15 +8,15 @@ December 19, 2024
 
 - **Installation**
 
-[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 ### Declarative user management (technical preview)
 
-Before the Operator version 1.16.0 custom MySQL users had to be created manually. Now the declarative creation of custom MySQL users [is supported](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#unprivileged-users) via the `users` subsection in the Custom Resource. You can specify a new user in `deploy/cr.yaml` manifest, setting the user’s login name and hosts this user is allowed to connect from, PasswordSecretRef (a reference to a key in a Secret resource containing user’s password) and as well as databases the user is going to have access to and the appropriate permissions:
+Before the Operator version 1.16.0 custom MySQL users had to be created manually. Now the declarative creation of custom MySQL users [is supported](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#unprivileged-users) via the `users` subsection in the Custom Resource. You can specify a new user in `deploy/cr.yaml` manifest, setting the user’s login name and hosts this user is allowed to connect from, PasswordSecretRef (a reference to a key in a Secret resource containing user’s password) and as well as databases the user is going to have access to and the appropriate permissions:
 
-```
+```yaml
 ...
 users:
 - name: my-user
@@ -36,22 +36,22 @@ users:
 ...
 ```
 
-See [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#unprivileged-users) to find more details about this feature with additional explanations and the list of current limitations.
+See [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#unprivileged-users) to find more details about this feature with additional explanations and the list of current limitations.
 
 ### Percona XtraDB Cluster 8.4 support (technical preview)
 
-Percona XtraDB Cluster based on Percona Server for MySQL 8.4 versions is now supported by the Operator in addition to 8.0 and 5.7 versions. The appropriate images for Percona XtraDB Cluster and Percona XtraBackup are included into the [list of Percona-certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html). Being a technical preview, Percona XtraDB Cluster 8.4 is not yet recommended for production environments.
+Percona XtraDB Cluster based on Percona Server for MySQL 8.4 versions is now supported by the Operator in addition to 8.0 and 5.7 versions. The appropriate images for Percona XtraDB Cluster and Percona XtraBackup are included into the [list of Percona-certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md). Being a technical preview, Percona XtraDB Cluster 8.4 is not yet recommended for production environments.
 
 ## New Features
 
 - [K8SPXC-377](https://jira.percona.com/browse/K8SPXC-377): It is now possible to create and manage users via the Custom Resource
-- [K8SPXC-1456](https://jira.percona.com/browse/K8SPXC-1456): Now the user can run Percona XtraDB Cluster Pods initContainers [with a security context different](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#initcontainercontainersecuritycontext) from the Pods security context, useful to customize deployment on tuned Kubernetes environments (Thanks to Vlad Gusev for contribution)
+- [K8SPXC-1456](https://jira.percona.com/browse/K8SPXC-1456): Now the user can run Percona XtraDB Cluster Pods initContainers [with a security context different](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#initcontainercontainersecuritycontext) from the Pods security context, useful to customize deployment on tuned Kubernetes environments (Thanks to Vlad Gusev for contribution)
 
 ## Improvements
 
 - [K8SPXC-1230](https://jira.percona.com/browse/K8SPXC-1230) and [K8SPXC-1378](https://jira.percona.com/browse/K8SPXC-1378): Now the Operator assigns labels to all Kubernetes objects it creates (backups/restores, Secrets, Volumes, etc.) to make them clearly distinguishable
-- [K8SPXC-1411](https://jira.percona.com/browse/K8SPXC-1411): Enabling/disabling TLS on a running cluster [is now possible](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.html) simply by toggling the appropriate Custom Resource option
-- [K8SPXC-1451](https://jira.percona.com/browse/K8SPXC-1451): The [automated storage scaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html#storage-resizing-with-volume-expansion-capability) is now disabled by default and needs to be explicitly enabled with the `enableVolumeExpansion` Custom Resource option
+- [K8SPXC-1411](https://jira.percona.com/browse/K8SPXC-1411): Enabling/disabling TLS on a running cluster [is now possible](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.md) simply by toggling the appropriate Custom Resource option
+- [K8SPXC-1451](https://jira.percona.com/browse/K8SPXC-1451): The [automated storage scaling](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md#storage-resizing-with-volume-expansion-capability) is now disabled by default and needs to be explicitly enabled with the `enableVolumeExpansion` Custom Resource option
 - [K8SPXC-1462](https://jira.percona.com/browse/K8SPXC-1462): A restart of Percona XtraDB Cluster Pods is now triggered by the monitor user’s password change if the user secret is used within a sidecar container, which can be useful for custom monitoring solutions (Thanks to Vlad Gusev for contribution)
 - [K8SPXC-1503](https://jira.percona.com/browse/K8SPXC-1503): Improved logic saves logs from the appearance of a number of temporary non-critical errors related to ProxySQL user sync and non-presence of point-in-time recovery files (Thanks to dcaputo-harmoni for contribution)
 - [K8SPXC-1500](https://jira.percona.com/browse/K8SPXC-1500): A new `backup.activeDeadlineSeconds` Custom Resource option was added to fail the backup job automatically after the specified timeout (Thanks to Vlad Gusev for contribution)
@@ -70,7 +70,7 @@ Percona XtraDB Cluster based on Percona Server for MySQL 8.4 versions is now sup
 
 ## Deprecation, Rename and Removal
 
-Operator versions older than 1.14.1 become incompatible with new HAProxy, ProxySQL and PXC Docker images due to the absence of the peer-list tool in them. If you are still using the older Operator version, make sure to update the Operator before switching to the latest database and proxy images. You can see the [list of Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html) for the current release, and check image versions certified for previous releases in the [documentation archive](https://docs.percona.com/legacy-documentation/) .
+Operator versions older than 1.14.1 become incompatible with new HAProxy, ProxySQL and PXC Docker images due to the absence of the peer-list tool in them. If you are still using the older Operator version, make sure to update the Operator before switching to the latest database and proxy images. You can see the [list of Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md) for the current release, and check image versions certified for previous releases in the [documentation archive](https://docs.percona.com/legacy-documentation/) .
 
 ## Known limitations
 

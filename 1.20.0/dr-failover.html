@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-failover.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-failover.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-failover.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6708,13 +6708,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Check the replication status on <code>cluster2</code>:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SHOW REPLICA STATUS\G
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SHOW REPLICA STATUS\G
 </code></pre></div>
 <p>Confirm <code>Executed_Gtid_Set</code> matches <code>Retrieved_Gtid_Set</code>. This shows <code>cluster2</code> already applied every event it retrieved from <code>cluster1</code>, with nothing left queued.</p>
 </li>
 <li>
 <p>Check the Galera status on every node of <code>cluster2</code>, not just one:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SHOW STATUS LIKE 'wsrep_cluster_status';
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SHOW STATUS LIKE 'wsrep_cluster_status';
 mysql&gt; SHOW STATUS LIKE 'wsrep_local_state_comment';
 mysql&gt; SHOW STATUS LIKE 'wsrep_ready';
 mysql&gt; SHOW VARIABLES LIKE 'read_only';
@@ -6738,7 +6738,7 @@ mysql&gt; SHOW VARIABLES LIKE 'read_only';
 <li>Remove the <code>sourcesList</code> configuration.</li>
 </ul>
 <p>Run the following command to apply a patch configuration to <code>cluster2</code>. </p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster2<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster2<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">    "pxc": {</span>
 <span class="s1">      "replicationChannels": [</span>
@@ -6756,7 +6756,7 @@ mysql&gt; SHOW VARIABLES LIKE 'read_only';
 <h2 id="check-that-the-promotion-is-successful">Check that the promotion is successful<a data-markdown-ignore class="headerlink" href="#check-that-the-promotion-is-successful" title="Permanent link">¶</a></h2>
 <p>Confirm that <code>cluster2</code> is genuinely serving as the primary before you do anything irreversible to <code>cluster1</code>.</p>
 <p>Check the Galera status on every node of <code>cluster2</code>, not just one:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SHOW STATUS LIKE 'wsrep_cluster_status';
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SHOW STATUS LIKE 'wsrep_cluster_status';
 mysql&gt; SHOW STATUS LIKE 'wsrep_local_state_comment';
 mysql&gt; SHOW STATUS LIKE 'wsrep_ready';
 mysql&gt; SHOW VARIABLES LIKE 'read_only';
@@ -6769,7 +6769,7 @@ mysql&gt; SHOW VARIABLES LIKE 'read_only';
 <li><code>read_only = OFF</code> </li>
 </ul>
 <p>Then confirm that a write succeeds through the client-facing endpoint your application uses, not a direct connection to a single Pod:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; INSERT INTO &lt;your_table&gt; VALUES (...);
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; INSERT INTO &lt;your_table&gt; VALUES (...);
 </code></pre></div>
 <h2 id="delete-the-previous-primary">Delete the previous primary<a data-markdown-ignore class="headerlink" href="#delete-the-previous-primary" title="Permanent link">¶</a></h2>
 <div class="admonition important">

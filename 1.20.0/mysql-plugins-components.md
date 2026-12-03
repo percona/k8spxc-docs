@@ -4,7 +4,7 @@
 
 **Plugins** and **components** are MySQL extension mechanisms. Using plugins and components, you can add features to MySQL without modifying its core or how your application works. For example, you can add security, audit logging, data-protection and other features to boost performance or comply with your growing requirements.
 
-This page explains how plugins and components work, which ones ship with Percona XtraDB Cluster, and the rules to follow when you enable them. For step-by-step configuration, see [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.html).
+This page explains how plugins and components work, which ones ship with Percona XtraDB Cluster, and the rules to follow when you enable them. For step-by-step configuration, see [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md).
 
 ## Plugins vs components
 
@@ -48,7 +48,7 @@ Some extensions changed type between Percona XtraDB Cluster versions. Always mat
 
 You enable and configure plugins and components in Percona XtraDB Cluster managed by Percona Operator for MySQL through a combination of:
 
-- [MySQL options in the Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/options.html) in the `spec.pxc.configuration` subsection
+- [MySQL options in the Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/options.md) in the `spec.pxc.configuration` subsection
 - SQL commands run against the cluster such as `INSTALL PLUGIN` or `INSTALL COMPONENT`.
 
 The Operator turns the contents of the `spec.pxc.configuration` subsection in the Custom Resource into a ConfigMap mounted at `/etc/percona-xtradb-cluster.conf.d/init.cnf` inside each Percona XtraDB Cluster Pod. MySQL reads this file on every startup, including the first `--initialize` run when the data directory is created.
@@ -61,7 +61,7 @@ You can load a plugin in two ways:
 
 1. Edit the `deploy/cr.yaml` Custom Resource manifest. Add `plugin-load-add` with the name of the plugin to the `spec.pxc.configuration` subsection to load the plugin on every startup while the option is present.
 
-   ```
+   ```yaml
    spec:
      pxc:
        configuration: |
@@ -72,7 +72,7 @@ You can load a plugin in two ways:
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
@@ -82,7 +82,7 @@ The plugin is not registered in `mysql.plugin`. If you remove the option from th
 
 1. Run `INSTALL PLUGIN` once on one of the database Pods:
 
-   ```
+   ```bash
    kubectl exec cluster1-pxc-0 -c pxc -- mysql -uroot -p'<root-password>' -e "
    INSTALL PLUGIN CONNECTION_CONTROL SONAME 'connection_control.so';
    INSTALL PLUGIN CONNECTION_CONTROL_FAILED_LOGIN_ATTEMPTS SONAME 'connection_control.so';"
@@ -92,7 +92,7 @@ The plugin is not registered in `mysql.plugin`. If you remove the option from th
 
    The plugin reloads on every restart even if you remove `plugin-load-add` from the configuration.
 
-Some plugins also require a bundled SQL install script to create required tables or schemas before the plugin becomes active. For example, `audit_log_filter` on Percona XtraDB Cluster 8.0 and the `rewriter` plugin. The [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.html#audit_log_filter) section provides exact steps to enable and set up `audit_log_filter`.
+Some plugins also require a bundled SQL install script to create required tables or schemas before the plugin becomes active. For example, `audit_log_filter` on Percona XtraDB Cluster 8.0 and the `rewriter` plugin. The [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md#audit_log_filter) section provides exact steps to enable and set up `audit_log_filter`.
 
 ### Components
 
@@ -100,7 +100,7 @@ MySQL includes both non-keyring and keyring components. Non-keyring components s
 
 There is no MySQL configuration file for components. As such, you install all **non-keyring components** directly using the `INSTALL COMPONENT` SQL command:
 
-```
+```sql
 INSTALL COMPONENT 'file://component_validate_password';
 ```
 
@@ -126,7 +126,7 @@ Warning
 
 This example configuration for Percona XtraDB Cluster 8.4 and the Operator version 1.20.0 illustrates how it works:
 
-```
+```yaml
 spec:
   pxc:
     configuration: |
@@ -141,12 +141,12 @@ spec:
 
 After you apply this configuration, the Operator triggers a rolling restart of all Percona XtraDB Cluster Pods. The restart completes successfully because:
 
-- `audit_log_filter` is already installed when you run the Operator 1.20.0 and higher and Percona XtraDB Cluster 8.4, so its `loose-` variables are applied automatically. If you run the earlier versions of the Operator, see [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.html#audit_log_filter)
+- `audit_log_filter` is already installed when you run the Operator 1.20.0 and higher and Percona XtraDB Cluster 8.4, so its `loose-` variables are applied automatically. If you run the earlier versions of the Operator, see [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md#audit_log_filter)
 - `validate_password` is not installed, so its `loose-` variables are silently ignored. MySQL does not error or log a warning.
 
 You can install the `validate_password` component later by running the `INSTALL COMPONENT` in one of the Pods:
 
-```
+```bash
 kubectl exec cluster1-pxc-0 -c pxc -- mysql -uroot -p'<root-password>' \
   -e "INSTALL COMPONENT 'file://component_validate_password';"
 ```
@@ -161,7 +161,7 @@ The `loose-validate_password.*` values from `/etc/percona-xtradb-cluster.conf.d/
 
 1. Confirm the extension is active on every node. After you apply the updated `deploy/cr.yaml` or run the install command, database Pods are restarted. Exec into the Pods to check that the changes are applied:
 
-   ```
+   ```bash
    for i in 0 1 2; do
      kubectl exec cluster1-pxc-$i -c pxc -- mysql -uroot -p'<root-password>' \
        -e "SELECT PLUGIN_NAME, PLUGIN_STATUS FROM information_schema.PLUGINS WHERE PLUGIN_STATUS='ACTIVE';
@@ -175,7 +175,7 @@ The `loose-validate_password.*` values from `/etc/percona-xtradb-cluster.conf.d/
 
 Remove a component:
 
-```
+```bash
 kubectl exec cluster1-pxc-0 -c pxc -- mysql -uroot -p'<root-password>' \
   -e "UNINSTALL COMPONENT 'file://component_validate_password';"
 ```
@@ -184,7 +184,7 @@ Remove the corresponding variables from `spec.pxc.configuration`, or keep them w
 
 To remove the `audit_log_filter` plugin on Percona XtraDB Cluster 8.0:
 
-```
+```sql
 UNINSTALL PLUGIN audit_log_filter;
 DROP TABLE IF EXISTS mysql.audit_log_filter;
 DROP TABLE IF EXISTS mysql.audit_log_user;
@@ -192,4 +192,4 @@ DROP TABLE IF EXISTS mysql.audit_log_user;
 
 ______________________________________________________________________
 
-1. With Percona Operator for MySQL 1.20.0 and later. Earlier Operator versions ship the component but require a manual install — see [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.html#audit_log_filter). [↩](#fnref:1 "Jump back to footnote 1 in the text")
+1. With Percona Operator for MySQL 1.20.0 and later. Earlier Operator versions ship the component but require a manual install — see [Configuration examples for plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md#audit_log_filter). [↩](#fnref:1 "Jump back to footnote 1 in the text")

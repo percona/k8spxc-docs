@@ -8,11 +8,11 @@
 
 - **Installation**
 
-  For installation please refer to [the documentation page](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  For installation please refer to [the documentation page](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
-- [Custom sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) allow users to customize Percona XtraDB Cluster and other Operator components without changing the container images. In this release, we enable even more customization, by allowing users to mount volumes into the sidecar containers.
+- [Custom sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) allow users to customize Percona XtraDB Cluster and other Operator components without changing the container images. In this release, we enable even more customization, by allowing users to mount volumes into the sidecar containers.
 - In this release, we put a lot of effort into fixing bugs that were reported by the community. We appreciate everyone who helped us with discovering these issues and contributed to the fixes.
 
 ## New Features
@@ -24,8 +24,8 @@
 - [K8SPXC-771](https://jira.percona.com/browse/K8SPXC-771): `spec.Backup.serviceAccount` and `spec.automountServiceAccountToken` Custom Resource options can now be used in the Helm chart (Thanks to Gerwin van de Steeg for reporting this issue)
 - [K8SPXC-794](https://jira.percona.com/browse/K8SPXC-794): The `logrotate` command now doesn’t use verbose mode to avoid flooding the log with rotate information
 - [K8SPXC-793](https://jira.percona.com/browse/K8SPXC-793): Logs are now strictly following JSON specification to simplify parsing
-- [K8SPXC-789](https://jira.percona.com/browse/K8SPXC-789): New [source_retry_count](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcreplicationchannelsconfigurationsourceretrycount) and [source_connect_retry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcreplicationchannelsconfigurationsourceconnectretry) options were added to tune source retries for replication between two clusters
-- [K8SPXC-588](https://jira.percona.com/browse/K8SPXC-588): New [replicasServiceEnabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxyreplicasserviceenabled) option was added to allow disabling the Kubernetes Service for `haproxy-replicas`, which may be useful to avoid the unwanted forwarding of the application write requests to all Percona XtraDB Cluster instances
+- [K8SPXC-789](https://jira.percona.com/browse/K8SPXC-789): New [source_retry_count](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcreplicationchannelsconfigurationsourceretrycount) and [source_connect_retry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcreplicationchannelsconfigurationsourceconnectretry) options were added to tune source retries for replication between two clusters
+- [K8SPXC-588](https://jira.percona.com/browse/K8SPXC-588): New [replicasServiceEnabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxyreplicasserviceenabled) option was added to allow disabling the Kubernetes Service for `haproxy-replicas`, which may be useful to avoid the unwanted forwarding of the application write requests to all Percona XtraDB Cluster instances
 - [K8SPXC-822](https://jira.percona.com/browse/K8SPXC-822): Logrotate now doesn’t rotate GRA logs (binlog events in ROW format representing the failed transaction) as ordinary log files, storing them for 7 days instead which gives additional time to debug the problem
 
 ## Bugs Fixed

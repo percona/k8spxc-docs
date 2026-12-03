@@ -16,30 +16,30 @@ In the following examples we will access containers of the `cluster1-pxc-0` Pod.
 
 - Check logs of the `pxc` container:
 
-  ```
+  ```bash
   kubectl logs cluster1-pxc-0 -c pxc
   ```
 
 - Check logs of the `pmm-client` container:
 
-  ```
+  ```bash
   kubectl logs cluster1-pxc-0 -c pmm-client
   ```
 
 - Filter logs of the `pxc` container which are not older than 600 seconds:
 
-  ```
+  ```bash
   kubectl logs cluster1-pxc-0 -c pxc --since=600s
   ```
 
 - Check logs of a previous instantiation of the `pxc` container, if any:
 
-  ```
+  ```bash
   kubectl logs cluster1-pxc-0 -c pxc --previous
   ```
 
 - Check logs of the `pxc` container, parsing the output with [jq JSON processor](https://stedolan.github.io/jq/) :
 
-  ```
+  ```bash
   kubectl logs cluster1-pxc-0 -c pxc -f | jq -R 'fromjson?'
   ```

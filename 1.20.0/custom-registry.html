@@ -133,7 +133,7 @@ in the OpenShift environment.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-registry.md"></head>
   
   
     
@@ -143,7 +143,7 @@ in the OpenShift environment.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-registry.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-registry.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6579,7 +6579,7 @@ in the OpenShift environment.</p>
 <ol>
 <li>
 <p>First of all login to the OpenShift and create project.</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>login
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>login
 Authentication<span class="w"> </span>required<span class="w"> </span><span class="k">for</span><span class="w"> </span>https://192.168.1.100:8443<span class="w"> </span><span class="o">(</span>openshift<span class="o">)</span>
 Username:<span class="w"> </span>admin
 Password:
@@ -6599,24 +6599,24 @@ Now<span class="w"> </span>using<span class="w"> </span>project<span class="w"> 
 </li>
 </ul>
 <p>The token can be find out with the following command:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>whoami<span class="w"> </span>-t
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>whoami<span class="w"> </span>-t
 ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s
 </code></pre></div>
 <p>And the following one tells you the registry IP address:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services/docker-registry<span class="w"> </span>-n<span class="w"> </span>default
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services/docker-registry<span class="w"> </span>-n<span class="w"> </span>default
 NAME<span class="w">              </span>TYPE<span class="w">        </span>CLUSTER-IP<span class="w">       </span>EXTERNAL-IP<span class="w">   </span>PORT<span class="o">(</span>S<span class="o">)</span><span class="w">    </span>AGE
 docker-registry<span class="w">   </span>ClusterIP<span class="w">   </span><span class="m">172</span>.30.162.173<span class="w">   </span>&lt;none&gt;<span class="w">        </span><span class="m">5000</span>/TCP<span class="w">   </span>1d
 </code></pre></div>
 </li>
 <li>
 <p>Now you can use the obtained token and address to login to the registry:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>login<span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s<span class="w"> </span><span class="m">172</span>.30.162.173:5000
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>login<span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s<span class="w"> </span><span class="m">172</span>.30.162.173:5000
 Login<span class="w"> </span>Succeeded
 </code></pre></div>
 </li>
 <li>
 <p>Pull the needed image by its SHA digest:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>pull<span class="w"> </span>docker.io/perconalab/percona-xtradb-cluster-operator@sha256:841c07eef30605080bfe80e549f9332ab6b9755fcbc42aacbf86e4ac9ef0e444
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>pull<span class="w"> </span>docker.io/perconalab/percona-xtradb-cluster-operator@sha256:841c07eef30605080bfe80e549f9332ab6b9755fcbc42aacbf86e4ac9ef0e444
 Trying<span class="w"> </span>to<span class="w"> </span>pull<span class="w"> </span>repository<span class="w"> </span>docker.io/perconalab/percona-xtradb-cluster-operator<span class="w"> </span>...
 sha256:841c07eef30605080bfe80e549f9332ab6b9755fcbc42aacbf86e4ac9ef0e444:<span class="w"> </span>Pulling<span class="w"> </span>from<span class="w"> </span>docker.io/perconalab/percona-xtradb-cluster-operator
 Digest:<span class="w"> </span>sha256:841c07eef30605080bfe80e549f9332ab6b9755fcbc42aacbf86e4ac9ef0e444
@@ -6628,7 +6628,7 @@ Status:<span class="w"> </span>Image<span class="w"> </span>is<span class="w"> <
 <li>
 <p>The following way is used to push an image to the custom registry
     (into the OpenShift pxc project):</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>tag<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>tag<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>docker.io/perconalab/percona-xtradb-cluster-operator@sha256:841c07eef30605080bfe80e549f9332ab6b9755fcbc42aacbf86e4ac9ef0e444<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="m">172</span>.30.162.173:5000/pxc/percona-xtradb-cluster-operator:1.20.0
 docker<span class="w"> </span>push<span class="w"> </span><span class="m">172</span>.30.162.173:5000/pxc/percona-xtradb-cluster-operator:1.20.0
@@ -6636,7 +6636,7 @@ docker<span class="w"> </span>push<span class="w"> </span><span class="m">172</s
 </li>
 <li>
 <p>Check the image in the OpenShift registry with the following command:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>is
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>is
 NAME<span class="w">                              </span>DOCKER<span class="w"> </span>REPO<span class="w">                                                            </span>TAGS<span class="w">      </span>UPDATED
 percona-xtradb-cluster-operator<span class="w">   </span>docker-registry.default.svc:5000/pxc/percona-xtradb-cluster-operator<span class="w">   </span><span class="m">1</span>.20.0<span class="w">     </span><span class="m">2</span><span class="w"> </span>hours<span class="w"> </span>ago
 </code></pre></div>

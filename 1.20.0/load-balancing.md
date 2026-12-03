@@ -46,5 +46,5 @@ ProxySQL is ideal when you cannot modify your application code to separate read 
 
 ## Next steps
 
-- [Configure HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html) — Learn how to configure and customize HAProxy for your cluster
-- [Configure ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html) — Learn how to configure and customize ProxySQL
+- [Configure HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md) — Learn how to configure and customize HAProxy for your cluster
+- [Configure ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md) — Learn how to configure and customize ProxySQL

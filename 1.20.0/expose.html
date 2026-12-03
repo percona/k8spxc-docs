@@ -131,7 +131,7 @@ configured by the Operator.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md"></head>
   
   
     
@@ -141,7 +141,7 @@ configured by the Operator.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6686,7 +6686,7 @@ Service for MySQL replicas, listening on port 3306 (this Service
 <p>You can find the endpoint (the public IP address of the load balancer in our
 example) by getting the Service object with the <code>kubectl get service</code> command.
 The output will be as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>service<span class="w"> </span>cluster1-haproxy
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>service<span class="w"> </span>cluster1-haproxy
 NAME<span class="w">                        </span>TYPE<span class="w">           </span>CLUSTER-IP<span class="w">     </span>EXTERNAL-IP<span class="w">   </span>PORT<span class="o">(</span>S<span class="o">)</span><span class="w">                                                         </span>AGE
 cluster1-haproxy<span class="w">            </span>LoadBalancer<span class="w">   </span><span class="m">10</span>.12.23.173<span class="w">   </span>&lt;pending&gt;<span class="w">     </span><span class="m">3306</span>:32548/TCP,3309:30787/TCP,33062:32347/TCP,33060:31867/TCP<span class="w">   </span>14s
 cluster1-haproxy-replicas<span class="w">   </span>LoadBalancer<span class="w">   </span><span class="m">10</span>.12.25.208<span class="w">   </span>&lt;pending&gt;<span class="w">     </span><span class="m">3306</span>:32166/TCP<span class="w">                                                  </span>14s
@@ -6708,7 +6708,7 @@ Resource options:</p>
 You can find the endpoint (the public IP address of the load balancer in our
 example) by getting the Service object with the <code>kubectl get service</code> command.
 The output will be as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>service<span class="w"> </span>cluster1-proxysql
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>service<span class="w"> </span>cluster1-proxysql
 NAME<span class="w">                     </span>TYPE<span class="w">           </span>CLUSTER-IP<span class="w">     </span>EXTERNAL-IP<span class="w">     </span>PORT<span class="o">(</span>S<span class="o">)</span><span class="w">                        </span>AGE
 cluster1-proxysql<span class="w">        </span>LoadBalancer<span class="w">   </span><span class="m">10</span>.0.238.36<span class="w">    </span><span class="m">35</span>.192.172.85<span class="w">   </span><span class="m">3306</span>:30408/TCP,33062:30217/TCP<span class="w">   </span>115s
 </code></pre></div>
@@ -6735,14 +6735,14 @@ implemented on the application level).</p>
 </ul>
 <p>The following example creates a dedicated LoadBalancer Service for each node of
 the MySQL cluster:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">expose</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LoadBalancer</span>
 </code></pre></div>
 <p>When the cluster instances are exposed in this way, you can find the
 corresponding Services with the <code>kubectl get services</code> command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services
 NAME<span class="w">                              </span>TYPE<span class="w">           </span>CLUSTER-IP<span class="w">      </span>EXTERNAL-IP<span class="w">     </span>PORT<span class="o">(</span>S<span class="o">)</span><span class="w">                                 </span>AGE
 ...
 cluster1-pxc-0<span class="w">                    </span>LoadBalancer<span class="w">   </span><span class="m">10</span>.120.15.23<span class="w">    </span><span class="m">34</span>.132.93.114<span class="w">   </span><span class="m">3306</span>:30771/TCP<span class="w">                          </span>111s

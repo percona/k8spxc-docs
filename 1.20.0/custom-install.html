@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6677,17 +6677,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Clone the repository with all manifests and source code by executing the following command:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.20.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.20.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
 </code></pre></div>
 </li>
 <li>
 <p>To customize the Operator Deployment, edit the required environment variables and apply the modified <code>deploy/bundle.yaml</code> file as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>To customize Percona XtraDB Cluster, edit the required options in the  <code>deploy/cr.yaml</code> file and apply it as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -6697,20 +6697,20 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You can provide custom parameters to Helm using either the <code>--set</code> flag or a <code>values.yaml</code> file. The <code>--set</code> flag is convenient for overriding a small number of parameters directly in the command line, while a <code>values.yaml</code> file is preferable when you want to manage many custom settings in one place. Both methods are fully supported by Helm and can be used as needed for your deployment.</p>
 <p><strong>Using <code>--set</code> flags</strong></p>
 <p>To pass a custom parameter to Helm, use the <code>--set key=value</code> flag with the <code>helm install</code> command as follows:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>&lt;release-name&gt;<span class="w"> </span>&lt;chart&gt;<span class="w"> </span>--set<span class="w"> </span><span class="nv">key</span><span class="o">=</span>value
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>&lt;release-name&gt;<span class="w"> </span>&lt;chart&gt;<span class="w"> </span>--set<span class="w"> </span><span class="nv">key</span><span class="o">=</span>value
 </code></pre></div>
 <p>For example, to install Percona XtraDB Cluster in the
 <code>pxc</code> namespace with 20 Gi storage, run:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/pxc-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.20.0<span class="w"> </span>--namespace<span class="w"> </span>pxc<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/pxc-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.20.0<span class="w"> </span>--namespace<span class="w"> </span>pxc<span class="w"> </span><span class="se">\</span>
 --set<span class="w"> </span>pxc.volumeSpec.persistentVolumeClaim.resources.requests.storage<span class="o">=</span>20Gi<span class="w"> </span><span class="se">\</span>
 --set<span class="w"> </span>backup.enabled<span class="o">=</span><span class="nb">false</span>
 </code></pre></div>
 <p><strong>Using a <code>values.yaml</code> file</strong></p>
 <p>Create a <code>values.yaml</code> file with your custom parameters and pass it to <code>helm install</code> with the <code>-f</code> or <code>--values</code> flag:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/pxc-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.20.0<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-f<span class="w"> </span>values.yaml
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/pxc-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.20.0<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-f<span class="w"> </span>values.yaml
 </code></pre></div>
 <p>Example <code>values.yaml</code>:</p>
-<div class="highlight"><span class="filename">values.yaml</span><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">values.yaml</span><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">  </span><span class="nt">volumeSpec</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">persistentVolumeClaim</span><span class="p">:</span>
@@ -6743,20 +6743,20 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </tbody>
 </table>
 <p><em>Using <code>nameOverride</code></em> — replaces the chart name but keeps the release name:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/pxc-operator<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/pxc-operator<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span><span class="nv">nameOverride</span><span class="o">=</span>pxc-operator
 </code></pre></div>
 <p>Deployment name: <code>my-op-pxc-operator</code>.</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/pxc-db<span class="w"> </span>-n<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/pxc-db<span class="w"> </span>-n<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span><span class="nv">nameOverride</span><span class="o">=</span>pxc
 </code></pre></div>
 <p>Cluster name: <code>cluster1-pxc</code>.</p>
 <p><em>Using <code>fullnameOverride</code></em> — replaces the full resource name:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/pxc-operator<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/pxc-operator<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span><span class="nv">fullnameOverride</span><span class="o">=</span>percona-xtradb-cluster-operator
 </code></pre></div>
 <p>Deployment name: <code>percona-xtradb-cluster-operator</code>.</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/pxc-db<span class="w"> </span>-n<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/pxc-db<span class="w"> </span>-n<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span><span class="nv">fullnameOverride</span><span class="o">=</span>my-pxc-db
 </code></pre></div>
 <p>Cluster name: <code>my-pxc-db</code>.</p>

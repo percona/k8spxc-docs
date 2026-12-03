@@ -16,39 +16,39 @@ The following steps are needed to run the Operator and Percona XtraDB Cluster on
 
 1. Deploy the operator with the following command:
 
-   ```
+   ```bash
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/bundle.yaml
    ```
 
 1. Deploy Percona XtraDB Cluster:
 
-   ```
+   ```bash
    kubectl apply -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr-minimal.yaml
    ```
 
    Note
 
-   This deploys one Percona XtraDB Cluster node and one HAProxy node. The [deploy/cr-minimal.yaml](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr-minimal.yaml) is for minimal non-production deployment. For more configuration options please see [deploy/cr.yaml](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml) and [Custom Resource Options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html). You can clone the repository with all manifests and source code by executing the following command:
+   This deploys one Percona XtraDB Cluster node and one HAProxy node. The [deploy/cr-minimal.yaml](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr-minimal.yaml) is for minimal non-production deployment. For more configuration options please see [deploy/cr.yaml](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml) and [Custom Resource Options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md). You can clone the repository with all manifests and source code by executing the following command:
 
-   ```
+   ```bash
    git clone -b v1.20.0 https://github.com/percona/percona-xtradb-cluster-operator
    ```
 
    After editing the needed options, apply your modified `deploy/cr.yaml` file as follows:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
    Creation process will take some time. When the process is over your cluster will obtain the `ready` status. You can check it with the following command:
 
-   ```
+   ```bash
    kubectl get pxc
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME              ENDPOINT                          STATUS   PXC   PROXYSQL   HAPROXY   AGE
    minimal-cluster   minimal-cluster-haproxy.default   ready    3                3         5m51s
    ```
@@ -63,7 +63,7 @@ Here’s how to get it:
 
 1. List the Secrets objects.
 
-   ```
+   ```bash
    kubectl get secrets
    ```
 
@@ -71,29 +71,29 @@ Here’s how to get it:
 
 1. Use the following command to get the password of the `root` user. Substitute the `<namespace>` placeholder with your value (and use the different Secrets object name instead of the `minimal-cluster-secrets`, if needed):
 
-   ```
+   ```bash
    kubectl get secret minimal-cluster-secrets -n <namespace> --template='{{.data.root | base64decode}}{{"\n"}}'
    ```
 
 1. Run a container with `mysql` tool and connect its console output to your terminal. The following command does this, naming the new Pod `percona-client`:
 
-   ```
+   ```bash
    kubectl run -n <namespace> -i --rm --tty percona-client --image=percona/percona-xtradb-cluster:8.4.8-8.1 --restart=Never -- bash -il
    ```
 
    Executing it may require some time to deploy the corresponding Pod.
 
-1. Now run the `mysql` tool in the `percona-client` command shell using the password obtained from the Secret instead of the `<root_password>` placeholder. The command will look different depending on whether your cluster provides load balancing with [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html) (the default choice) or [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html):
+1. Now run the `mysql` tool in the `percona-client` command shell using the password obtained from the Secret instead of the `<root_password>` placeholder. The command will look different depending on whether your cluster provides load balancing with [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md) (the default choice) or [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md):
 
    **with HAProxy (default)**
 
-   ```
+   ```bash
    mysql -h minimal-cluster-haproxy -uroot -p'<root_password>'
    ```
 
    **with ProxySQL**
 
-   ```
+   ```bash
    mysql -h minimal-cluster-proxysql -uroot -p'<root_password>'
    ```
 

@@ -130,7 +130,7 @@ maintenance of the enterprise infrastructure, etc.).">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md"></head>
   
   
     
@@ -140,7 +140,7 @@ maintenance of the enterprise infrastructure, etc.).">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/pause.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6572,13 +6572,13 @@ XtraDB Cluster for a while and then start it back up (some works related to the
 maintenance of the enterprise infrastructure, etc.).</p>
 <p>The <code>deploy/cr.yaml</code> file contains a special <code>spec.pause</code> key for this.
 Setting it to <code>true</code> gracefully stops the cluster:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">.......</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">pause</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <p>Pausing the cluster may take some time, and when the process is over, you will
 see only the Operator Pod running:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
 NAME<span class="w">                                               </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE
 percona-xtradb-cluster-operator-79966668bd-rswbk<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>12m
 </code></pre></div>
@@ -6586,7 +6586,7 @@ percona-xtradb-cluster-operator-79966668bd-rswbk<span class="w">   </span><span 
 to <code>false</code>.</p>
 <p>Starting the cluster will take time. The process is over when all Pods have
 reached their Running status:</p>
-<div class="no-copy highlight"><pre><span></span><code>NAME                                               READY   STATUS    RESTARTS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                                               READY   STATUS    RESTARTS   AGE
 cluster1-haproxy-0                                 2/2     Running   0          6m17s
 cluster1-haproxy-1                                 2/2     Running   0          4m59s
 cluster1-haproxy-2                                 2/2     Running   0          4m36s

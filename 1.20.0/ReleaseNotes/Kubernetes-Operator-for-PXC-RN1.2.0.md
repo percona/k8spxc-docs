@@ -2,7 +2,7 @@
 
 # *Percona Kubernetes Operator for Percona XtraDB Cluster* 1.2.0
 
-Percona announces the *Percona Kubernetes Operator for Percona XtraDB Cluster* 1.2.0 release on September 20, 2019. This release is now the current GA release in the 1.2 series. [Install the Kubernetes Operator for Percona XtraDB Cluster by following the instructions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.html).
+Percona announces the *Percona Kubernetes Operator for Percona XtraDB Cluster* 1.2.0 release on September 20, 2019. This release is now the current GA release in the 1.2 series. [Install the Kubernetes Operator for Percona XtraDB Cluster by following the instructions](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.md).
 
 The Percona Kubernetes Operator for Percona XtraDB Cluster automates the lifecycle and provides a consistent Percona XtraDB Cluster instance. The Operator can be used to create a Percona XtraDB Cluster, or scale an existing Cluster and contains the necessary Kubernetes settings.
 

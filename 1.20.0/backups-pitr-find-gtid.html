@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-find-gtid.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-find-gtid.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-find-gtid.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6582,14 +6582,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><strong>Percona Server for MySQL 8.4 and later</strong>: the Operator installs the component, and all six functions are ready to use.</li>
 <li>
 <p><strong>Percona Server for MySQL 8.0</strong>: the Operator loads the plugin but registers only three of the six functions (<code>get_gtid_set_by_binlog</code>, <code>get_first_record_timestamp_by_binlog</code>, and <code>get_last_record_timestamp_by_binlog</code>). Calling one of the other three — including <code>get_binlog_by_gtid</code>, the function that maps a GTID to a binlog file — fails with the misleading <code>ERROR 1046 (3D000): No database selected</code>, because MySQL falls back to looking for a stored function of that name. Register the missing functions once per node:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_binlog_by_gtid</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="n">STRING</span><span class="w"> </span><span class="n">SONAME</span><span class="w"> </span><span class="s1">'binlog_utils_udf.so'</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_binlog_by_gtid</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="n">STRING</span><span class="w"> </span><span class="n">SONAME</span><span class="w"> </span><span class="s1">'binlog_utils_udf.so'</span><span class="p">;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_last_gtid_from_binlog</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="n">STRING</span><span class="w"> </span><span class="n">SONAME</span><span class="w"> </span><span class="s1">'binlog_utils_udf.so'</span><span class="p">;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">get_binlog_by_gtid_set</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="n">STRING</span><span class="w"> </span><span class="n">SONAME</span><span class="w"> </span><span class="s1">'binlog_utils_udf.so'</span><span class="p">;</span>
 </code></pre></div>
 </li>
 </ul>
 <p>Use the functions to map a GTID to a binlog file, or list every GTID in a binlog file:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Which binlog file contains this GTID?</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="c1">-- Which binlog file contains this GTID?</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="k">CAST</span><span class="p">(</span><span class="n">get_binlog_by_gtid</span><span class="p">(</span><span class="s1">'&lt;gtid&gt;'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">binlog</span><span class="p">;</span>
 
 <span class="c1">-- Which binlog file contains a GTID from this set?</span>
@@ -6607,14 +6607,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <div class="tabbed-block">
 <p>If the point you need has already rotated out of local retention — the usual case after a longer outage or a full disaster — you don’t need to download and parse a binlog file to find its GTIDs. The point-in-time recovery collector writes a companion <code>&lt;object&gt;-gtid-set</code> object next to every binlog it uploads, named after that binlog (the binlog itself follows the pattern <code>binlog_&lt;unix-timestamp&gt;_&lt;sequence&gt;_&lt;hash&gt;</code>). Read the companion object directly with your storage provider’s CLI, for example:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Amazon S3 or S3-compatible storage, including Google Cloud Storage through its S3-compatible endpoint</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="c1"># Amazon S3 or S3-compatible storage, including Google Cloud Storage through its S3-compatible endpoint</span>
 aws<span class="w"> </span>s3<span class="w"> </span>cp<span class="w"> </span>s3://S3-BINLOG-BUCKET-NAME/binlog_1718000000_000012_8c59eb354a09325ab51e4f2bf7798553-gtid-set<span class="w"> </span>-
 </code></pre></div>
 <p>If you need more than the GTID set — the statements inside a transaction, for example — download the binlog file itself from your configured <a href="backups-pitr.html">binlog storage</a> and inspect it with the standalone <code>mysqlbinlog</code> client. This works on a downloaded file directly; you don’t need a running server.</p>
-<div class="highlight"><pre><span></span><code>mysqlbinlog<span class="w"> </span>binlog.000042<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>gtid
+<div class="language-bash highlight"><pre><span></span><code>mysqlbinlog<span class="w"> </span>binlog.000042<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>gtid
 </code></pre></div>
 <p>To see the statements inside a transaction, not just its GTID, add <code>--base64-output=decode-rows -v</code>:</p>
-<div class="highlight"><pre><span></span><code>mysqlbinlog<span class="w"> </span>--base64-output<span class="o">=</span>decode-rows<span class="w"> </span>-v<span class="w"> </span>binlog.000042<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
+<div class="language-bash highlight"><pre><span></span><code>mysqlbinlog<span class="w"> </span>--base64-output<span class="o">=</span>decode-rows<span class="w"> </span>-v<span class="w"> </span>binlog.000042<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
 </code></pre></div>
 <p>See MySQL’s own <a href="https://dev.mysql.com/doc/refman/8.0/en/mysqlbinlog.html"><code>mysqlbinlog</code> reference <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for the full set of options. <code>mysqlbinlog</code> accepts a glob of several files, so you can scan a range of binlogs in one pass instead of guessing which single file holds the transaction.</p>
 </div>

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-events.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-events.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-events.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6567,22 +6567,22 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1 id="check-the-events">Check the Events<a data-markdown-ignore class="headerlink" href="#check-the-events" title="Permanent link">¶</a></h1>
 <p><a href="https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/event-v1/">Kubernetes Events <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> always provide a wealth of information and should always be checked while troubleshooting issues.</p>
 <p>Events can be checked by the following command</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events
 </code></pre></div>
 <details class="example" open="open">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                   OBJECT                                                                   MESSAGE
+<div class="language-text no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                   OBJECT                                                                   MESSAGE
 38m         Normal    Provisioning             persistentvolumeclaim/xb-cron-pxc-pxc-backup-stora-202211231300-3qf7g    External provisioner is provisioning volume for claim "default/xb-cron-pxc-pxc-backup-stora-202211231300-3qf7g"
 ...
 </code></pre></div>
 </details>
 <p>Events capture many information happening at Kubernetes level and provide valuable information. By default, the ordering of events cannot be guaranteed.
 Use the following command to sort the output in a reverse chronological fashion.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--sort-by<span class="o">=</span><span class="s2">".lastTimestamp"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--sort-by<span class="o">=</span><span class="s2">".lastTimestamp"</span>
 </code></pre></div>
 <details class="example" open="open">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                   OBJECT                                                                   MESSAGE
+<div class="language-text no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                   OBJECT                                                                   MESSAGE
 13m         Normal    Created                  pod/xb-cron-pxc-pxc-backup-stora-2022112313300-3qf7g-brxmv               Created container xtrabackup
 13m         Normal    Started                  pod/xb-cron-pxc-pxc-backup-stora-2022112313300-3qf7g-brxmv               Started container xtrabackup
 12m         Normal    Completed                job/xb-cron-pxc-pxc-backup-stora-2022112313300-3qf7g                     Job completed
@@ -6591,11 +6591,11 @@ Use the following command to sort the output in a reverse chronological fashion.
 </details>
 <p>When there are too many events and there is a need of filtering output, tools like <a href="https://github.com/mikefarah/yq">yq <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, <a href="https://github.com/jqlang/jq">jq <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> can be used to filter specific items or know the structure of the events.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>-oyaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>yq<span class="w"> </span>.items<span class="o">[</span><span class="m">0</span><span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>-oyaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>yq<span class="w"> </span>.items<span class="o">[</span><span class="m">0</span><span class="o">]</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>apiVersion: v1
+<div class="language-text no-copy highlight"><pre><span></span><code>apiVersion: v1
 count: 2
 eventTime: null
 firstTimestamp: "2022-11-24T05:30:00Z"
@@ -6625,34 +6625,34 @@ type: Warning
 </details>
 <p>Flag <code>--field-selector</code> can be used to filter out the output as well.
 For example, the following command provides events of Pod only:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span>involvedObject.kind<span class="o">=</span>Pod
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span>involvedObject.kind<span class="o">=</span>Pod
 </code></pre></div>
 <p>More fields can be added to the field-selector flag for filtering events further. Example: the following command provides events of Pod by name <code>xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s</code>.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span>involvedObject.kind<span class="o">=</span>Pod,involvedObject.name<span class="o">=</span>xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span>involvedObject.kind<span class="o">=</span>Pod,involvedObject.name<span class="o">=</span>xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s
 </code></pre></div>
 <details class="example" open="open">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                   OBJECT                                                      MESSAGE
+<div class="language-text no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                   OBJECT                                                      MESSAGE
 53m         Warning   FailedScheduling         pod/xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s   0/6 nodes are available: 6 pod has unbound immediate PersistentVolumeClaims.
 53m         Normal    NotTriggerScaleUp        pod/xb-cron-pxc-pxc-backup-stora-202211245300-3qf7g-bpm5s   pod didn't trigger scale-up: 3 pod has unbound immediate PersistentVolumeClaims
 </code></pre></div>
 </details>
 <p>Same way you can query events for other Kubernetes object (StatefulSet, Custom Resource, etc.) to investigate any problems to them:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span>involvedObject.kind<span class="o">=</span>PerconaXtraDBCluster,involvedObject.name<span class="o">=</span>cluster1
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span>involvedObject.kind<span class="o">=</span>PerconaXtraDBCluster,involvedObject.name<span class="o">=</span>cluster1
 </code></pre></div>
 <details class="example" open="open">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                     OBJECT                        MESSAGE
+<div class="language-text no-copy highlight"><pre><span></span><code>LAST SEEN   TYPE      REASON                     OBJECT                        MESSAGE
 10m         Warning   AsyncReplicationNotReady   perconaservermysql/cluster1   cluster1-mysql-1: [not_replicating]
 ...
 </code></pre></div>
 </details>
 <p>Alternatively, you can see events for a specific object in the output of <code>kubectl describe</code> command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>ps<span class="w"> </span>cluster1
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>ps<span class="w"> </span>cluster1
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Name:         cluster1
+<div class="language-text no-copy highlight"><pre><span></span><code>Name:         cluster1
 ...
 Events:
   Type     Reason                    Age                From           Message

@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6767,16 +6767,16 @@ e.g. for testing purposes.</p>
 <li>
 <p>Create a namespace and set the context for the namespace. The resource names must be unique within the namespace and provide a way to divide cluster resources between users spread across multiple projects.</p>
 <p>So, create the namespace and save it in the namespace context for subsequent commands as follows (replace the <code>&lt;namespace name&gt;</code> placeholder with some descriptive name):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace<span class="w"> </span>name&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace<span class="w"> </span>name&gt;
 kubectl<span class="w"> </span>config<span class="w"> </span>set-context<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>config<span class="w"> </span>current-context<span class="k">)</span><span class="w"> </span>--namespace<span class="o">=</span>&lt;namespace<span class="w"> </span>name&gt;
 </code></pre></div>
 <p>At success, you will see the message that namespace/<namespace name=""> was created, and the context was modified.</namespace></p>
 <p>Deploy the Operator using the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/bundle.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/bundle.yaml
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com created
+<div class="language-text no-copy highlight"><pre><span></span><code>customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com created
 customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterbackups.pxc.percona.com created
 customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterrestores.pxc.percona.com created
 customresourcedefinition.apiextensions.k8s.io/perconaxtradbbackups.pxc.percona.com created
@@ -6789,11 +6789,11 @@ deployment.apps/percona-xtradb-cluster-operator created
 </li>
 <li>
 <p>The operator has been started, and you can deploy Percona XtraDB Cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>perconaxtradbcluster.pxc.percona.com/ cluster1 created
+<div class="language-text no-copy highlight"><pre><span></span><code>perconaxtradbcluster.pxc.percona.com/ cluster1 created
 </code></pre></div>
 </details>
 <div class="admonition note">
@@ -6804,20 +6804,20 @@ HAProxy and three XtraDB Cluster instances. Please see
 and <a href="operator.html">Custom Resource Options</a> for the configuration
 options. You can clone the repository with all manifests and source code
 by executing the following command:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.20.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.20.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
 </code></pre></div>
 <p>After editing the needed options, apply your modified <code>deploy/cr.yaml</code> file as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 </div>
 <p>The creation process may take some time. When the process is over your
 cluster will obtain the <code>ready</code> status. You can check it with the following
 command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
 cluster1   cluster1-haproxy.default   ready    3                3         5m51s
 </code></pre></div>
 </details>
@@ -6832,7 +6832,7 @@ to the cluster.</p>
 <ol>
 <li>
 <p>List the Secrets objects.</p>
-<p></p><div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets
+<p></p><div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets
 </code></pre></div>
 The Secrets object you are interested in has the
 <code>cluster1-secrets</code> name by default.<p></p>
@@ -6842,14 +6842,14 @@ The Secrets object you are interested in has the
     user.  Substitute the <code>&lt;namespace&gt;</code> placeholder with your
     value (and use the different Secrets object name instead
     of the <code>cluster1-secrets</code>, if needed):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-secrets<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--template<span class="o">=</span><span class="s1">'{{.data.root | base64decode}}{{"\n"}}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-secrets<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--template<span class="o">=</span><span class="s1">'{{.data.root | base64decode}}{{"\n"}}'</span>
 </code></pre></div>
 </li>
 <li>
 <p>Run a container with <code>mysql</code> tool and connect its console output to your
     terminal. The following command does this, naming the new Pod
     <code>percona-client</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 <p>Executing it may require some time to deploy the corresponding Pod.</p>
 </li>
@@ -6862,11 +6862,11 @@ The Secrets object you are interested in has the
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">with HAProxy (default)</label><label for="__tabbed_1_2">with ProxySQL</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-h<span class="w"> </span>cluster1-haproxy<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root_password&gt;'</span>
+<div class="language-bash highlight"><pre><span></span><code>mysql<span class="w"> </span>-h<span class="w"> </span>cluster1-haproxy<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root_password&gt;'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-h<span class="w"> </span>cluster1-proxysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root_password&gt;'</span>
+<div class="language-bash highlight"><pre><span></span><code>mysql<span class="w"> </span>-h<span class="w"> </span>cluster1-proxysql<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s1">'&lt;root_password&gt;'</span>
 </code></pre></div>
 </div>
 </div>
@@ -6877,11 +6877,11 @@ The Secrets object you are interested in has the
 <h2 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
 <p>If <code>kubectl get pxc</code> command doesn’t show <code>ready</code> status too long, you can 
 check the creation process with the <code>kubectl get pods</code> command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>NAME                                               READY   STATUS    RESTARTS   AGE
+<div class="language-text highlight"><pre><span></span><code>NAME                                               READY   STATUS    RESTARTS   AGE
 cluster1-haproxy-0                                 2/2     Running   0          6m17s
 cluster1-haproxy-1                                 2/2     Running   0          4m59s
 cluster1-haproxy-2                                 2/2     Running   0          4m36s
@@ -6893,7 +6893,7 @@ percona-xtradb-cluster-operator-79966668bd-rswbk   1/1     Running   0          
 </details>
 <p>If the command output had shown some errors, you can examine the problematic
 Pod with the <code>kubectl describe &lt;pod name&gt;</code> command as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w">  </span>cluster1-pxc-2
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w">  </span>cluster1-pxc-2
 </code></pre></div>
 <p>Review the detailed information for <code>Warning</code> statements and then correct the
 configuration. An example of a warning is as follows:</p>

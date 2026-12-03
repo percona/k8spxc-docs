@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6713,7 +6713,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </li>
 <li>
 <p>Check the current version of the Custom Resource and what versions of the database and cluster components are compatible with it. Use the following command:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://check.percona.com/versions/v1/pxc-operator/1.20.0<span class="w"> </span><span class="p">|</span>jq<span class="w"> </span>-r<span class="w"> </span>‘.versions<span class="o">[]</span>.matrix’
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>https://check.percona.com/versions/v1/pxc-operator/1.20.0<span class="w"> </span><span class="p">|</span>jq<span class="w"> </span>-r<span class="w"> </span>‘.versions<span class="o">[]</span>.matrix’
 </code></pre></div>
 <p>You can also find this information in the <a href="versions.html">Versions compatibility</a> matrix.</p>
 </li>
@@ -6729,7 +6729,7 @@ is not an option. For example, if the database upgrade impacts your application,
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><input id="__tabbed_2_3" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">For Percona XtraDB Cluster 8.4</label><label for="__tabbed_2_2">For Percona XtraDB Cluster 8.0</label><label for="__tabbed_2_3">For Percona XtraDB Cluster 5.7</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.4.8-8.1" },</span>
@@ -6742,7 +6742,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.0.45-36.1" },</span>
@@ -6755,7 +6755,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:5.7.44-31.65" },</span>
@@ -6774,7 +6774,7 @@ is not an option. For example, if the database upgrade impacts your application,
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_3_1">For Percona XtraDB Cluster 8.4</label><label for="__tabbed_3_2">For Percona XtraDB Cluster 8.0</label><label for="__tabbed_3_3">For Percona XtraDB Cluster 5.7</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.4.8-8.1" },</span>
@@ -6787,7 +6787,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.0.45-36.1" },</span>
@@ -6800,7 +6800,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:5.7.44-31.65" },</span>
@@ -6822,7 +6822,7 @@ is not an option. For example, if the database upgrade impacts your application,
 <p>After you applied the patch, the deployment rollout will be triggered automatically.
     You can track the rollout process in real time using the
     <code>kubectl rollout status</code> command with the name of your cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>sts<span class="w"> </span>cluster1-pxc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>sts<span class="w"> </span>cluster1-pxc
 </code></pre></div>
 </li>
 </ol>
@@ -6837,7 +6837,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </li>
 <li>
 <p>Check the current version of the Custom Resource and what versions of the database and cluster components are compatible with it. Use the following command:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://check.percona.com/versions/v1/pxc-operator/1.20.0<span class="w"> </span><span class="p">|</span>jq<span class="w"> </span>-r<span class="w"> </span>‘.versions<span class="o">[]</span>.matrix’
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>https://check.percona.com/versions/v1/pxc-operator/1.20.0<span class="w"> </span><span class="p">|</span>jq<span class="w"> </span>-r<span class="w"> </span>‘.versions<span class="o">[]</span>.matrix’
 </code></pre></div>
 <p>You can also find this information in the <a href="versions.html">Versions compatibility</a> matrix.</p>
 </li>
@@ -6853,7 +6853,7 @@ is not an option. For example, if the database upgrade impacts your application,
 <div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><input id="__tabbed_5_3" name="__tabbed_5" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_5_1">For Percona XtraDB Cluster 8.4</label><label for="__tabbed_5_2">For Percona XtraDB Cluster 8.0</label><label for="__tabbed_5_3">For Percona XtraDB Cluster 5.7</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.4.8-8.1" },</span>
@@ -6866,7 +6866,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.0.45-36.1" },</span>
@@ -6879,7 +6879,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:5.7.44-31.65" },</span>
@@ -6898,7 +6898,7 @@ is not an option. For example, if the database upgrade impacts your application,
 <div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><input id="__tabbed_6_3" name="__tabbed_6" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_6_1">For Percona XtraDB Cluster 8.4</label><label for="__tabbed_6_2">For Percona XtraDB Cluster 8.0</label><label for="__tabbed_6_3">For Percona XtraDB Cluster 5.7</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.4.8-8.1" },</span>
@@ -6911,7 +6911,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:8.0.45-36.1" },</span>
@@ -6924,7 +6924,7 @@ is not an option. For example, if the database upgrade impacts your application,
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">   "spec": {</span>
 <span class="s1">       "crVersion":"1.20.0",</span>
 <span class="s1">       "pxc":{ "image": "percona/percona-xtradb-cluster:5.7.44-31.65" },</span>
@@ -6949,15 +6949,15 @@ is not an option. For example, if the database upgrade impacts your application,
 <ol>
 <li>
 <p>Delete the Pod using its name with the command like the following one:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-2
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-2
 </code></pre></div>
 </li>
 <li>
 <p>Wait until Pod becomes ready:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-2
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-2
 </code></pre></div>
 <p>The output should be like this:</p>
-<div class="no-copy highlight"><pre><span></span><code>NAME             READY   STATUS    RESTARTS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME             READY   STATUS    RESTARTS   AGE
 cluster1-pxc-2   1/1     Running   0          3m33s
 </code></pre></div>
 </li>

@@ -8,12 +8,12 @@ July 11, 2023
 
 - **Installation**
 
-[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
-- It is now [possible to control](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupallowparallel) whether backup jobs are executed in parallel or sequentially, which can be useful to avoid the cluster overload; also, CPU and memory resource limits can now be configured for the backup restore job
-- A substantial improvement of the [backup documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.html) was done in this release, making it much easier to read, and the [backup restore options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/restore-cr.html) have been added to the Сustom Resource reference
+- It is now [possible to control](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupallowparallel) whether backup jobs are executed in parallel or sequentially, which can be useful to avoid the cluster overload; also, CPU and memory resource limits can now be configured for the backup restore job
+- A substantial improvement of the [backup documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.md) was done in this release, making it much easier to read, and the [backup restore options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/restore-cr.md) have been added to the Сustom Resource reference
 - We are deeply committed to delivering software that truly sets the bar for quality and stability. With our latest release, we put an all-hands-on-deck approach towards fine-tuning the Operator with minor improvements, along with addressing key bugs reported by our vibrant community. We are extremely grateful to each and every person who submitted feedback and collaborated to help us get to the bottom of these pesky issues.
 
 ## New Features and improvements
@@ -21,8 +21,8 @@ July 11, 2023
 - [K8SPXC-1088](https://jira.percona.com/browse/K8SPXC-1088): It is now possible to configure CPU and memory resources for the backup restore job in the PerconaXtraDBClusterRestore Custom Resource options
 - [K8SPXC-1166](https://jira.percona.com/browse/K8SPXC-1166): Starting from now, Docker image tags for Percona XtraBackup include full XtraBackup version instead of the major number used before
 - [K8SPXC-1189](https://jira.percona.com/browse/K8SPXC-1189): Improve security and meet compliance requirements by building the Operator based on Red Hat Universal Base Image (UBI) 9 instead of UBI 8
-- [K8SPXC-1192](https://jira.percona.com/browse/K8SPXC-1192): Backup and restore documentation was substantially improved to make it easier to work with, and [backup restore options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backup-cr.html) have been added to the Сustom Resource reference
-- [K8SPXC-1210](https://jira.percona.com/browse/K8SPXC-1210): A [headless service](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services) can now be configured for [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html#headless-proxysql-service) and [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html) to make them usable on a tenant network (thanks to Vishal Anarase for contribution)
+- [K8SPXC-1192](https://jira.percona.com/browse/K8SPXC-1192): Backup and restore documentation was substantially improved to make it easier to work with, and [backup restore options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backup-cr.md) have been added to the Сustom Resource reference
+- [K8SPXC-1210](https://jira.percona.com/browse/K8SPXC-1210): A [headless service](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services) can now be configured for [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md#headless-proxysql-service) and [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md) to make them usable on a tenant network (thanks to Vishal Anarase for contribution)
 - [K8SPXC-1225](https://jira.percona.com/browse/K8SPXC-1225): The Operator (system) users are now created with the `PASSWORD EXPIRE NEVER` policy to avoid breaking the cluster due to the password expiration set by the `default_password_lifetime` system variable
 - [K8SPXC-362](https://jira.percona.com/browse/K8SPXC-362): Code clean-up and refactoring for checking if ProxySQL and HAProxy enabled in the Custom Resource (thanks to Vladislav Safronov for contributing)
 - [K8SPXC-1224](https://jira.percona.com/browse/K8SPXC-1224): New `backup.allowParallel` Custom Resource option allows to disable running backup jobs in parallel, which can be useful to avoid connection issues caused by the cluster overload
@@ -42,7 +42,7 @@ July 11, 2023
 - [K8SPXC-1122](https://jira.percona.com/browse/K8SPXC-1122): Fix a bug which made disabling verification of the storage server TLS certificate with `verifyTLS` PerconaXtraDBClusterRestore Custom Resource option not working
 - [K8SPXC-1135](https://jira.percona.com/browse/K8SPXC-1135): Fix a bug where a cluster could incorrectly get a READY status while it had a service with an external IP still in pending state
 - [K8SPXC-1149](https://jira.percona.com/browse/K8SPXC-1149): Fix `delete-pxc-pvc` finalizer unable to delete TLS Secret used for external communications in case if this Secret had non-customized default name
-- [K8SPXC-1161](https://jira.percona.com/browse/K8SPXC-1161): Fix a bug due to which PMM couldn’t continue monitoring HAProxy Pods after the [PMM Server API key change](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html#configure-authentication)
+- [K8SPXC-1161](https://jira.percona.com/browse/K8SPXC-1161): Fix a bug due to which PMM couldn’t continue monitoring HAProxy Pods after the [PMM Server API key change](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md#configure-authentication)
 - [K8SPXC-1163](https://jira.percona.com/browse/K8SPXC-1163): Fix a bug that made it impossible to delete the cluster in init state in case of enabled finalizers
 - [K8SPXC-1199](https://jira.percona.com/browse/K8SPXC-1199): Fix a bug due to which the Operator couldn’t restore backups from Azure blob storage if `spec.backupSource.azure.container` was not specified
 - [K8SPXC-1205](https://jira.percona.com/browse/K8SPXC-1205): Fix a bug which made the Operator to ignore the `verifyTLS` option for backups deletion caused by the `delete-s3-backup` finalizer (thanks to Christ-Jan Prinse for reporting)

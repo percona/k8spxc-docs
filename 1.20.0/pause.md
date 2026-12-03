@@ -6,7 +6,7 @@ There may be external situations when it is needed to shutdown the Percona XtraD
 
 The `deploy/cr.yaml` file contains a special `spec.pause` key for this. Setting it to `true` gracefully stops the cluster:
 
-```
+```yaml
 spec:
   .......
   pause: true
@@ -14,7 +14,7 @@ spec:
 
 Pausing the cluster may take some time, and when the process is over, you will see only the Operator Pod running:
 
-```
+```bash
 kubectl get pods
 NAME                                               READY   STATUS    RESTARTS   AGE
 percona-xtradb-cluster-operator-79966668bd-rswbk   1/1     Running   0          12m
@@ -24,7 +24,7 @@ To start the cluster after it was shut down just revert the `spec.pause` key to 
 
 Starting the cluster will take time. The process is over when all Pods have reached their Running status:
 
-```
+```text
 NAME                                               READY   STATUS    RESTARTS   AGE
 cluster1-haproxy-0                                 2/2     Running   0          6m17s
 cluster1-haproxy-1                                 2/2     Running   0          4m59s

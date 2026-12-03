@@ -4,7 +4,7 @@
 
 This page provides examples for enabling a **plugin** and a **component** in a Percona XtraDB Cluster managed by the Operator. It covers the `validate_password` and `audit_log_filter`, which is a component in Percona XtraDB Cluster 8.4 and a plugin in Percona XtraDB Cluster 8.0.
 
-Examples below show the configuration for both Percona XtraDB Cluster 8.0 and 8.4. For details on the difference between plugins and components, how to enable them and how to use the `loose-` prefix for their setup, see [MySQL plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.html).
+Examples below show the configuration for both Percona XtraDB Cluster 8.0 and 8.4. For details on the difference between plugins and components, how to enable them and how to use the `loose-` prefix for their setup, see [MySQL plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.md).
 
 Examples use a three-node cluster named `cluster1`. Replace the cluster name, the namespace and root password with your own values.
 
@@ -22,14 +22,14 @@ Percona XtraDB Cluster 8.4 container images ship the `component_audit_log_filter
 
   Check whether the component is already registered before assuming which case applies:
 
-  ```
+  ```bash
   kubectl -n <namespace> exec cluster1-pxc-0 -c pxc -- mysql -uroot -p'<root-password>' \
     -e "SELECT component_urn FROM mysql.component WHERE component_urn LIKE '%audit%';"
   ```
 
   An empty result means you need to install it first:
 
-  ```
+  ```bash
   kubectl -n <namespace> exec cluster1-pxc-0 -c pxc -- bash -c \
     "mysql -uroot -p'<root-password>' -D mysql < \
     /usr/share/percona-xtradb-cluster/audit_log_filter_linux_install.sql"
@@ -41,7 +41,7 @@ The steps are:
 
 1. Edit the `deploy/cr.yaml` and set the component variables in the `spec.pxc.configuration` using dot notation and the `loose-` prefix. Pay attention that the variables use the **dot notation**:
 
-   ```
+   ```yaml
    spec:
      pxc:
        configuration: |
@@ -53,7 +53,7 @@ The steps are:
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -61,7 +61,7 @@ The steps are:
 
 1. Verify the changes on all nodes after the rolling restart:
 
-   ```
+   ```bash
    for i in 0 1 2; do
      kubectl -n <namespace> exec cluster1-pxc-$i -c pxc -- mysql -uroot -p'<root-password>' \
        -e "SELECT component_urn FROM mysql.component WHERE component_urn LIKE '%audit%';
@@ -71,7 +71,7 @@ The steps are:
 
    Expected output on each node
 
-   ```
+   ```text
    file://component_audit_log_filter
    audit_log_filter.format             JSON
    audit_log_filter.rotate_on_size     104857600
@@ -90,7 +90,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. The plugin ships with an installation SQL script that creates the required filter tables. Run it once on one of the Pods:
 
-   ```
+   ```bash
    kubectl -n <namespace> exec cluster1-pxc-0 -c pxc -- bash -c \
      "mysql -uroot -p'<root-password>' -D mysql < \
      /usr/share/percona-xtradb-cluster/audit_log_filter_linux_install.sql"
@@ -101,7 +101,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
    - Specify the `plugin-load-add` to load the plugin on every startup
    - Specify the configuration variables with the `loose-` prefix. Pay attention that the variables use the **underscore notation**:
 
-   ```
+   ```yaml
    spec:
      pxc:
        configuration: |
@@ -114,7 +114,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -124,7 +124,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. Verify after the rolling restart on every node:
 
-   ```
+   ```bash
    for i in 0 1 2; do
      kubectl exec -n <namespace> cluster1-pxc-$i -c pxc -- mysql -uroot -p'<root-password>' \
        -e "SELECT PLUGIN_NAME, PLUGIN_STATUS FROM information_schema.PLUGINS WHERE PLUGIN_NAME='audit_log_filter';
@@ -136,7 +136,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
    Expected output on each node
 
-   ```
+   ```text
    audit_log_filter   ACTIVE
    audit_log_filter_strategy     SYNCHRONOUS
    audit_log_filter_format       JSON
@@ -147,7 +147,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. Run the installation script in one of the Pods:
 
-   ```
+   ```bash
    kubectl -n <namespace> exec cluster1-pxc-0 -c pxc -- bash -c \
      "mysql -uroot -p'<root-password>' -D mysql < \
      /usr/share/percona-xtradb-cluster/audit_log_filter_linux_install.sql"
@@ -157,7 +157,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. Edit the `deploy/cr.yaml` configuration file and specify the plugin configuration variables for the `spec.pxc.configuration` using the `loose-` prefix. Pay attention that the variables use the **underscore notation**:
 
-   ```
+   ```yaml
    spec:
      pxc:
        configuration: |
@@ -169,7 +169,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -177,7 +177,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
 1. Verify after the rolling restart on every node:
 
-   ```
+   ```bash
    for i in 0 1 2; do
      kubectl exec -n <namespace> cluster1-pxc-$i -c pxc -- mysql -uroot -p'<root-password>' \
        -e "SELECT PLUGIN_NAME, PLUGIN_STATUS FROM information_schema.PLUGINS WHERE PLUGIN_NAME='audit_log_filter';
@@ -189,7 +189,7 @@ In Percona XtraDB Cluster 8.0, the `audit_log_filter` is a plugin and is not ins
 
    Expected output on each node
 
-   ```
+   ```text
    audit_log_filter   ACTIVE
    audit_log_filter_strategy     SYNCHRONOUS
    audit_log_filter_format       JSON
@@ -204,7 +204,7 @@ To enable and configure this component, do the following:
 
 1. Edit the `deploy/cr.yaml` and add the configuration variables to the `spec.pxc.configuration` section before or after installing the component. Use the `loose-` prefix to ensure the pod will not crash if the component is not yet installed:
 
-   ```
+   ```yaml
    spec:
      pxc:
        configuration: |
@@ -218,7 +218,7 @@ To enable and configure this component, do the following:
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -226,7 +226,7 @@ To enable and configure this component, do the following:
 
 1. Install the component. Connect to any of the `pxc` Pods and run:
 
-   ```
+   ```bash
    kubectl exec -n <namespace> cluster1-pxc-0 -c pxc -- mysql -uroot -p'<root-password>' \
      -e "INSTALL COMPONENT 'file://component_validate_password';"
    ```
@@ -235,7 +235,7 @@ To enable and configure this component, do the following:
 
 1. Verify the changes on all nodes:
 
-   ```
+   ```bash
    for i in 0 1 2; do
      kubectl -n <namespace> exec cluster1-pxc-$i -c pxc -- mysql -uroot -p'<root-password>' \
        -e "SELECT component_urn FROM mysql.component WHERE component_urn LIKE '%validate%';
@@ -245,7 +245,7 @@ To enable and configure this component, do the following:
 
    Expected output on each node
 
-   ```
+   ```text
    file://component_validate_password
    validate_password.check_user_name   ON
    validate_password.length            14
@@ -259,7 +259,7 @@ To enable and configure this component, do the following:
 
 This configuration example is for Percona XtraDB Cluster 8.4 and the Operator 1.20.0:
 
-```
+```yaml
 spec:
   pxc:
     configuration: |

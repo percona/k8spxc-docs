@@ -24,19 +24,19 @@ The general recommendation is to set the number of concurrent workers equal to t
 
 1. Check the index of the `MAX_CONCURRENT_RECONCILES` environment variable using the following command:
 
-   ```
+   ```text
    kubectl get deployment percona-xtradb-cluster-operator -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="MAX_CONCURRENT_RECONCILES")].value}'
    ```
 
    Sample output
 
-   ```
+   ```json
    1
    ```
 
 1. To set a new value and verify it’s been updated, run the following command:
 
-   ```
+   ```bash
    kubectl patch deployment percona-xtradb-cluster-operator \
    --type='strategic' \
    -o yaml \
@@ -72,7 +72,7 @@ You can set the value to any number greater than 0.
 
 Sample output
 
-````
+````text
 ```{.text .no-copy}
 2
 ````

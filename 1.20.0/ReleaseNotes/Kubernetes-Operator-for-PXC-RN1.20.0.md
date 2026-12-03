@@ -2,7 +2,7 @@
 
 # Percona Operator for MySQL based on Percona XtraDB Cluster 1.20.0 (2026-06-05)
 
-[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## What’s new at a glance
 
@@ -43,7 +43,7 @@ Starting with version 1.20.0, the Operator can automatically resize Persistent V
 
 To enable automatic storage resizing, edit the Custom Resource manifest as follows:
 
-```
+```yaml
 spec:
   storageScaling:
     enableVolumeScaling: true
@@ -54,7 +54,7 @@ spec:
       maxSize: "10Gi"
 ```
 
-Learn more about the workflow and troubleshooting tips in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html#automatic-storage-resizing).
+Learn more about the workflow and troubleshooting tips in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md#automatic-storage-resizing).
 
 ### Automated TLS certificates rotation
 
@@ -62,7 +62,7 @@ You no longer need to go through the long manual procedure of updating the TLS c
 
 This automation removes a major source of operational overhead and significantly reduces the risk of human error when managing TLS for your Percona XtraDB Cluster.
 
-To learn more about the exact steps and what happens behind the hood, [follow our documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.html).
+To learn more about the exact steps and what happens behind the hood, [follow our documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md).
 
 ### Configurable leader election for the Operator Deployment
 
@@ -72,7 +72,7 @@ You can now tune leader election settings for the Operator Deployment via enviro
 - Use the `PXCO_LEADER_ELECTION_ENABLED` environment variable to turn on or off leader election for single-replica deployments
 - Use the `PXCO_LEADER_ELECTION_LEASE_NAME` environment variable to use a custom Lease resource for a leader lock.
 
-Learn more about available environment variables in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.html).
+Learn more about available environment variables in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md).
 
 ### Configure file descriptor limit for HAProxy
 
@@ -80,7 +80,7 @@ When HAProxy performs external MySQL health checks, it tries to close every file
 
 This release sets a safe file descriptor limit in the entrypoint script before HAProxy container starts. The default FD limit value is 1048576. You can change this limit with the `HA_RLIMIT_NOFILE` environment variable. The value is checked, and if it is invalid, the Operator falls back to the default value. If the value is too large, the Operator uses the hard limit file descriptor value. This makes external checks fast, stable, and predictable.
 
-See how to set HAProxy environment variables in the [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.html#configure-haproxy-environment-variables).
+See how to set HAProxy environment variables in the [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.md#configure-haproxy-environment-variables).
 
 ### Version-aware `jemalloc` path selection on ARM64 architectures for optimized memory usage
 
@@ -91,9 +91,9 @@ When you configure a memory allocator to `jemalloc` using the Custom Resource on
 
 Since Percona XtraDB Cluster 8.4 is the default and recommended version for new clusters, the default `jemalloc` path is `/usr/lib64/libjemalloc.so.2`.
 
-The Operator determines the Percona XtraDB Cluster version from the image tag. If you deploy images where Percona XtraDB Cluster is referenced using a `sha256` digest, such as from a Red Hat Container Registry or some custom images, the Operator cannot detect the version and therefore falls back to the default `jemalloc` path `/usr/lib64/libjemalloc.so.2`. To avoid this, consider upgrading to Percona XtraDB Cluster 8.4 or [specify the memory allocator using the environment variable](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.html#configure-alternative-memory-allocator).
+The Operator determines the Percona XtraDB Cluster version from the image tag. If you deploy images where Percona XtraDB Cluster is referenced using a `sha256` digest, such as from a Red Hat Container Registry or some custom images, the Operator cannot detect the version and therefore falls back to the default `jemalloc` path `/usr/lib64/libjemalloc.so.2`. To avoid this, consider upgrading to Percona XtraDB Cluster 8.4 or [specify the memory allocator using the environment variable](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.md#configure-alternative-memory-allocator).
 
-If you use `jemalloc` on **x86_64**, [specify the memory allocator path using the environment variable](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.html#configure-alternative-memory-allocator).
+If you use `jemalloc` on **x86_64**, [specify the memory allocator path using the environment variable](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-cluster.md#configure-alternative-memory-allocator).
 
 This change ensures your memory allocation settings work smoothly on ARM64 without manual intervention.
 
@@ -121,7 +121,7 @@ In situations when you restore a cluster, take a new full backup as the baseline
 - **`date`** — The restore fails because there are no binlogs in the storage to roll forward to the requested date and time.
 - **`transaction` or `skip`** — The restore fails because there are no binlogs in storage to apply the specified GTID.
 
-Learn more about point-in-time recovery in the [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.html#restore-with-point-in-time-recovery).
+Learn more about point-in-time recovery in the [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md#restore-with-point-in-time-recovery).
 
 ## Deprecation, rename, removal
 
@@ -187,7 +187,7 @@ The support for PMM2 will be dropped in the Operator in release 1.22.0.
 ### Documentation improvements
 
 - Added instructions how to install the Operator with customized parameters using Helm as well as how to override release names.
-- Added a new chapter to the documentation covering how to extend MySQL with plugins and components, including an [overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.html) and [practical configuration examples](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.html).
+- Added a new chapter to the documentation covering how to extend MySQL with plugins and components, including an [overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.md) and [practical configuration examples](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components-examples.md).
 
 ## Supported Software
 

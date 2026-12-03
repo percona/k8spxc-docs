@@ -8,27 +8,27 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  [Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 - With this release, the Operator turns to a simplified naming convention and changes its official name to **Percona Operator for MySQL based on Percona XtraDB Cluster**
-- The new [backup.backoffLimit](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupbackofflimit) Custom Resource option allows customizing the number of attempts the Operator should make for backup
+- The new [backup.backoffLimit](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupbackofflimit) Custom Resource option allows customizing the number of attempts the Operator should make for backup
 - The OpenAPI schema is now generated for the Operator, which allows Kubernetes to validate Custom Resource and protects users from occasionally applying `deploy/cr.yaml` with syntax errors
 
 ## New Features
 
 - [K8SPXC-936](https://jira.percona.com/browse/K8SPXC-936): Allow modifying the init script via Custom Resource, which is useful for troubleshooting the Operator’s issues
-- [K8SPXC-758](https://jira.percona.com/browse/K8SPXC-758): Allow to [skip TLS verification for backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-nameverifytls), useful for self-hosted S3-compatible storage with a self-signed certificate
+- [K8SPXC-758](https://jira.percona.com/browse/K8SPXC-758): Allow to [skip TLS verification for backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-nameverifytls), useful for self-hosted S3-compatible storage with a self-signed certificate
 
 ## Improvements
 
-- [K8SPXC-947](https://jira.percona.com/browse/K8SPXC-947): Parametrize the number of attempt the Operator should make for backup backup through a [Custom Resource option](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupbackofflimit)
-- [K8SPXC-738](https://jira.percona.com/browse/K8SPXC-738): Allow to set service labels [for HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxyservicelabels) and [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#proxysqlservicelabels) in Custom Resource to enable various integrations with cloud providers or service meshes
+- [K8SPXC-947](https://jira.percona.com/browse/K8SPXC-947): Parametrize the number of attempt the Operator should make for backup backup through a [Custom Resource option](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupbackofflimit)
+- [K8SPXC-738](https://jira.percona.com/browse/K8SPXC-738): Allow to set service labels [for HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxyservicelabels) and [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#proxysqlservicelabels) in Custom Resource to enable various integrations with cloud providers or service meshes
 - [K8SPXC-848](https://jira.percona.com/browse/K8SPXC-848): PMM container does not cause the crash of the whole database Pod if pmm-agent is not working properly
 - [K8SPXC-625](https://jira.percona.com/browse/K8SPXC-625): Print the total number of binlogs and the number of remaining binlogs in the restore log while point-in-time recovery in progress
 - [K8SPXC-920](https://jira.percona.com/browse/K8SPXC-920): Using the new [Percona XtraBackup Exponential Backoff feature](https://docs.percona.com/percona-xtrabackup/8.0/xbcloud-exbackoff.html) decreases the number of occasional unsuccessful backups due to more effective retries timing (Thanks to Dustin Falgout for reporting this issue)
-- [K8SPXC-823](https://jira.percona.com/browse/K8SPXC-823): Make it possible [to use API Key](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html#configure-authentication) to authorize within Percona Monitoring and Management Server
+- [K8SPXC-823](https://jira.percona.com/browse/K8SPXC-823): Make it possible [to use API Key](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md#configure-authentication) to authorize within Percona Monitoring and Management Server
 
 ## Bugs Fixed
 
@@ -51,7 +51,7 @@
 
 ## Deprecation, Rename and Removal
 
-- [K8SPXC-823](https://jira.percona.com/browse/K8SPXC-823): Password-based authorization to Percona Monitoring and Management Server is now deprecated and will be removed in future releases in favor of a token-based one. Password-based authorization was used by the Operator before this release to provide MySQL monitoring, but now using the API Key [is the recommended authorization method](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html#configure-authentication)
+- [K8SPXC-823](https://jira.percona.com/browse/K8SPXC-823): Password-based authorization to Percona Monitoring and Management Server is now deprecated and will be removed in future releases in favor of a token-based one. Password-based authorization was used by the Operator before this release to provide MySQL monitoring, but now using the API Key [is the recommended authorization method](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md#configure-authentication)
 
 ## Supported Platforms
 

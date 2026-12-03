@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replica.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replica.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replica.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6683,7 +6683,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The replica site must be the exact copy of the primary site and must have the same system user credentials. The easiest way to achieve this is to <a href="dr-primary.html#create-a-backup-from-the-primary-site">make a backup on the primary site</a> and restore it on the replica. </p>
 <h2 id="before-you-start">Before you start<a data-markdown-ignore class="headerlink" href="#before-you-start" title="Permanent link">¶</a></h2>
 <p>Clone the repository with all manifests and source code. You’ll need it to edit configuration files for the database clusters, Secrets, backups and restores. Run the following command:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.20.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.20.0<span class="w"> </span>https://github.com/percona/percona-xtradb-cluster-operator
 </code></pre></div>
 <p>Make sure to clone the correct branch. The branch name is the same as the Operator release version. </p>
 <h2 id="procedure">Procedure<a data-markdown-ignore class="headerlink" href="#procedure" title="Permanent link">¶</a></h2>
@@ -6691,7 +6691,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Create a namespace.  </p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -6699,7 +6699,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Edit the <code>pxcsecret.yaml</code> file that you exported from the primary site, if you haven’t done it before. Remove the <code>annotations</code>, <code>creationTimestamp</code>, <code>resourceVersion</code>, <code>selfLink</code>, and <code>uid</code> metadata fields. Change the <code>namespace</code> value to match the namespace where your replica cluster will run.</p>
 <p>You can create the replica site with the same name as the primary. In our setup we differentiate the clusters and must change the name in the Secret.</p>
 <p>The resulting Secret file must resemble the following:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster2-secrets</span><span class="w">  </span><span class="c1"># Change the name if needed</span>
@@ -6715,7 +6715,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Create the Secret with the following command. Replace the <code>&lt;namespace&gt;</code> placeholder with your name:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>path/to/pxcsecret.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>path/to/pxcsecret.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -6723,23 +6723,23 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ul>
 <li><code>metadata.name</code> - The name of the cluster if you want to change it. It must match the name you defined for the user Secret on step 2.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">metadata</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster2</span><span class="w">  </span><span class="c1"># The name of your cluster if you want to change it</span>
 </code></pre></div>
 </li>
 <li>
 <p>Run the following command to install Percona XtraDB Cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>It may take some time to install and initialize the cluster.</p>
 </li>
 <li>
 <p>Check the status of the cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
 cluster2   cluster2-haproxy.&lt;namespace&gt;   ready    3                3         36m
 </code></pre></div>
 </details>
@@ -6749,7 +6749,7 @@ cluster2   cluster2-haproxy.&lt;namespace&gt;   ready    3                3     
 <ol>
 <li>
 <p>Create the Secret object with the credentials from the cloud storage where you made the backup to. The Operator uses the same Secret for backups and  restores. For example, if you named the Secret <code>deploy/backup/backup-s3-secret.yaml</code>, run the following command to create the Secrets object on the replica site. Replace the <code>&lt;namespace&gt;</code> placeholder with your namespace.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup-s3-secret.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup-s3-secret.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -6765,7 +6765,7 @@ cluster2   cluster2-haproxy.&lt;namespace&gt;   ready    3                3     
 <li><code>spec.backupSource.s3.credentialsSecret</code> - the name of the Secrets object with the credentials from the backup storage that you created in step 1.</li>
 <li><code>spec.backupSource.s3.region</code> - the region where the bucket is located. It must match the region that you defined in the <code>deploy/cr.yaml</code> file on when you <a href="dr-primary.html#create-a-backup-from-the-primary-site">made a backup</a>.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pxc.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pxc.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaXtraDBClusterRestore</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restore1</span>
@@ -6781,16 +6781,16 @@ cluster2   cluster2-haproxy.&lt;namespace&gt;   ready    3                3     
 </li>
 <li>
 <p>Run the following command to start a restore:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/restore.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/restore.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Check the cluster status to see if the restore was successful:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
 cluster2   cluster2-haproxy.&lt;namespace&gt;   ready    3                3         36m
 </code></pre></div>
 </details>

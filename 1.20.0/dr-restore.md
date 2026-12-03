@@ -12,15 +12,15 @@ The steps are the following:
 
 1. Create the namespace
 
-1. If you deleted the Operator, install it. Use the [Quickstart](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.html) for the steps.
+1. If you deleted the Operator, install it. Use the [Quickstart](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.md) for the steps.
 
 1. Prepare the Secrets file with the user credentials for `cluster1`. The users on both sites must have the same credentials.
 
-   You can reuse the `pxcsecret.yaml` secrets file or create a new one. Make sure that the passwords in this file match the passwords from the `cluster2-secrets` Secrets object. Check the [Export the database secrets](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.html#export-the-database-secrets) section to refresh your memory how to find the required Secrets object.
+   You can reuse the `pxcsecret.yaml` secrets file or create a new one. Make sure that the passwords in this file match the passwords from the `cluster2-secrets` Secrets object. Check the [Export the database secrets](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.md#export-the-database-secrets) section to refresh your memory how to find the required Secrets object.
 
    Edit the `pxcsecret.yaml` file and change the name of the cluster to `cluster1`.
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -37,36 +37,36 @@ The steps are the following:
 
 1. Create the Secrets object:
 
-   ```
+   ```bash
    kubectl apply -f path/to/pxcsecret.yaml -n <namespace>
    ```
 
 1. Install Percona XtraDB Cluster with the `cluster1` name and the default parameters:
 
-   ```
+   ```bash
    kubectl apply -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml -n <namespace>
    ```
 
 1. Check the status of the cluster:
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
    cluster1   cluster1-haproxy.<namespace>   ready    3                3         3m
    ```
 
 ## Make a backup on the current primary site
 
-1. Make a backup on the current primary `cluster2`. See the [Create a backup from the primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.html#create-a-backup-from-the-primary-site) section for the steps.
+1. Make a backup on the current primary `cluster2`. See the [Create a backup from the primary site](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-primary.md#create-a-backup-from-the-primary-site) section for the steps.
 
    Expected output
 
-   ```
+   ```text
    NAME      CLUSTER    STORAGE      DESTINATION                                               STATUS      COMPLETED   AGE
    backup1   cluster2   s3-us-west   s3://mybucket/cluster2-2025-03-21-12:05:37-full   Succeeded   2m55s       6m6s
    ```
@@ -78,7 +78,7 @@ The steps are the following:
    - Change the `pxcCluster` name to `cluster1`. This is where you make the restore.
    - Change the `backupSource.destination` to the location of the backup on the backup storage. Run the `kubectl get pxc-backup -n <namespace>` on `cluster2` (the current primary) to check the destination.
 
-   ```
+   ```yaml
    apiVersion: pxc.percona.com/v1
    kind: PerconaXtraDBClusterRestore
    metadata:
@@ -95,13 +95,13 @@ The steps are the following:
 
 1. Start the restore with the following command:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n <namespace>
    ```
 
 1. Check the status of the cluster:
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
@@ -117,7 +117,7 @@ Before you promote `cluster1`, confirm it applied everything `cluster2` sent it,
 
 1. Check the replication status on `cluster1`:
 
-   ```
+   ```text
    mysql> SHOW REPLICA STATUS\G
    ```
 
@@ -125,7 +125,7 @@ Before you promote `cluster1`, confirm it applied everything `cluster2` sent it,
 
 1. Check the Galera status on every node of `cluster1`, not just one:
 
-   ```
+   ```text
    mysql> SHOW STATUS LIKE 'wsrep_cluster_status';
    mysql> SHOW STATUS LIKE 'wsrep_local_state_comment';
    mysql> SHOW STATUS LIKE 'wsrep_ready';
@@ -143,7 +143,7 @@ Before you promote `cluster1`, confirm it applied everything `cluster2` sent it,
 
 ### Promote cluster1 to primary
 
-To do this, configure the replication channels on both sites. Refer to the [Configure replication between the sites](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.html) section for the steps.
+To do this, configure the replication channels on both sites. Refer to the [Configure replication between the sites](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.md) section for the steps.
 
 ### Check that the promotion is successful
 
@@ -151,7 +151,7 @@ Before using `cluster1` as the new primary, make sure its promotion was successf
 
 1. Check the Galera status on every node of `cluster1`, not just one:
 
-   ```
+   ```text
    mysql> SHOW STATUS LIKE 'wsrep_cluster_status';
    mysql> SHOW STATUS LIKE 'wsrep_local_state_comment';
    mysql> SHOW STATUS LIKE 'wsrep_ready';
@@ -167,6 +167,6 @@ Before using `cluster1` as the new primary, make sure its promotion was successf
 
 1. Confirm a write succeeds through the client-facing endpoint your application uses, not a direct connection to a single Pod:
 
-   ```
+   ```text
    mysql> INSERT INTO <your_table> VALUES (...);
    ```

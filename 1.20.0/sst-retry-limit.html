@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sst-retry-limit.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6667,7 +6667,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>This behavior lets you inspect the Pod and decide when to resume retries.</p>
 <h2 id="configure-the-retry-limit">Configure the retry limit<a data-markdown-ignore class="headerlink" href="#configure-the-retry-limit" title="Permanent link">¶</a></h2>
 <p>Set <code>spec.pxc.sstRetryCount</code> in your Custom Resource:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pxc.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pxc.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaXtraDBCluster</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1</span>
@@ -6678,7 +6678,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The value must be an integer greater than or equal to <code>1</code>.</p>
 <h2 id="resume-sst-retries">Resume SST retries<a data-markdown-ignore class="headerlink" href="#resume-sst-retries" title="Permanent link">¶</a></h2>
 <p>To allow retries again, remove the marker file inside the affected Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>cluster1-pxc-2<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/mysql/sst_retry_limit_reached<span class="w"> </span>/var/lib/mysql/sst_retry_count
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>cluster1-pxc-2<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/mysql/sst_retry_limit_reached<span class="w"> </span>/var/lib/mysql/sst_retry_count
 </code></pre></div>
 <p>The retry state is cleared automatically after the node successfully reaches the <code>joined</code> or <code>synced</code> state.</p>
 <hr>

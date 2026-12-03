@@ -2,7 +2,7 @@
 
 # Percona Operator for MySQL based on Percona XtraDB Cluster 1.19.0 (2026-01-19)
 
-[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## What’s new at a glance
 
@@ -41,7 +41,7 @@ Data at rest encryption ensures that sensitive information stored on disk remain
 
 The Operator supports data at rest encryption for MySQL 8.0 with HashiCorp Vault using the `keyring_vault` *plugin*. Now, it also supports data at rest encryption for MySQL 8.4, leveraging the `keyring_vault` *component*.
 
-This enhancement enables you to benefit from the rich feature set of the latest major version of Percona XtraDB Cluster 8.4 while ensuring your sensitive data is secured. In doing so, you can meet compliance requirements and protect critical information without added operational complexity. Learn how to [configure data at rest encryption for Percona XtraDB Cluster 8.4](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup.html).
+This enhancement enables you to benefit from the rich feature set of the latest major version of Percona XtraDB Cluster 8.4 while ensuring your sensitive data is secured. In doing so, you can meet compliance requirements and protect critical information without added operational complexity. Learn how to [configure data at rest encryption for Percona XtraDB Cluster 8.4](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption-setup.md).
 
 ### Percona XtraDB Cluster 8.4 is now fully supported
 
@@ -55,7 +55,7 @@ The configuration is straightforward: create the Secret that stores your custom 
 
 Here’s the example configuration:
 
-```
+```yml
 storages:
   minio-s3:
     type: s3
@@ -72,7 +72,7 @@ With this improvement you ensure the following:
 - Alignment with your internal standards – use the CA your company already trusts.
 - Confidence in backup and restore flows – every S3 interaction is properly verified.
 
-Read more about the use of own CA certificates in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html#configure-tls-verification-with-custom-certificates-for-s3-storage)
+Read more about the use of own CA certificates in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md#configure-tls-verification-with-custom-certificates-for-s3-storage)
 
 ### Configure duration for certificates issued by cert-manager
 
@@ -83,7 +83,7 @@ Use the following Custom Resource options to configure certificate duration:
 - `.spec.tls.certValidityDuration` – validity period for generated certificates
 - `.spec.tls.caValidityDuration` – validity period for the Certificate Authority (CA)
 
-```
+```yaml
   tls:
     enabled: true
     certValidityDuration: 2160h
@@ -95,7 +95,7 @@ Note that the Operator enforces minimum durations to certificates:
 - For TLS certificates – 1 hour
 - For CA certificate – 730 hours.
 
-Also, we don’t recommend setting duration to exactly 1 hour to prevent certificate generation issues. Read more about rules and limitations about certificate duration configuration in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.html#customize-certificate-duration-for-cert-manager).
+Also, we don’t recommend setting duration to exactly 1 hour to prevent certificate generation issues. Read more about rules and limitations about certificate duration configuration in our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.md#customize-certificate-duration-for-cert-manager).
 
 This improvement empowers you to fine-tune certificate lifetimes while keeping your cluster secure and stable.
 
@@ -105,7 +105,7 @@ You can now define the security context for ProxySQL sidecar containers in the O
 
 Configure the security context in your custom resource. For example:
 
-```
+```yaml
 spec:
   proxysql:
        sidecars:
@@ -133,7 +133,7 @@ This means you could see:
 - more efficient use of your resources and hardware
 - a smoother, more predictable experience for everyone using the database
 
-See our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html#proxysql-scheduler-tech-preview) for full information about the scheduler behavior and setup.
+See our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md#proxysql-scheduler-tech-preview) for full information about the scheduler behavior and setup.
 
 The previous internal scheduler remains enabled by default to maintain backward compatibility. You can switch to the new one when you’re ready to benefit from smarter query handling.
 
@@ -143,7 +143,7 @@ You can now control how quickly HAProxy detects and reacts to node failures. Ins
 
 You no longer need to override the entire HAProxy configuration to achieve this — the operator now gives you simple, direct options in the Custom Resource specification:
 
-```
+```yaml
 haproxy:  
    healthCheck:
        interval: 10000
@@ -164,7 +164,7 @@ With this release, ProxySQL also includes a new [scheduler](#improved-load-balan
 - **HAProxy:** Choose HAProxy if you need a lightweight, TCP-level load balancer with minimal configuration. Note that for read/write splitting, your clients must connect to different HAProxy ports based on the query type.
 - **ProxySQL:** Opt for ProxySQL if you want built-in read/write splitting, advanced query-level control, and automated failover logic right out of the box.
 
-Each proxy brings its own resource requirements and advantages. We offer [additional guidance](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.html#what-load-balancer-to-use) on selecting the right proxy for your environment, plus [detailed recommendations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.html) on resource planning and best practices. Review these carefully to ensure your choice fits your operational and performance needs.
+Each proxy brings its own resource requirements and advantages. We offer [additional guidance](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/load-balancing.md#what-load-balancer-to-use) on selecting the right proxy for your environment, plus [detailed recommendations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md) on resource planning and best practices. Review these carefully to ensure your choice fits your operational and performance needs.
 
 To switch between proxies, update your Custom Resource to set `haproxy.enabled` to `false` and `proxysql.enabled` to `true`. Apply the changes, and the Operator will handle the transition for you by restarting the relevant proxy Pods.
 
@@ -191,7 +191,7 @@ To enable the XtraBackup sidecar container backup method, set `PXCO_FEATURE_GATE
 
 Future enhancements such as support of PVC volumes, backup encryption and incremental backups are planned for future releases.
 
-To learn more about XtraBackup sidecar container backup method, see our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.html#xtrabackup-sidecar-method-tech-preview).
+To learn more about XtraBackup sidecar container backup method, see our [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.md#xtrabackup-sidecar-method-tech-preview).
 
 ### Ensure only up to date data is served during backups
 
@@ -207,7 +207,7 @@ Now, you can offload this task to the Operator. Specify a time-to-live (TTL) for
 
 Modify your Custom Resource as follows:
 
-```
+```yaml
 backup:
   image: perconalab/percona-xtradb-cluster-operator:main-pxc8.0-backup
   ttlSecondsAfterFinished: 3600
@@ -233,7 +233,7 @@ You can now attach auxiliary pre-existing PVCs and mount that external data dire
 
 This example configuration shows how to attach external PVC to the XtraDB Cluster Pods:
 
-```
+```yaml
 pxc:
   extraPVCs:
     - name: extra-data-volume
@@ -250,7 +250,7 @@ By default, the Operator generates user passwords using alphanumeric characters 
 
 To improve compatibility and user experience, you can now customize password generation parameters in the Custom Resource:
 
-```
+```yaml
 spec:
  passwordGenerationOptions:
    symbols: "!#$%&()*+,-.<=>?@[]^_{}~"
@@ -266,7 +266,7 @@ By default, Percona Operator for XtraDB Cluster uses the system allocator (`libc
 
 To have more flexibility, you can now configure the memory allocator directly in the Custom Resource:
 
-```
+```yaml
 spec:
    pxc:
      mysqlAllocator: jemalloc
@@ -290,10 +290,10 @@ This enhancement lets you fine-tune memory management for your cluster while kee
 
 **Deprecated (will be removed in 1.22.0):**
 
-- `pxc.livenessDelaySec`. Use [`pxc.livenessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxclivenessprobesinitialdelayseconds)
-- `pxc.readinessDelaySec`. Use [`pxc.readinessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcreadinessprobesinitialdelayseconds)
-- `haproxy.livenessDelaySec`. Use [`haproxy.livenessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxylivenessprobesinitialdelayseconds)
-- `haproxy.readinessDelaySec`. Use [`haproxy.readinessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxyreadinessprobesinitialdelayseconds)
+- `pxc.livenessDelaySec`. Use [`pxc.livenessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxclivenessprobesinitialdelayseconds)
+- `pxc.readinessDelaySec`. Use [`pxc.readinessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcreadinessprobesinitialdelayseconds)
+- `haproxy.livenessDelaySec`. Use [`haproxy.livenessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxylivenessprobesinitialdelayseconds)
+- `haproxy.readinessDelaySec`. Use [`haproxy.readinessProbes.initialDelaySeconds`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxyreadinessprobesinitialdelayseconds)
 
 ## Changelog
 

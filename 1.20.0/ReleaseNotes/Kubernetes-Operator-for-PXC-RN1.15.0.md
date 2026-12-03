@@ -8,17 +8,17 @@ August 20, 2024
 
 - **Installation**
 
-[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installing Percona Operator for MySQL based on Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 ### General availability of the automated volume resizing
 
-The possibility to resize Persistent Volumes [by just changing the value](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html#scale-storage) of the `resources.requests.storage` option in the PerconaXtraDBCluster custom resource, introduced in the previous release as a technical preview, graduates to general availability.
+The possibility to resize Persistent Volumes [by just changing the value](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md#scale-storage) of the `resources.requests.storage` option in the PerconaXtraDBCluster custom resource, introduced in the previous release as a technical preview, graduates to general availability.
 
 ### Allowing `haproxy-replica` Service to cycle through the reader instances only
 
-By default [haproxy-replica Service](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.html#__tabbed_1_1) directs connections to all Pods of the database cluster in a round-robin manner. The new `haproxy.exposeReplicas.onlyReaders` Custom Resource option allows to modify this behavior: setting it to `true` excludes current MySQL primary instance (writer) from the list, leaving only the reader instances. By default the option is set to false, which means that `haproxy-replicas` sends traffic to all Pods, including the active writer. The feature can be useful to simplify the application logic by splitting read and write MySQL traffic on the Kubernetes level.
+By default [haproxy-replica Service](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md#__tabbed_1_1) directs connections to all Pods of the database cluster in a round-robin manner. The new `haproxy.exposeReplicas.onlyReaders` Custom Resource option allows to modify this behavior: setting it to `true` excludes current MySQL primary instance (writer) from the list, leaving only the reader instances. By default the option is set to false, which means that `haproxy-replicas` sends traffic to all Pods, including the active writer. The feature can be useful to simplify the application logic by splitting read and write MySQL traffic on the Kubernetes level.
 
 Also, it should be noted that changing `haproxy.exposeReplicas.onlyReaders` value will cause HAProxy Pods to restart.
 
@@ -28,7 +28,7 @@ In the previous Operator versions `allowUnsafeConfigurations` Custom Resource op
 
 With this release, a separate `unsafeFlags` Custom Resource section is introduced for the fine-grained control of the safety loosening features:
 
-```
+```yaml
 unsafeFlags:
   tls: false
   pxcSize: false
@@ -38,18 +38,18 @@ unsafeFlags:
 
 If the appropriate option is set to `false` and the Operator detects unsafe parameters, it sets cluster status to `error`, and prints an error message in the log.
 
-Also, TLS configuration is now [enabled or disabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.html) by setting `unsafeFlags.tls` and `tls.enabled` Custom Resource options to `true` or `false`.
+Also, TLS configuration is now [enabled or disabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.md) by setting `unsafeFlags.tls` and `tls.enabled` Custom Resource options to `true` or `false`.
 
 ## New Features
 
-- [K8SPXC-1330](https://jira.percona.com/browse/K8SPXC-1330): A new `haproxy.exposeReplicas.onlyReaders` Custom Resource option makes `haproxy-replicas` Service to [forward requests](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.html#__tabbed_1_1) to reader instances of the MySQL cluster, avoiding the primary (writer) instance.
+- [K8SPXC-1330](https://jira.percona.com/browse/K8SPXC-1330): A new `haproxy.exposeReplicas.onlyReaders` Custom Resource option makes `haproxy-replicas` Service to [forward requests](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md#__tabbed_1_1) to reader instances of the MySQL cluster, avoiding the primary (writer) instance.
 - [K8SPXC-1355](https://jira.percona.com/browse/K8SPXC-1355): Finalizers were renamed to contain fully qualified domain names (FQDNs), avoiding potential conflicts with other finalizer names in the same Kubernetes environment
 
 ## Improvements
 
 - [K8SPXC-1357](https://jira.percona.com/browse/K8SPXC-1357): HAProxy Pod no longer restarts when the `operator` user’s password changes, which is useful or the applications with persistent connection to MySQL
 - [K8SPXC-1358](https://jira.percona.com/browse/K8SPXC-1358): Removing `allowUnsafeConfigurations` Custom Resource option in favor of fine-grained safety control in the `unsafeFlags` subsection
-- [K8SPXC-1368](https://jira.percona.com/browse/K8SPXC-1368): [Kubernetes PVC DataSources](https://kubernetes-csi.github.io/docs/volume-datasources.html) for Percona XtraDB Cluster Volumes are now officially supported via the [pxc.volumeSpec.persistentVolumeClaim.dataSource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcvolumespecpersistentvolumeclaimdatasourcename) subsection in the Custom Resource
+- [K8SPXC-1368](https://jira.percona.com/browse/K8SPXC-1368): [Kubernetes PVC DataSources](https://kubernetes-csi.github.io/docs/volume-datasources.html) for Percona XtraDB Cluster Volumes are now officially supported via the [pxc.volumeSpec.persistentVolumeClaim.dataSource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcvolumespecpersistentvolumeclaimdatasourcename) subsection in the Custom Resource
 - [K8SPXC-1385](https://jira.percona.com/browse/K8SPXC-1385): Dynamic Volume resize now checks resource quotas and the PVC storage limits
 - [K8SPXC-1423](https://jira.percona.com/browse/K8SPXC-1423): The `percona.com/delete-pxc-pvc` finalizer is now able to delete also temporary secrets created by the Operator
 
@@ -57,7 +57,7 @@ Also, TLS configuration is now [enabled or disabled](https://docs.percona.com/pe
 
 - [K8SPXC-1067](https://jira.percona.com/browse/K8SPXC-1067): Fix a bug where changing `gracePeriod`, `nodeSelector`, `priorityClassName`, `runtimeClassName`, and `schedulerName` fields in the `haproxy` Custom Resource subsection didn’t propagate changes to the haproxy StatefulSet
 - [K8SPXC-1338](https://jira.percona.com/browse/K8SPXC-1338): Fix a bug where binary log collector Pod had unnecessary restart during the Percona XtraDB Cluster rolling restart
-- [K8SPXC-1364](https://jira.percona.com/browse/K8SPXC-1364): Fix a bug where log rotation functionality didn’t work when the `proxy_protocol_networks` option was enabled in the [Percona XtraDB Cluster custom configuration](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcconfiguration)
+- [K8SPXC-1364](https://jira.percona.com/browse/K8SPXC-1364): Fix a bug where log rotation functionality didn’t work when the `proxy_protocol_networks` option was enabled in the [Percona XtraDB Cluster custom configuration](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcconfiguration)
 - [K8SPXC-1365](https://jira.percona.com/browse/K8SPXC-1365): Fix `pxc-operator` Helm chart bug where it wasn’t able to create namespaces if multiple namespaces were specified in the watchNamespace option
 - [K8SPXC-1371](https://jira.percona.com/browse/K8SPXC-1371): Fix a bug in `pxc-db` Helm chart which had wrong Percona XtraDB Cluster version for the 1.14.0 release and tried to downgrade the database in case of the helm chart upgrade
 - [K8SPXC-1380](https://jira.percona.com/browse/K8SPXC-1380): Fix a bug due to which values in the resources requests for the restore job Pod were overwritten by the resources limits ones

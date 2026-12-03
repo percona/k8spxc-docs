@@ -10,7 +10,7 @@ For example, you have the production Percona XtraDB Cluster `cluster1`. To test 
 
 To create it, create the `cluster2-cr.yaml` Custom Resource manifest. You can use the existing [`deploy/cr.yaml`](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml) for convenience. Specify the PVC from `cluster1` as the `dataSource` for it:
 
-```
+```yaml
 pxc:
   volumeSpec:
     persistentVolumeClaim:
@@ -21,7 +21,7 @@ pxc:
 
 This configuration instructs the Operator to create a direct clone of the PVC from `cluster1`. If you have a snapshot of the PVC, you can use that as a data source for your staging cluster. Here’s how you define it:
 
-```
+```yaml
 persistentVolumeClaim:
   dataSource:
     name: cluster1-pvc-snapshot1

@@ -30,11 +30,11 @@ A cluster running an officially supported platform contains at least three Nodes
 
 Choose how you wish to install the Operator:
 
-- [with Helm](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.html)
-- [with `kubectl`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.html)
-- [on Minikube](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/minikube.html)
-- [on Google Kubernetes Engine (GKE)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/gke.html)
-- [on Amazon Elastic Kubernetes Service (AWS EKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.html)
-- [on Microsoft Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/aks.html)
-- [on Openshift](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/openshift.html)
-- [in a Kubernetes-based environment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.html)
+- [with Helm](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.md)
+- [with `kubectl`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.md)
+- [on Minikube](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/minikube.md)
+- [on Google Kubernetes Engine (GKE)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/gke.md)
+- [on Amazon Elastic Kubernetes Service (AWS EKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/eks.md)
+- [on Microsoft Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/aks.md)
+- [on Openshift](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/openshift.md)
+- [in a Kubernetes-based environment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.md)

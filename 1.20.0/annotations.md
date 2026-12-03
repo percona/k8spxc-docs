@@ -90,7 +90,7 @@ Use **Annotations** when:
 
 You can define both Labels and Annotations as `key-value` pairs in the metadata section of a YAML manifest for a specific resource. For example, specifying labels and annotations in the `deploy/cr.yaml` Custom Resource looks as follows:
 
-```
+```yaml
 apiVersion: pxc.percona.com/v1
 kind: PerconaXtraDBCluster
 metadata:
@@ -103,7 +103,7 @@ metadata:
 
 Note
 
-The `percona.com/issue-vault-token: "true"` annotation is a special case. If you set this annotation and use [HashiCorp Vault](https://www.vaultproject.io/) (for example, for [data at rest encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.html)), the Operator will pause the cluster startup and repeatedly log `wait for token issuing` until you remove the annotation. This lets you automate Vault setup before the cluster starts.
+The `percona.com/issue-vault-token: "true"` annotation is a special case. If you set this annotation and use [HashiCorp Vault](https://www.vaultproject.io/) (for example, for [data at rest encryption](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/encryption.md)), the Operator will pause the cluster startup and repeatedly log `wait for token issuing` until you remove the annotation. This lets you automate Vault setup before the cluster starts.
 
 ## Querying labels and annotations
 
@@ -111,26 +111,26 @@ To check which **labels** are attached to a specific object, use the additional 
 
 For example, to see the Operator version associated with a Custom Resource Definition, use the following command:
 
-```
+```bash
 kubectl get crd perconaxtradbclusters.pxc.percona.com --show-labels
 ```
 
 Sample output
 
-```
+```text
 NAME                                    CREATED AT             LABELS
 perconaxtradbclusters.pxc.percona.com   2025-07-29T09:02:34Z   app.kubernetes.io/component=crd,app.kubernetes.io/name=percona-xtradb-cluster,app.kubernetes.io/part-of=percona-xtradb-cluster-operator,app.kubernetes.io/version=v1.20.0
 ```
 
 To check **annotations** associated with an object, use the following command:
 
-```
+```bash
 kubectl get <resource> <resource-name> -o jsonpath='{.metadata.annotations}'
 ```
 
 For example:
 
-```
+```bash
 kubectl get pod cluster1-pxc-0 -o jsonpath='{.metadata.annotations}'
 ```
 
@@ -146,7 +146,7 @@ If there is an annotation or a label specified in the Custom Resource, the Opera
 
 A cloud provider can add own labels and annotations. Or you may have custom automation tools that add own labels or annotations and you need to keep them. To do this, you can specify which annotations and labels the Operator should ignore by listing them in the `spec.ignoreAnnotations` or `spec.ignoreLabels` keys of the `deploy/cr.yaml`, as follows:
 
-```
+```yaml
 spec:
   ignoreAnnotations:
     - some.custom.cloud.annotation/smth
@@ -157,7 +157,7 @@ spec:
 
 The Operator will ignore any Service annotation or label, key of which **starts** with the mentioned above examples. For example, the following annotations and labels will be ignored after applying the above `cr.yaml` fragment:
 
-```
+```yaml
 annotations:
   some.custom.cloud.annotation/smth: somethinghere
 labels:

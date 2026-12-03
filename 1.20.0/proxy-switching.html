@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxy-switching.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6746,7 +6746,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>If your MySQL client uses the <code>mysql_native_password</code> authentication plugin (for example, MySQL 5.7 client), but your database user is configured with the <code>caching_sha2_password</code> plugin, you must pass the <code>--default-auth=caching_sha2_password</code> option to the client for successful authentication as follows:</p>
-<div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-u&lt;user&gt;<span class="w"> </span>-p<span class="s1">'&lt;password&gt;'</span><span class="w"> </span>-hcluster1-proxysql<span class="w"> </span>--default-auth<span class="o">=</span>caching_sha2_password
+<div class="language-bash highlight"><pre><span></span><code>mysql<span class="w"> </span>-u&lt;user&gt;<span class="w"> </span>-p<span class="s1">'&lt;password&gt;'</span><span class="w"> </span>-hcluster1-proxysql<span class="w"> </span>--default-auth<span class="o">=</span>caching_sha2_password
 </code></pre></div>
 </div>
 <h2 id="switching-from-proxysql-to-haproxy">Switching from ProxySQL to HAProxy<a data-markdown-ignore class="headerlink" href="#switching-from-proxysql-to-haproxy" title="Permanent link">¶</a></h2>
@@ -6787,7 +6787,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">From ProxySQL to HAProxy</label><label for="__tabbed_1_2">From HAProxy to ProxySQL</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">     "haproxy": {</span>
 <span class="s1">        "enabled": true,</span>
@@ -6798,7 +6798,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </div>
 <div class="tabbed-block">
 <p>You must be running the Operator version 1.19.0 and higher.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">     "haproxy": { "enabled": false },</span>
 <span class="s1">     "proxysql": {</span>

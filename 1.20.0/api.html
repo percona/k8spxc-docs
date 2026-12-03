@@ -130,7 +130,7 @@ The following subsections describe the Percona XtraDB Cluster API provided by th
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/api.md"></head>
   
   
     
@@ -140,7 +140,7 @@ The following subsections describe the Percona XtraDB Cluster API provided by th
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/api.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/api.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6817,7 +6817,7 @@ The following subsections describe the Percona XtraDB Cluster API provided by th
 <ol>
 <li>
 <p>Create the namespace name you will use, if not exist:</p>
-<div class="highlight"><pre><span></span><code><span class="l l-Scalar l-Scalar-Plain">$ kubectl create namespace my-namespace-name</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="l l-Scalar l-Scalar-Plain">$ kubectl create namespace my-namespace-name</span>
 </code></pre></div>
 <p>Trying to create an already-existing namespace will show you a
 self-explanatory error message. Also, you can use the <code>default</code> namespace.</p>
@@ -6830,7 +6830,7 @@ one.</p>
 </li>
 <li>
 <p>Prepare</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># set correct API address</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="c1"># set correct API address</span>
 <span class="l l-Scalar l-Scalar-Plain">KUBE_CLUSTER=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')</span>
 <span class="l l-Scalar l-Scalar-Plain">API_SERVER=$(kubectl config view -o jsonpath="{.clusters[?(@.name==\"$KUBE_CLUSTER\")].cluster.server}" | sed -e 's#https://##')</span>
 
@@ -6842,19 +6842,19 @@ one.</p>
 </ol>
 <h2 id="create-new-percona-xtradb-cluster">Create new Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#create-new-percona-xtradb-cluster" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>The<span class="w"> </span><span class="nb">command</span><span class="w"> </span>to<span class="w"> </span>create<span class="w"> </span>a<span class="w"> </span>new<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>with<span class="w"> </span>all<span class="w"> </span>its<span class="w"> </span>resources
+<div class="language-bash highlight"><pre><span></span><code>The<span class="w"> </span><span class="nb">command</span><span class="w"> </span>to<span class="w"> </span>create<span class="w"> </span>a<span class="w"> </span>new<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>with<span class="w"> </span>all<span class="w"> </span>its<span class="w"> </span>resources
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>percona-xtradb-cluster-operator/deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>percona-xtradb-cluster-operator/deploy/cr.yaml
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v<span class="o">{{</span><span class="w"> </span>apiversion<span class="w"> </span><span class="o">}}</span>/namespaces/default/perconaxtradbclusters
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v<span class="o">{{</span><span class="w"> </span>apiversion<span class="w"> </span><span class="o">}}</span>/namespaces/default/perconaxtradbclusters
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v{{ apiversion }}/namespaces/default/perconaxtradbclusters"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v{{ apiversion }}/namespaces/default/perconaxtradbclusters"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
@@ -6863,7 +6863,7 @@ one.</p>
 <p><strong>Request Body (cluster.json):</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1-5-0"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBCluster"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -7062,7 +7062,7 @@ one.</p>
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1-5-0"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBCluster"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -7438,29 +7438,29 @@ one.</p>
 </details>
 <h2 id="list-percona-xtradb-clusters">List Percona XtraDB Clusters<a data-markdown-ignore class="headerlink" href="#list-percona-xtradb-clusters" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Lists<span class="w"> </span>all<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Clusters<span class="w"> </span>that<span class="w"> </span>exist<span class="w"> </span><span class="k">in</span><span class="w"> </span>your<span class="w"> </span>kubernetes<span class="w"> </span>cluster
+<div class="language-bash highlight"><pre><span></span><code>Lists<span class="w"> </span>all<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Clusters<span class="w"> </span>that<span class="w"> </span>exist<span class="w"> </span><span class="k">in</span><span class="w"> </span>your<span class="w"> </span>kubernetes<span class="w"> </span>cluster
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters?limit<span class="o">=</span><span class="m">500</span>
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters?limit<span class="o">=</span><span class="m">500</span>
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XGET<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters?limit=500"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XGET<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters?limit=500"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json;as=Table;v=v1;g=meta.k8s.io,application/json;as=Table;v=v1beta1;g=meta.k8s.io,application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span>
 </code></pre></div>
 <p><strong>Request Body:</strong></p>
-<div class="highlight"><pre><span></span><code>None
+<div class="language-bash highlight"><pre><span></span><code>None
 </code></pre></div>
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"Table"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"meta.k8s.io/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -7941,29 +7941,29 @@ one.</p>
 </details>
 <h2 id="get-status-of-percona-xtradb-cluster">Get status of Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#get-status-of-percona-xtradb-cluster" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Gets<span class="w"> </span>all<span class="w"> </span>information<span class="w"> </span>about<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster
+<div class="language-bash highlight"><pre><span></span><code>Gets<span class="w"> </span>all<span class="w"> </span>information<span class="w"> </span>about<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc/cluster1<span class="w"> </span>-o<span class="w"> </span>json
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc/cluster1<span class="w"> </span>-o<span class="w"> </span>json
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XGET<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XGET<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span>
 </code></pre></div>
 <p><strong>Request Body:</strong></p>
-<div class="highlight"><pre><span></span><code>None
+<div class="language-bash highlight"><pre><span></span><code>None
 </code></pre></div>
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBCluster"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -8642,22 +8642,22 @@ one.</p>
 </details>
 <h2 id="scale-updown-percona-xtradb-cluster">Scale up/down Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#scale-updown-percona-xtradb-cluster" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Increase<span class="w"> </span>or<span class="w"> </span>decrease<span class="w"> </span>the<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>nodes<span class="w"> </span>to<span class="w"> </span>fit<span class="w"> </span>the
+<div class="language-bash highlight"><pre><span></span><code>Increase<span class="w"> </span>or<span class="w"> </span>decrease<span class="w"> </span>the<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>nodes<span class="w"> </span>to<span class="w"> </span>fit<span class="w"> </span>the
 current<span class="w"> </span>high<span class="w"> </span>availability<span class="w"> </span>needs
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">"spec": {"pxc":{ "size": "5" }</span>
 <span class="s1">}}'</span>
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPATCH<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPATCH<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/merge-patch+json"</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
@@ -8668,7 +8668,7 @@ current<span class="w"> </span>high<span class="w"> </span>availability<span cla
 <p><strong>Request Body:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="nt">"spec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"pxc"</span><span class="p">:{</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}}</span>
 </code></pre></div>
@@ -8684,7 +8684,7 @@ current<span class="w"> </span>high<span class="w"> </span>availability<span cla
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBCluster"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -9271,21 +9271,21 @@ current<span class="w"> </span>high<span class="w"> </span>availability<span cla
 </details>
 <h2 id="update-percona-xtradb-cluster-image">Update Percona XtraDB Cluster image<a data-markdown-ignore class="headerlink" href="#update-percona-xtradb-cluster-image" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Change<span class="w"> </span>the<span class="w"> </span>image<span class="w"> </span>of<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>containers<span class="w"> </span>inside<span class="w"> </span>the<span class="w"> </span>cluster
+<div class="language-bash highlight"><pre><span></span><code>Change<span class="w"> </span>the<span class="w"> </span>image<span class="w"> </span>of<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>containers<span class="w"> </span>inside<span class="w"> </span>the<span class="w"> </span>cluster
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">"spec": {"pxc":{ "image": "percona/percona-xtradb-cluster:5.7.30-31.43" }</span>
 <span class="s1">}}'</span>
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPATCH<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPATCH<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/merge-patch+json"</span>
@@ -9296,7 +9296,7 @@ current<span class="w"> </span>high<span class="w"> </span>availability<span cla
 <p><strong>Request Body:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="nt">"spec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"pxc"</span><span class="p">:{</span><span class="w"> </span><span class="nt">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percona/percona-xtradb-cluster:5.7.30-31.43"</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}}</span>
 </code></pre></div>
@@ -9312,7 +9312,7 @@ current<span class="w"> </span>high<span class="w"> </span>availability<span cla
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBCluster"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -9909,24 +9909,24 @@ current<span class="w"> </span>high<span class="w"> </span>availability<span cla
 </details>
 <h2 id="pass-custom-mycnf-during-the-creation-of-percona-xtradb-cluster">Pass custom my.cnf during the creation of Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#pass-custom-mycnf-during-the-creation-of-percona-xtradb-cluster" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Create<span class="w"> </span>a<span class="w"> </span>custom<span class="w"> </span>config<span class="w"> </span>map<span class="w"> </span>containing<span class="w"> </span>the<span class="w"> </span>contents<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>file<span class="w"> </span>my.cnf<span class="w"> </span>to<span class="w"> </span>be
+<div class="language-bash highlight"><pre><span></span><code>Create<span class="w"> </span>a<span class="w"> </span>custom<span class="w"> </span>config<span class="w"> </span>map<span class="w"> </span>containing<span class="w"> </span>the<span class="w"> </span>contents<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>file<span class="w"> </span>my.cnf<span class="w"> </span>to<span class="w"> </span>be
 passed<span class="w"> </span>on<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>containers<span class="w"> </span>when<span class="w"> </span>they<span class="w"> </span>are<span class="w"> </span>created
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>cluster1-pxc3<span class="w"> </span>--from-file<span class="o">=</span>my.cnf
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>cluster1-pxc3<span class="w"> </span>--from-file<span class="o">=</span>my.cnf
 </code></pre></div>
 <p><strong>my.cnf (Contains mysql configuration):</strong></p>
-<div class="highlight"><pre><span></span><code>[mysqld]
+<div class="language-text highlight"><pre><span></span><code>[mysqld]
 max_connections=250
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/api/v1/namespaces/default/configmaps
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/api/v1/namespaces/default/configmaps
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/api/v1/namespaces/default/configmaps"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/api/v1/namespaces/default/configmaps"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-d<span class="w"> </span><span class="s1">'{"apiVersion":"v1","data":{"my.cnf":"[mysqld]\nmax_connections=250\n"},"kind":"ConfigMap","metadata":{"creationTimestamp":null,"name":"cluster1-pxc3"}}'</span><span class="w"> </span><span class="se">\</span>
@@ -9935,7 +9935,7 @@ max_connections=250
 <p><strong>Request Body:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"data"</span><span class="p">:{</span>
 <span class="w">      </span><span class="nt">"my.cnf"</span><span class="p">:</span><span class="s2">"[mysqld]\nmax_connections=250\n"</span>
@@ -9965,7 +9965,7 @@ max_connections=250
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"ConfigMap"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -10003,20 +10003,20 @@ max_connections=250
 </details>
 <h2 id="backup-percona-xtradb-cluster">Backup Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#backup-percona-xtradb-cluster" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Takes<span class="w"> </span>a<span class="w"> </span>backup<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>containers<span class="w"> </span>data<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>able<span class="w"> </span>to
+<div class="language-bash highlight"><pre><span></span><code>Takes<span class="w"> </span>a<span class="w"> </span>backup<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>containers<span class="w"> </span>data<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>able<span class="w"> </span>to
 recover<span class="w"> </span>from<span class="w"> </span>disasters<span class="w"> </span>or<span class="w"> </span>make<span class="w"> </span>a<span class="w"> </span>roll-back<span class="w"> </span>later
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>percona-xtradb-cluster-operator/deploy/backup/backup.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>percona-xtradb-cluster-operator/deploy/backup/backup.yaml
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterbackups
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterbackups
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterbackups"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterbackups"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-d<span class="w"> </span><span class="s2">"@backup.json"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KUBE_TOKEN</span><span class="s2">"</span>
@@ -10024,7 +10024,7 @@ recover<span class="w"> </span>from<span class="w"> </span>disasters<span class=
 <p><strong>Request Body (backup.json):</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBClusterBackup"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -10048,7 +10048,7 @@ recover<span class="w"> </span>from<span class="w"> </span>disasters<span class=
 <li><strong>spec</strong>:</li>
 </ol>
 <blockquote>
-<div class="highlight"><pre><span></span><code>1. pxcCluster(String, min-length:1) : `name of Percona XtraDB Cluster`
+<div class="language-text highlight"><pre><span></span><code>1. pxcCluster(String, min-length:1) : `name of Percona XtraDB Cluster`
 
 2. storageName(String, min-length:1) : `name of storage claim to use`
 </code></pre></div>
@@ -10056,7 +10056,7 @@ recover<span class="w"> </span>from<span class="w"> </span>disasters<span class=
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBClusterBackup"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -10099,20 +10099,20 @@ recover<span class="w"> </span>from<span class="w"> </span>disasters<span class=
 </details>
 <h2 id="restore-percona-xtradb-cluster">Restore Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#restore-percona-xtradb-cluster" title="Permanent link">¶</a></h2>
 <p><strong>Description:</strong></p>
-<div class="highlight"><pre><span></span><code>Restores<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>data<span class="w"> </span>to<span class="w"> </span>an<span class="w"> </span>earlier<span class="w"> </span>version<span class="w"> </span>to<span class="w"> </span>recover<span class="w"> </span>from<span class="w"> </span>a
+<div class="language-bash highlight"><pre><span></span><code>Restores<span class="w"> </span>Percona<span class="w"> </span>XtraDB<span class="w"> </span>Cluster<span class="w"> </span>data<span class="w"> </span>to<span class="w"> </span>an<span class="w"> </span>earlier<span class="w"> </span>version<span class="w"> </span>to<span class="w"> </span>recover<span class="w"> </span>from<span class="w"> </span>a
 problem<span class="w"> </span>or<span class="w"> </span>to<span class="w"> </span>make<span class="w"> </span>a<span class="w"> </span>roll-back
 </code></pre></div>
 <p><strong>Kubectl Command:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>percona-xtradb-cluster-operator/deploy/backup/restore.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>percona-xtradb-cluster-operator/deploy/backup/restore.yaml
 </code></pre></div>
 <p><strong>URL:</strong></p>
-<div class="highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterrestores
+<div class="language-bash highlight"><pre><span></span><code>https://<span class="nv">$API_SERVER</span>/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterrestores
 </code></pre></div>
 <p><strong>Authentication:</strong></p>
-<div class="highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
+<div class="language-bash highlight"><pre><span></span><code>Authorization:<span class="w"> </span>Bearer<span class="w"> </span><span class="nv">$KUBE_TOKEN</span>
 </code></pre></div>
 <p><strong>cURL Request:</strong></p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterrestores"</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-k<span class="w"> </span>-v<span class="w"> </span>-XPOST<span class="w"> </span><span class="s2">"https://</span><span class="nv">$API_SERVER</span><span class="s2">/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterrestores"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-d<span class="w"> </span><span class="s2">"@restore.json"</span><span class="w"> </span><span class="se">\</span>
@@ -10121,7 +10121,7 @@ problem<span class="w"> </span>or<span class="w"> </span>to<span class="w"> </sp
 <p><strong>Request Body (restore.json):</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBClusterRestore"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>
@@ -10145,7 +10145,7 @@ problem<span class="w"> </span>or<span class="w"> </span>to<span class="w"> </sp
 <li><strong>spec</strong>:</li>
 </ol>
 <blockquote>
-<div class="highlight"><pre><span></span><code>1. pxcCluster(String, min-length:1) : `name of Percona XtraDB Cluster`
+<div class="language-text highlight"><pre><span></span><code>1. pxcCluster(String, min-length:1) : `name of Percona XtraDB Cluster`
 
 2. backupName(String, min-length:1) : `name of backup to restore from`
 </code></pre></div>
@@ -10153,7 +10153,7 @@ problem<span class="w"> </span>or<span class="w"> </span>to<span class="w"> </sp
 <p><strong>Response:</strong></p>
 <details class="example">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">   </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="s2">"pxc.percona.com/v1"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"PerconaXtraDBClusterRestore"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"metadata"</span><span class="p">:{</span>

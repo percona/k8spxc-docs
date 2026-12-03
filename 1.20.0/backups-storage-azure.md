@@ -17,19 +17,19 @@ The steps are:
 
    **in Linux**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64
    ```
 
 1. Create the Secrets file with these base64-encoded keys following the [deploy/backup/backup-secret-azure.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/backup/backup-secret-azure.yaml) example:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -42,7 +42,7 @@ The steps are:
 
 1. Create the Kubernetes Secret object as follows:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/backup-secret-azure.yaml -n <namespace>
    ```
 
@@ -56,7 +56,7 @@ Edit the [`deploy/cr.yaml`](https://github.com/percona/percona-xtradb-cluster-op
 
 Here is an example of the [deploy/cr.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/cr.yaml) configuration file which configures Azure Blob storage named `azure-blob` for backups:
 
-```
+```yaml
 ...
 backup:
   ...
@@ -71,12 +71,12 @@ backup:
 
 Depending on your setup, you may also need these options in the `storages.<NAME>.azure` subsection:
 
-- **[`endpointUrl`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-nameazureendpointurl)** — set this if you use an Azure-compatible storage service instead of Azure itself, or need a non-default Azure endpoint. When empty, the Operator defaults to `https://<storageAccount>.blob.core.windows.net/`.
-- **[`storageClass`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-nameazurestorageclass)** — the Azure storage tier to upload backups with, such as `Hot`, `Cool`, or `Archive`.
-- **[`blockSize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-nameazureblocksize)** and **[`concurrency`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#backupstoragesstorage-nameazureconcurrency)** — tune the block size and number of concurrent uploads for large backups.
+- **[`endpointUrl`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-nameazureendpointurl)** — set this if you use an Azure-compatible storage service instead of Azure itself, or need a non-default Azure endpoint. When empty, the Operator defaults to `https://<storageAccount>.blob.core.windows.net/`.
+- **[`storageClass`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-nameazurestorageclass)** — the Azure storage tier to upload backups with, such as `Hot`, `Cool`, or `Archive`.
+- **[`blockSize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-nameazureblocksize)** and **[`concurrency`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#backupstoragesstorage-nameazureconcurrency)** — tune the block size and number of concurrent uploads for large backups.
 
-For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#operator-backup-section).
+For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#operator-backup-section).
 
 ## Next step
 
-[On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.html) [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.html)
+[On-demand backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-ondemand.md) [Scheduled backup](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-scheduled.md)

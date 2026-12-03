@@ -10,7 +10,7 @@ You may need to change the MySQL configuration for your application. MySQL lets 
 
 In most cases, you don’t need to add custom options because the Operator already provides sensible defaults for MySQL.
 
-To enable MySQL plugins and components (audit logging, password validation, connection throttling, and others), see [MySQL plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.html).
+To enable MySQL plugins and components (audit logging, password validation, connection throttling, and others), see [MySQL plugins and components](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/mysql-plugins-components.md).
 
 If you supply custom configuration in more than one way, the Operator will only use one method. It follows this order of preference:
 
@@ -22,7 +22,7 @@ If you supply custom configuration in more than one way, the Operator will only 
 
 You can add options from the [my.cnf](https://dev.mysql.com/doc/refman/8.0/en/option-files.html) configuration file by editing the configuration section of the `deploy/cr.yaml`. Here is an example:
 
-```
+```yaml
 spec:
   secretsName: cluster1-secrets
   pxc:
@@ -34,7 +34,7 @@ spec:
         wsrep_debug=CLIENT
 ```
 
-See the [Custom Resource options, PXC section](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#operator-pxc-section) for more details.
+See the [Custom Resource options, PXC section](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#operator-pxc-section) for more details.
 
 ## Use a ConfigMap
 
@@ -44,7 +44,7 @@ Use the `kubectl` command to create the configmap from external resources, for m
 
 For example, let’s suppose that your application requires more connections. To increase your `max_connections` setting in MySQL, you define a `my.cnf` configuration file with the following setting:
 
-```
+```text
 [mysqld]
 ...
 max_connections=250
@@ -54,25 +54,25 @@ You can create a configmap from the `my.cnf` file with the `kubectl create confi
 
 You should use the combination of the cluster name with the `-pxc` suffix as the naming convention for the configmap. To find the cluster name, you can use the following command:
 
-```
+```bash
 kubectl get pxc
 ```
 
 The syntax for `kubectl create configmap` command is:
 
-```
+```text
 $ kubectl create configmap <cluster-name>-pxc <resource-type=resource-name>
 ```
 
 The following example defines `cluster1-pxc` as the configmap name and the `my.cnf` file as the data source:
 
-```
+```bash
 kubectl create configmap cluster1-pxc --from-file=my.cnf
 ```
 
 To view the created configmap, use the following command:
 
-```
+```bash
 kubectl describe configmaps cluster1-pxc
 ```
 
@@ -86,7 +86,7 @@ Note
 
 To find the cluster name, you can use the following command:
 
-```
+```bash
 kubectl get pxc
 ```
 
@@ -96,7 +96,7 @@ Actual options should be encoded with [Base64](https://en.wikipedia.org/wiki/Bas
 
 For example, let’s define a `my.cnf` configuration file and put there a pair of MySQL options we used in the previous example:
 
-```
+```text
 [mysqld]
 wsrep_debug=CLIENT
 [sst]
@@ -107,13 +107,13 @@ You can get a Base64 encoded string from your options via the command line as fo
 
 **in Linux**
 
-```
+```bash
 cat my.cnf | base64 --wrap=0
 ```
 
 **in macOS**
 
-```
+```bash
 cat my.cnf | base64
 ```
 
@@ -121,13 +121,13 @@ Note
 
 Similarly, you can read the list of options from a Base64 encoded string:
 
-```
+```bash
 echo "W215c3FsZF0Kd3NyZXBfZGVidWc9T04KW3NzdF0Kd3NyZXBfZGVidWc9T04K" | base64 --decode
 ```
 
 Finally, use a yaml file to create the Secret object. For example, you can create a `deploy/my-pxc-secret.yaml` file with the following contents:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -138,7 +138,7 @@ data:
 
 When ready, apply it with the following command:
 
-```
+```bash
 kubectl create -f deploy/my-pxc-secret.yaml
 ```
 
@@ -148,7 +148,7 @@ Do not forget to restart Percona XtraDB Cluster to ensure the cluster has update
 
 ## Make changed options visible to Percona XtraDB Cluster
 
-Do not forget to restart Percona XtraDB Cluster to ensure the cluster has updated the configuration (see details on how to connect in the [Install Percona XtraDB Cluster on Kubernetes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.html) page).
+Do not forget to restart Percona XtraDB Cluster to ensure the cluster has updated the configuration (see details on how to connect in the [Install Percona XtraDB Cluster on Kubernetes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubernetes.md) page).
 
 ## Auto-tuning MySQL options
 
@@ -163,7 +163,7 @@ If Percona XtraDB Cluster Pod limits are defined, then limits values are used to
 
 Also, starting from the Operator 1.12.0, there is another way of auto-tuning. You can use `"{{ containerMemoryLimit }}"` as a value in `spec.pxc.configuration` as follows:
 
-```
+```yaml
 pxc:
     configuration: |
     [mysqld]

@@ -20,7 +20,7 @@ This behavior lets you inspect the Pod and decide when to resume retries.
 
 Set `spec.pxc.sstRetryCount` in your Custom Resource:
 
-```
+```yaml
 apiVersion: pxc.percona.com/v1
 kind: PerconaXtraDBCluster
 metadata:
@@ -36,7 +36,7 @@ The value must be an integer greater than or equal to `1`.
 
 To allow retries again, remove the marker file inside the affected Pod:
 
-```
+```bash
 kubectl exec -it cluster1-pxc-2 -c pxc -- rm -f /var/lib/mysql/sst_retry_limit_reached /var/lib/mysql/sst_retry_count
 ```
 

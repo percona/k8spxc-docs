@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7267,7 +7267,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>You can now use your organization’s custom Certificate Authority (CA) to securely verify TLS communication with S3 storage during backups and restores.</p>
 <p>The configuration is straightforward: create the Secret that stores your custom CA and certificates to authorize in the S3 storage. Then reference this Secret and specify the CA certificate in the <code>caBundle</code> option in the Operator Custom Resource. The Operator will verify TLS communication against it.</p>
 <p>Here’s the example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">storages</span><span class="p">:</span>
+<div class="language-yml highlight"><pre><span></span><code><span class="nt">storages</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">minio-s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">    </span><span class="nt">verifyTLS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7290,7 +7290,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><code>.spec.tls.certValidityDuration</code> – validity period for generated certificates</li>
 <li><code>.spec.tls.caValidityDuration</code> – validity period for the Certificate Authority (CA)</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">certValidityDuration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2160h</span>
 <span class="w">    </span><span class="nt">caValidityDuration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">26280h</span>
@@ -7305,7 +7305,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="security-context-for-proxysql-sidecar-containers">Security context for ProxySQL sidecar containers<a data-markdown-ignore class="headerlink" href="#security-context-for-proxysql-sidecar-containers" title="Permanent link">¶</a></h3>
 <p>You can now define the security context for ProxySQL sidecar containers in the Operator, reducing the risk of unsecured sidecars bypassing Pod restrictions. This improvement lets you set user IDs, privileges, and filesystem access directly, ensuring compliance and strengthening Pod security. </p>
 <p>Configure the security context in your custom resource. For example:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">proxysql</span><span class="p">:</span>
 <span class="w">       </span><span class="nt">sidecars</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">securityContext</span><span class="p">:</span>
@@ -7333,7 +7333,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="customize-haproxy-backend-health-check-intervals-and-failover-behavior">Customize HAProxy backend health check intervals and failover behavior<a data-markdown-ignore class="headerlink" href="#customize-haproxy-backend-health-check-intervals-and-failover-behavior" title="Permanent link">¶</a></h3>
 <p>You can now control how quickly HAProxy detects and reacts to node failures. Instead of waiting the default 20 seconds while HAProxy performs the failover, you can tune health checks to cut that down to just a few seconds. That means your applications recover faster, and users don’t get stuck with hanging sessions when a node goes down.</p>
 <p>You no longer need to override the entire HAProxy configuration to achieve this — the operator now gives you simple, direct options in the Custom Resource specification:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">haproxy</span><span class="p">:</span><span class="w">  </span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">haproxy</span><span class="p">:</span><span class="w">  </span>
 <span class="w">   </span><span class="nt">healthCheck</span><span class="p">:</span>
 <span class="w">       </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 <span class="w">       </span><span class="nt">rise</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -7374,7 +7374,7 @@ This functionality is in the tech preview stage and currently supports only clou
 <p>The Operator creates a dedicated Job and Pod for every backup and restore operation. Previously, these Jobs and Pods remained in the cluster even after the operation was finished, and you had to manually delete them to free up resources.</p>
 <p>Now, you can offload this task to the Operator. Specify a time-to-live (TTL) for backup and restore Jobs once the operation is finished. When the TTL expires, the Operator automatically deletes the Job and its associated Pod.</p>
 <p>Modify your Custom Resource as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">perconalab/percona-xtradb-cluster-operator:main-pxc8.0-backup</span>
 <span class="w">  </span><span class="nt">ttlSecondsAfterFinished</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3600</span>
 </code></pre></div>
@@ -7388,7 +7388,7 @@ This functionality is in the tech preview stage and currently supports only clou
 <p>Sometimes your database needs more than its own internal storage. For example, it needs access to reference files, shared configuration files or lookup tables generated outside the database but still essential for queries and procedures.</p>
 <p>You can now attach auxiliary pre-existing PVCs and mount that external data directly into your database, ProxySQL or HAProxy pods in a clean, declarative way using the Custom Resource. </p>
 <p>This example configuration shows how to attach external PVC to the XtraDB Cluster Pods:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">extraPVCs</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">extra-data-volume</span>
 <span class="w">      </span><span class="nt">claimName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-extra-storage</span>
@@ -7399,7 +7399,7 @@ This functionality is in the tech preview stage and currently supports only clou
 <h3 id="customize-password-generation-by-the-operator">Customize password generation by the Operator<a data-markdown-ignore class="headerlink" href="#customize-password-generation-by-the-operator" title="Permanent link">¶</a></h3>
 <p>By default, the Operator generates user passwords using alphanumeric characters plus a set of special symbols. Some tools such as MySQL Prometheus Exporter or mysqlsh don’t support certain symbols, which can make those passwords invalid.</p>
 <p>To improve compatibility and user experience, you can now customize password generation parameters in the Custom Resource:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w"> </span><span class="nt">passwordGenerationOptions</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">symbols</span><span class="p">:</span><span class="w"> </span><span class="s">"!#$%&amp;()*+,-.&lt;=&gt;?@[]^_{}~"</span>
 <span class="w">   </span><span class="nt">maxLength</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
@@ -7409,7 +7409,7 @@ This functionality is in the tech preview stage and currently supports only clou
 <h3 id="configure-memory-allocator-in-the-operator">Configure memory allocator in the Operator<a data-markdown-ignore class="headerlink" href="#configure-memory-allocator-in-the-operator" title="Permanent link">¶</a></h3>
 <p>By default, Percona Operator for XtraDB Cluster uses the system allocator (<code>libc</code>) to manage memory. While this works for most cases, alternative allocators such as <code>jemalloc</code> and <code>tcmalloc</code> can improve performance and reduce fragmentation in high-traffic workloads.  </p>
 <p>To have more flexibility, you can now configure the memory allocator directly in the Custom Resource:  </p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">     </span><span class="nt">mysqlAllocator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jemalloc</span>
 </code></pre></div>

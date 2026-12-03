@@ -8,7 +8,7 @@ The **[Percona Operator for MySQL](https://github.com/percona/percona-xtradb-clu
 
 This provides the foundation for the Percona Operator for MySQL, enabling simplified deployment and management of Percona XtraDB Cluster within Kubernetes environments.
 
-[Get started](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/quickstart.html) [What’s new in version 1.20.0](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.html)
+[Get started](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/quickstart.md) [What’s new in version 1.20.0](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.md)
 
 ______________________________________________________________________
 

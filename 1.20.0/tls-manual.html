@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6831,14 +6831,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Set your cluster variables</p>
-<div class="highlight"><pre><span></span><code><span class="nv">CLUSTER_NAME</span><span class="o">=</span>my-cluster-name
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">CLUSTER_NAME</span><span class="o">=</span>my-cluster-name
 <span class="nv">NAMESPACE</span><span class="o">=</span>my-namespace
 </code></pre></div>
 </li>
 <li>
 <p>Create the Certificate Authority (CA)</p>
 <p>This command creates a root Certificate Authority that will sign all your certificates:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -initca - | cfssljson -bare ca</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -initca - | cfssljson -bare ca</span>
 <span class="s">{</span>
 <span class="s">  "CN": "Root CA",</span>
 <span class="s">  "key": {</span>
@@ -6851,7 +6851,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Generate the server certificate for external communication. The command generates a server TLS certificate and a key for external connections, with SANs (Subject Alternative Names) for ProxySQL and Percona XtraDB Cluster endpoints.</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem -ca-key=ca-key.pem - | cfssljson -bare server</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem -ca-key=ca-key.pem - | cfssljson -bare server</span>
 <span class="s">{</span>
 <span class="s">  "hosts": [</span>
 <span class="s">    "${CLUSTER_NAME}-proxysql",</span>
@@ -6870,7 +6870,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Create a Kubernetes Secret for the external certificate. This command creates a Kubernetes TLS secret named <code>cluster1-ssl</code>. The secret contains the server certificate (<code>server.pem</code>), its private key (<code>server-key.pem</code>), and the CA certificate (<code>ca.pem</code>). This secret should be referenced in your cluster’s configuration for external TLS connections.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>cluster1-ssl<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>cluster1-ssl<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span><span class="se">\</span>
@@ -6880,7 +6880,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>Generate the server certificate for internal communication</p>
 <p>To secure communication between Percona XtraDB Cluster instances, you need a separate internal server certificate. Generate the internal TLS certificate and key with appropriate SANs:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem -ca-key=ca-key.pem - | cfssljson -bare server-internal</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem -ca-key=ca-key.pem - | cfssljson -bare server-internal</span>
 <span class="s">{</span>
 <span class="s">  "hosts": [</span>
 <span class="s">    "*.${CLUSTER_NAME}-pxc"</span>
@@ -6898,7 +6898,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>Create a Kubernetes Secret for the internal certificate</p>
 <p>This command creates a Kubernetes TLS secret named <code>cluster1-ssl-internal</code>. The secret contains the internal server certificate (<code>server-internal.pem</code>), its private key (<code>server-internal-key.pem</code>), and the CA certificate (<code>ca.pem</code>). This secret should be referenced in your cluster’s configuration for internal TLS communications.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>cluster1-ssl-internal<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>cluster1-ssl-internal<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server-internal.pem<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-internal-key.pem<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span><span class="se">\</span>
@@ -6909,7 +6909,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h3 id="configure-your-cluster">Configure your cluster<a data-markdown-ignore class="headerlink" href="#configure-your-cluster" title="Permanent link">¶</a></h3>
 <p>After creating the Secrets, add them to your cluster configuration in the <code>deploy/cr.yaml</code> file:</p>
 <p>Add the secret for external use to the <code>spec.sslSecretName</code> option. Add the certificate for internal communications to the <code>spec.sslInternalSecretName</code> option.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">sslSecretName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1-ssl</span>
 <span class="w">  </span><span class="nt">sslInternalSecretName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1-ssl-internal</span>
 </code></pre></div>
@@ -6917,10 +6917,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h2 id="verify-the-certificate-is-in-use">Verify the certificate is in use<a data-markdown-ignore class="headerlink" href="#verify-the-certificate-is-in-use" title="Permanent link">¶</a></h2>
 <p>The Operator applies whatever Secret <code>sslSecretName</code> and <code>sslInternalSecretName</code> point to without validating it, and without logging or reporting whether the certificate is well-formed or correctly paired with its CA. A malformed certificate, or one that doesn’t match its CA or private key, can be accepted silently — the cluster can report <code>Ready</code> with nothing in the logs or Kubernetes Events to indicate a problem.</p>
 <p>Always confirm the certificate actually served matches what you provided. Check what the proxy presents during a live handshake. The cluster’s hostnames only resolve from inside the cluster’s network, so run the check from a temporary pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>tls-debug<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>tls-debug<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 <p>Inside that pod, run:</p>
-<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span>-starttls<span class="w"> </span>mysql<span class="w"> </span>-connect<span class="w"> </span>cluster1-haproxy.&lt;namespace&gt;:3306<span class="w"> </span>-showcerts<span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span>-starttls<span class="w"> </span>mysql<span class="w"> </span>-connect<span class="w"> </span>cluster1-haproxy.&lt;namespace&gt;:3306<span class="w"> </span>-showcerts<span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-serial<span class="w"> </span>-fingerprint<span class="w"> </span>-sha256
 </code></pre></div>
 <p>Compare the output against the certificate in your Secret. Which Secret to check depends on the proxy deployed in your cluster:</p>
@@ -6928,13 +6928,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>With HAProxy, client connections are served the internal certificate, not the external one. HAProxy passes the TLS handshake through to the PXC node itself instead of terminating it, so the node’s own (internal) certificate is what the client sees. Compare against the Secret you set in <code>sslInternalSecretName</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-ssl-internal<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-ssl-internal<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-serial<span class="w"> </span>-fingerprint<span class="w"> </span>-sha256
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>With ProxySQL, client connections are served the external certificate. Compare against the Secret you set in <code>sslSecretName</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-ssl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-ssl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-serial<span class="w"> </span>-fingerprint<span class="w"> </span>-sha256
 </code></pre></div>
 </div>

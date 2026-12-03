@@ -20,20 +20,20 @@ Here’s a sequence of steps to follow:
 
 1. Add the Percona’s Helm charts repository and make your Helm client up to date with it:
 
-   ```
+   ```bash
    helm repo add percona https://percona.github.io/percona-helm-charts/
    helm repo update
    ```
 
 1. It is a good practice to isolate workloads in Kubernetes via namespaces. Create a namespace:
 
-   ```
+   ```bash
    kubectl create namespace <namespace>
    ```
 
 1. Install the Percona Operator for MySQL based on Percona XtraDB Cluster:
 
-   ```
+   ```bash
    helm install my-op percona/pxc-operator --version 1.20.1 --namespace <namespace>
    ```
 
@@ -41,7 +41,7 @@ Here’s a sequence of steps to follow:
 
 1. Install Percona XtraDB Cluster:
 
-   ```
+   ```bash
    helm install my-db percona/pxc-db --version 1.20.1 --namespace <namespace>
    ```
 
@@ -49,7 +49,7 @@ Here’s a sequence of steps to follow:
 
 1. Check the Operator and the Percona XtraDB Cluster Pods status.
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
@@ -57,7 +57,7 @@ Here’s a sequence of steps to follow:
 
    Expected output
 
-   ```
+   ```text
    NAME       ENDPOINT                   STATUS   PXC   PROXYSQL   HAPROXY   AGE
    cluster1   cluster1-haproxy.default   ready    3                3         33d
    ```
@@ -66,12 +66,12 @@ You have successfully installed and deployed the Operator with default parameter
 
 This deploys default Percona XtraDB Cluster configuration with three HAProxy and three XtraDB Cluster instances.
 
-You can find in the documentation for the charts, which [Operator](https://github.com/percona/percona-helm-charts/tree/main/charts/pxc-operator#installing-the-chart) and [database](https://github.com/percona/percona-helm-charts/tree/main/charts/pxc-db#installing-the-chart) parameters can be customized during installation. Also you can check the rest of the Operator’s parameters in the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html).
+You can find in the documentation for the charts, which [Operator](https://github.com/percona/percona-helm-charts/tree/main/charts/pxc-operator#installing-the-chart) and [database](https://github.com/percona/percona-helm-charts/tree/main/charts/pxc-db#installing-the-chart) parameters can be customized during installation. Also you can check the rest of the Operator’s parameters in the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md).
 
 ## Next steps
 
-[Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.html)
+[Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md)
 
 ## Useful links
 
-[Install Percona XtraDB Cluster with customized parameters](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.html)
+[Install Percona XtraDB Cluster with customized parameters](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/custom-install.md)

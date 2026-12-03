@@ -2,7 +2,7 @@
 
 # Percona Operator for MySQL based on Percona XtraDB Cluster 1.19.1 (2026-04-16)
 
-[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 This release fixes an issue with ProxySQL scheduler behavior for the replica read-only cluster when cross-site replication is configured.
 

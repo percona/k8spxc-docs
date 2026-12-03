@@ -10,6 +10,8 @@ When you have already installed cert-manager, nothing else is needed: just deplo
 
 The *cert-manager* acts as a self-signed issuer and generates certificates. Certificates are valid for 3 months.
 
+*Image: image*
+
 The Percona Operator self-signed issuer is local to the operator namespace. This self-signed issuer is created because Percona XtraDB Cluster requires all certificates issued by the same CA (Certificate authority).
 
 Self-signed issuer allows you to deploy and use the Percona Operator without creating a cluster issuer separately.
@@ -20,7 +22,7 @@ The cert-manager requires its own namespace.
 
 1. Run the following command to install the cert-manager:
 
-   ```
+   ```bash
    kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.20.2/cert-manager.yaml
    ```
 
@@ -36,7 +38,7 @@ The cert-manager requires its own namespace.
 
    Run the following command **after you have deployed the Operator and created the database cluster**, because the `cluster1-ca-cert` Certificate is created by the Operator during cluster creation and does not exist during cert-manager installation:
 
-   ```
+   ```bash
    kubectl patch certificate cluster1-ca-cert --type=merge -p '{"spec":{"privateKey":{"rotationPolicy":"Never"}}}'
    ```
 
@@ -44,7 +46,7 @@ The cert-manager requires its own namespace.
 
 1. Verify the *cert-manager* by running the following command:
 
-   ```
+   ```bash
    kubectl get pods -n cert-manager
    ```
 
@@ -52,14 +54,14 @@ The cert-manager requires its own namespace.
 
    Expected output
 
-   ```
+   ```text
    NAME                                       READY   STATUS    RESTARTS   AGE
    cert-manager-69f748766f-6chvt              1/1     Running   0          65s
    cert-manager-cainjector-7cf6557c49-l2cwt   1/1     Running   0          66s
    cert-manager-webhook-58f4cff74d-th4pp      1/1     Running   0          65s
    ```
 
-At this point, you can move on to [deploying the Operator and your database cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.html).
+At this point, you can move on to [deploying the Operator and your database cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.md).
 
 ## Customize certificate duration for cert-manager
 
@@ -90,7 +92,7 @@ To set the custom duration, specify the following options in the Custom Resource
 
 Here’s the example configuration:
 
-```
+```yaml
   tls:
     enabled: true
     certValidityDuration: 2160h
@@ -99,8 +101,8 @@ Here’s the example configuration:
 
 Create a new cluster with this configuration:
 
-```
+```bash
 kubectl -f deploy/cr.yaml -n <namespace>
 ```
 
-To verify the durations, you can [check certificates for expiration](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.html#check-your-certificates-for-expiration) at any time. This ensures your certificates are valid and helps you plan for renewals before they expire.
+To verify the durations, you can [check certificates for expiration](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md#check-your-certificates-for-expiration) at any time. This ensures your certificates are valid and helps you plan for renewals before they expire.

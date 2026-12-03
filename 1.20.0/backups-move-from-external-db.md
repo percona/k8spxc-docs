@@ -2,19 +2,19 @@
 
 # How to use backups and asynchronous replication to move an external database to Kubernetes
 
-The Operator enables you to restore a database from a backup made outside of Kubernetes environment to the target Kubernetes cluster using [Percona XtraBackup](https://docs.percona.com/percona-xtrabackup/latest/index.html) . In such a way you can migrate your external database to Kubernetes. Using [asynchronous replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) between source and target environments enables you to reduce downtime and prevent data loss for your application.
+The Operator enables you to restore a database from a backup made outside of Kubernetes environment to the target Kubernetes cluster using [Percona XtraBackup](https://docs.percona.com/percona-xtrabackup/latest/index.html) . In such a way you can migrate your external database to Kubernetes. Using [asynchronous replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) between source and target environments enables you to reduce downtime and prevent data loss for your application.
 
-This document provides the steps how to migrate Percona Server for MySQL 8.0 deployed on premises to the Kubernetes cluster managed by the Operator using [asynchronous replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) . We recommend testing this migration in a non-production environment first, before applying it in production.
+This document provides the steps how to migrate Percona Server for MySQL 8.0 deployed on premises to the Kubernetes cluster managed by the Operator using [asynchronous replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) . We recommend testing this migration in a non-production environment first, before applying it in production.
 
 ## Requirements
 
 1. The MySQL version for source and target environments must be 8.0.22 and higher since asynchronous replication is available starting with MySQL version 8.0.22.
 1. You must be running [Percona XtraBackup](https://docs.percona.com/percona-xtrabackup/latest/index.html) as the backup tool on source environment. For how to install Percona XtraBackup, see the [installation instructions](https://docs.percona.com/percona-xtrabackup/latest/installation.html)
-1. The storage used to save the backup should be one of the [supported cloud storages](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html): AWS S3 or compatible storage, or Azure Blob Storage.
+1. The storage used to save the backup should be one of the [supported cloud storages](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md): AWS S3 or compatible storage, or Azure Blob Storage.
 
 ## Configure target environment
 
-1. Deploy Percona Operator for MySQL and use it to create Percona XtraDB Cluster following any of the [official installation guides](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines).
+1. Deploy Percona Operator for MySQL and use it to create Percona XtraDB Cluster following any of the [official installation guides](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines).
 
 1. Create the YAML file with the credentials for accessing the storage, needed to create the [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) object. As and example here, we will use Amazon S3 storage. You will need to create a Secret with the following data to store backups on the Amazon S3:
 
@@ -23,7 +23,7 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
 
    Create the Secrets file with these base64-encoded keys following the [deploy/backup-s3.yaml](https://github.com/percona/percona-xtradb-cluster-operator/tree/v1.20.0/deploy/backup/backup-secret-s3.yaml) example:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -40,25 +40,25 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
 
    **in Linux**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64
    ```
 
 1. Once the editing is over, create the Kubernetes Secret object as follows:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup-s3.yaml
    ```
 
 1. You will need passwords for the `monitor`, `operator`, `xtrabackup` and `replication` system users created by the Operator. Use `kubectl get secrets` command to see the list of Secrets objects (by default the Secrets object you are interested in has `cluster1-secrets` name). When you know the Secrets name, you can get password for a specific user as follows:
 
-   ```
+   ```bash
    kubectl get secrets cluster1-secrets --template='{{.data.<user_name> | base64decode}}{{"\n"}}'
    ```
 
@@ -74,7 +74,7 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
 
    Edit the `my.cnf` configuration file as follows:
 
-   ```
+   ```ini
    [mysqld]
    enforce_gtid_consistency=ON
    gtid_mode=ON
@@ -84,7 +84,7 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
 
    Use the following commands to create users with the actual passwords instead of the `monitor_password`, `operator_password`, `xtrabackup_password`, and `replication_password` placeholders:
 
-   ```
+   ```sql
    CREATE USER 'monitor'@'%' IDENTIFIED BY 'monitor_password' WITH MAX_USER_CONNECTIONS 100;
    GRANT SELECT, PROCESS, SUPER, REPLICATION CLIENT, RELOAD ON *.* TO 'monitor'@'%';
    GRANT SERVICE_CONNECTION_ADMIN ON *.* TO 'monitor'@'%';
@@ -104,7 +104,7 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
 
 1. Export the storage credentials as environment variables. Following the above example, here is a command which shows how to export the AWS S3 credentials:
 
-   ```
+   ```bash
    export AWS_ACCESS_KEY_ID=XXXXXX
    export AWS_SECRET_ACCESS_KEY=XXXXXX
    ```
@@ -113,7 +113,7 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
 
 1. Make the backup of your database and upload it to the storage using [xbcloud](https://docs.percona.com/percona-xtrabackup/latest/xbcloud-binary-overview.html?h=xbcloud) . Replace the values for the `--target-dir`, `--password`, `--s3-bucket` with your values in the following command:
 
-   ```
+   ```bash
    xtrabackup --backup --stream=xbstream --target-dir=/tmp/backups/ --extra-lsndir=/tmp/backups/  --password=root_password | xbcloud put --storage=s3 --parallel=10 --md5 --s3-bucket="mysql-testing-bucket" "db-test-1"
    ```
 
@@ -125,7 +125,7 @@ If your source database didn’t have any data, skip this step and proceed with 
 
    restore.yaml
 
-   ```
+   ```yaml
    apiVersion: pxc.percona.com/v1
    kind: PerconaXtraDBClusterRestore
    metadata:
@@ -143,11 +143,11 @@ If your source database didn’t have any data, skip this step and proceed with 
 
 1. Restore from the backup:
 
-   ```
+   ```bash
    kubectl apply -f restore.yml
    ```
 
-You can find more information on restoring backup to a new Kubernetes-based environment and see more examples [in a dedicated HowTo](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.html).
+You can find more information on restoring backup to a new Kubernetes-based environment and see more examples [in a dedicated HowTo](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.md).
 
 ## Configure asynchronous replication in the Kubernetes cluster
 
@@ -157,7 +157,7 @@ This step will allow you to avoid data loss for your application, configuring th
 
    cr.yaml
 
-   ```
+   ```yaml
    spec:
      ...
      pxc:
@@ -173,25 +173,25 @@ This step will allow you to avoid data loss for your application, configuring th
 
    Apply the changes for your Custom Resource as usual:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
 1. Verify the replication by connecting to a Percona XtraDB Cluster node. You can do it with `mysql` tool, and you will need the `root` system user password created by the Operator for this. The password can be obtained in a same way we used for other system users:
 
-   ```
+   ```bash
    kubectl get secrets cluster1-secrets -o yaml -o jsonpath='{.data.root}' | base64 --decode | tr '\n' ' ' && echo " "
    ```
 
    When you know the `root` password, you can use `kubectl` command as follows (substitute `root_password` with the actual password you have just obtained):
 
-   ```
+   ```bash
    kubectl exec -it cluster1-pxc-0 -c pxc -- mysql -uroot -proot_password -e "show replica status \G"
    ```
 
    Expected output
 
-   ```
+   ```text
    *************************** 1. row ***************************
                   Slave_IO_State: Waiting for master to send event
                      Master_Host: <ip-of-source-db>
@@ -265,7 +265,7 @@ After you reconfigured your application to work with the new Percona XtraDB Clus
 
    cr.yaml
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -282,13 +282,13 @@ After you reconfigured your application to work with the new Percona XtraDB Clus
 
 1. Stop the `mysqld` service in your source environment to make sure no new data is written:
 
-   ```
+   ```bash
    sudo systemctl stop mysqld
    ```
 
 1. Apply the changes to the Kubernetes cluster in your target environment:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 

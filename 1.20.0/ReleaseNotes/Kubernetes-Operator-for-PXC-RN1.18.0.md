@@ -2,7 +2,7 @@
 
 # Percona Operator for MySQL based on Percona XtraDB Cluster 1.18.0 (2025-08-14)
 
-[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+[Installation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
@@ -14,9 +14,9 @@ The Operator is natively integrated with [PMM 3](https://www.percona.com/doc/per
 
 Note that the Operator supports both PMM2 and PMM3. The decision on what PMM version is used depends on the authentication method you provide in the Operator configuration: PMM2 uses API keys while PMM3 uses service account token. If the Operator configuration contains both authentication methods with non-empty values, PMM3 takes the priority.
 
-To use PMM, ensure that the PMM client image is compatible with the PMM Server version. Check [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html) for the correct client image.
+To use PMM, ensure that the PMM client image is compatible with the PMM Server version. Check [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md) for the correct client image.
 
-For how to configure monitoring with PMM, see the [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html).
+For how to configure monitoring with PMM, see the [documentation](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md).
 
 ### Improved monitoring for clusters in multi-region or multi-namespace deployments in PMM
 
@@ -24,7 +24,7 @@ Now you can define a custom name for your clusters deployed in different data ce
 
 To assign a custom name, define this configuration in the Custom Resource manifest for your cluster:
 
-```
+```yaml
 spec:
   pmm:
     customClusterName: testClusterName
@@ -46,7 +46,7 @@ With the `deleteFromStorage` flag , you can disable automatic deletion from AWS 
 
 The legacy `keep` option is now deprecated and mapped to the new `retention` block for compatibility. We encourage you to start using the `backup.schedule.retention` configuration:
 
-```
+```yaml
 schedule:
   - name: "sat-night-backup"
     schedule: "0 0 * * 6"
@@ -77,7 +77,7 @@ The `pxc.expose.loadBalancerIP`, `haproxy.exposePrimary.loadBalancerIP`, `haprox
 
 - The `backup.schedule.keep` field is deprecated and will be removed after release 1.21.0. We recommend using the `backup.schedule.retention` instead as follows:
 
-  ```
+  ```yaml
   schedule:
     - name: "sat-night-backup"
       schedule: "0 0 ** 6"
@@ -90,7 +90,7 @@ The `pxc.expose.loadBalancerIP`, `haproxy.exposePrimary.loadBalancerIP`, `haprox
 
 - New repositories for Percona XtraBackup and Logcollector
 
-Now the Operator uses the official Percona Docker images for the `percona-xtrabackup` and `logcollector` components. Pay attention to the new image repositories when you upgrade the Operator and the database. Check the [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html) for exact image names.
+Now the Operator uses the official Percona Docker images for the `percona-xtrabackup` and `logcollector` components. Pay attention to the new image repositories when you upgrade the Operator and the database. Check the [Percona certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md) for exact image names.
 
 - Changes for Helm charts:
 - PMM3 is now the default. To keep using PMM2, set the `pmm.tag: 2.44.1`
@@ -111,7 +111,7 @@ For manual installation or update, follow the instructions below:
 
 1. Clone the Operator repository:
 
-```
+```bash
 git clone -b v1.18.0 https://github.com/percona/percona-xtradb-cluster-operator
 cd percona-xtradb-cluster-operator
 ```
@@ -121,19 +121,19 @@ cd percona-xtradb-cluster-operator
    - Locate the Deployment custom resource for the Operator.
    - Update the `spec.image` field to
 
-   ```
+   ```text
    docker.io/percona/percona-xtradb-cluster-operator:1.20.0
    ```
 
 1. Apply the updated `deploy/bundle.yaml` file
 
-   ```
+   ```bash
    oc apply --server-side -f deploy/bundle.yaml
    ```
 
 1. Install Percona XtraDB Cluster:
 
-   ```
+   ```bash
    oc create -f deploy/secrets.yaml
    ```
 
@@ -146,7 +146,7 @@ cd percona-xtradb-cluster-operator
 
 1. Apply a patch to the clusters with undefined `initContainer.image` to define this image with the `docker.io` registry in the image path:
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
      "spec": {
        "initcontainer": {
@@ -160,14 +160,14 @@ cd percona-xtradb-cluster-operator
 
 1. Update the Operator deployment and specify the `docker.io` registry name in the image path:
 
-   ```
+   ```bash
    kubectl patch deployment percona-xtradb-cluster-operator \
    -p'{"spec":{"template":{"spec":{"containers":[{"name":"percona-xtradb-cluster-operator","image":"docker.io/percona/percona-xtradb-cluster-operator:1.20.0"}]}}}}'
    ```
 
 1. Update the Custom Resource version and the database cluster. Specify the `initContainer` image with the `docker.io` registry name in the path. Pay attention to the changed repositories for PXB and logcollector:
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
      "spec": {
        "crVersion": "1.20.0",

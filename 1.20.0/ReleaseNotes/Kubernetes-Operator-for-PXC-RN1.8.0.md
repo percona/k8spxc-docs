@@ -8,26 +8,26 @@
 
 - **Installation**
 
-  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
-- It is now [possible](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html) to use `kubectl scale` command to scale Percona XtraDB Cluster horizontally (add or remove Replica Set instances). You can also use [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) which will scale your database cluster based on various metrics, such as CPU utilization.
-- Support for [custom sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html). The Operator makes it possible now to deploy additional (sidecar) containers to the Pod. This feature can be useful to run debugging tools or some specific monitoring solutions, etc. Sidecar containers can be added to [pxc](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcsidecarsimage), [haproxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxysidecarsimage), and [proxysql](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#proxysqlimage) sections of the `deploy/cr.yaml` configuration file.
+- It is now [possible](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md) to use `kubectl scale` command to scale Percona XtraDB Cluster horizontally (add or remove Replica Set instances). You can also use [Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) which will scale your database cluster based on various metrics, such as CPU utilization.
+- Support for [custom sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md). The Operator makes it possible now to deploy additional (sidecar) containers to the Pod. This feature can be useful to run debugging tools or some specific monitoring solutions, etc. Sidecar containers can be added to [pxc](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcsidecarsimage), [haproxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxysidecarsimage), and [proxysql](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#proxysqlimage) sections of the `deploy/cr.yaml` configuration file.
 
 ## New Features
 
-- [K8SPXC-528](https://jira.percona.com/browse/K8SPXC-528): Support for [custom sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.html) to extend the Operator capabilities
-- [K8SPXC-647](https://jira.percona.com/browse/K8SPXC-647): Allow the cluster [scale in and scale out](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.html) with the `kubectl scale` command or Horizontal Pod Autoscaler
+- [K8SPXC-528](https://jira.percona.com/browse/K8SPXC-528): Support for [custom sidecar containers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/sidecar.md) to extend the Operator capabilities
+- [K8SPXC-647](https://jira.percona.com/browse/K8SPXC-647): Allow the cluster [scale in and scale out](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling.md) with the `kubectl scale` command or Horizontal Pod Autoscaler
 - [K8SPXC-643](https://jira.percona.com/browse/K8SPXC-643): Operator can now automatically recover Percona XtraDB Cluster after the [network partitioning](https://en.wikipedia.org/wiki/Network_partition)
 
 ## Improvements
 
 - [K8SPXC-442](https://jira.percona.com/browse/K8SPXC-442): The Operator can now automatically remove old backups from S3 storage if the retention period is set (thanks to Davi S Evangelista for reporting this issue)
-- [K8SPXC-697](https://jira.percona.com/browse/K8SPXC-697): Add namespace support in the [script used to copy backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.html) from remote storage to a local machine
+- [K8SPXC-697](https://jira.percona.com/browse/K8SPXC-697): Add namespace support in the [script used to copy backups](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-copy.md) from remote storage to a local machine
 - [K8SPXC-627](https://jira.percona.com/browse/K8SPXC-627): Point-in-time recovery uploader now chooses the Pod with the oldest binary log in the cluster to ensure log consistency
 - [K8SPXC-618](https://jira.percona.com/browse/K8SPXC-618): Add debug symbols from the [percona-xtradb-cluster-server-debuginfo](https://docs.percona.com/percona-xtradb-cluster/8.0/apt.html) package to the Percona XtraDB Cluster debug docker image to simplify troubleshooting
-- [K8SPXC-599](https://jira.percona.com/browse/K8SPXC-599): It is now possible to [recover](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.html#restore-with-point-in-time-recovery) databases up to a specific transaction with the Point-in-time Recovery feature. Previously the user could only recover to specific date and time
+- [K8SPXC-599](https://jira.percona.com/browse/K8SPXC-599): It is now possible to [recover](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md#restore-with-point-in-time-recovery) databases up to a specific transaction with the Point-in-time Recovery feature. Previously the user could only recover to specific date and time
 - [K8SPXC-598](https://jira.percona.com/browse/K8SPXC-598): Point-in-time recovery feature now works with compressed backups
 - [K8SPXC-536](https://jira.percona.com/browse/K8SPXC-536): It is now possible to explicitly set the version of Percona XtraDB Cluster for newly provisioned clusters. Before that, all new clusters were started with the latest PXC version if Version Service was enabled
 - [K8SPXC-522](https://jira.percona.com/browse/K8SPXC-522): Add support for the `runtimeClassName` Kubernetes feature for selecting the container runtime

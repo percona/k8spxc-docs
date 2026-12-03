@@ -6,11 +6,11 @@
 
 1. Export the namespace as an environment variable. Replace the `<namespace>` placeholder with your value:
 
-   ```
+   ```bash
    export NAMESPACE=<namespace>
    ```
 
-1. Check the configuration of the `PerconaXtraDBCluster` Custom Resource. Verify that you have [configured backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html) and specified its configuration in the `backup.storages` subsection of the Custom Resource.
+1. Check the configuration of the `PerconaXtraDBCluster` Custom Resource. Verify that you have [configured backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md) and specified its configuration in the `backup.storages` subsection of the Custom Resource.
 
 ## Backup steps
 
@@ -18,14 +18,14 @@ To make an on-demand backup, use *a special backup configuration YAML file*. The
 
 1. Specify the following keys
 
-   - Set the `metadata.name` key to assign a name to the backup. You will use it to make a [restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.html)
+   - Set the `metadata.name` key to assign a name to the backup. You will use it to make a [restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md)
    - Set the `spec.pxcCluster` key to the name of your cluster
    - Set the `spec.storageName` key to a storage configuration defined in your `deploy/cr.yaml` file.
    - Optionally, add the `percona.com/delete-backup` entry under `metadata.finalizers` to enable deletion of backup files from a backup storage when the backup object is removed (manually or by schedule).
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    apiVersion: pxc.percona.com/v1
    kind: PerconaXtraDBClusterBackup
    metadata:
@@ -39,7 +39,7 @@ To make an on-demand backup, use *a special backup configuration YAML file*. The
 
 1. Start the backup process:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
    ```
 
@@ -47,7 +47,7 @@ To make an on-demand backup, use *a special backup configuration YAML file*. The
 
 1. Track the backup process by checking the status of the Backup object:
 
-   ```
+   ```bash
    kubectl get pxc-backup -n $NAMESPACE -w
    ```
 
@@ -55,14 +55,14 @@ To make an on-demand backup, use *a special backup configuration YAML file*. The
 
    Expected output
 
-   ```
+   ```text
    NAME      CLUSTER    STORAGE   DESTINATION                              STATUS     COMPLETED   AGE
    backup1   cluster1   fs-pvc    pvc/xb-backup1-20251201102237-8f7b3390   Succeeded   3s          76s
    ```
 
 1. View detailed information about the backup using the `kubectl describe` command:
 
-   ```
+   ```bash
    kubectl describe pxc-backup -n $NAMESPACE
    ```
 
@@ -70,7 +70,7 @@ To make an on-demand backup, use *a special backup configuration YAML file*. The
 
    Sample output
 
-   ```
+   ```text
    Name:         backup1
    Namespace:    <my-namespace>
    Labels:       <none>
@@ -100,4 +100,4 @@ To make an on-demand backup, use *a special backup configuration YAML file*. The
        Volume Name:             pvc-5238d6db-f40a-4608-8f8e-d0d74f328de9
    ```
 
-1. If the cluster has [point-in-time recovery enabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html), also confirm the backup doesn’t have binlog gaps before relying on it for a PITR restore. Check the Backup object’s `status.conditions` for a `PITRReady` condition set to `False` — see [Binlog gaps](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html#binlog-gaps) for what this means and how to proceed anyway if needed.
+1. If the cluster has [point-in-time recovery enabled](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md), also confirm the backup doesn’t have binlog gaps before relying on it for a PITR restore. Check the Backup object’s `status.conditions` for a `PITRReady` condition set to `False` — see [Binlog gaps](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md#binlog-gaps) for what this means and how to proceed anyway if needed.

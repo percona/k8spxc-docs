@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation">
+        <meta name="description" content="Percona Operator for MySQL based on Percona XtraDB Cluster, a Kubernetes operator that automates deployment, scaling, backups, upgrades and monitoring of highly available MySQL clusters">
       
       
         <meta name="author" content="Percona LLC">
@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/recovery.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/recovery.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/recovery.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6702,7 +6702,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>A full cluster crash is a situation when all database instances where
 shut down in random order. Being rebooted after such situation, Pod is
 continuously restarting, and generates the following errors in the log:</p>
-<div class="highlight"><pre><span></span><code>It may not be safe to bootstrap the cluster from this node. It was not the last one to leave the cluster and may not contain all the updates.
+<div class="language-text highlight"><pre><span></span><code>It may not be safe to bootstrap the cluster from this node. It was not the last one to leave the cluster and may not contain all the updates.
 To force cluster bootstrap with this node, edit the grastate.dat file manually and set safe_to_bootstrap to 1
 </code></pre></div>
 <div class="admonition note">
@@ -6725,10 +6725,10 @@ recovery is turned on.</p>
 but semi-automatic recovery is still possible.</p>
 <p>In this case you need to get the log from pxc container from all Pods
 using the following command:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"###############cluster1-pxc-</span><span class="nv">$i</span><span class="s2">##############"</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>logs<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'(seqno):'</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"###############cluster1-pxc-</span><span class="nv">$i</span><span class="s2">##############"</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>logs<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'(seqno):'</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
 </code></pre></div>
 <p>The output of this command should be similar to the following one:</p>
-<div class="highlight"><pre><span></span><code>###############cluster1-pxc-0##############
+<div class="language-text highlight"><pre><span></span><code>###############cluster1-pxc-0##############
 It is cluster1-pxc-0.cluster1-pxc.default.svc.cluster.local node with sequence number (seqno): 18
 ###############cluster1-pxc-1##############
 It is cluster1-pxc-1.cluster1-pxc.default.svc.cluster.local node with sequence number (seqno): 18
@@ -6738,7 +6738,7 @@ It is cluster1-pxc-2.cluster1-pxc.default.svc.cluster.local node with sequence n
 <p>Now find the Pod with the largest <code>seqno</code> (it is <code>cluster1-pxc-2</code> in the
 above example).</p>
 <p>Now execute the following commands to start this instance:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'kill -s USR1 1'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>-c<span class="w"> </span>pxc<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'kill -s USR1 1'</span>
 </code></pre></div>
 <h2 id="when-the-operator-refuses-automatic-recovery">When the Operator refuses automatic recovery<a data-markdown-ignore class="headerlink" href="#when-the-operator-refuses-automatic-recovery" title="Permanent link">¶</a></h2>
 <p>Every time the Operator recovers the cluster automatically, it records the result in the <code>status.recovery</code> field of the Custom Resource:</p>
@@ -6749,13 +6749,13 @@ above example).</p>
 <li><code>lastRecoveryTime</code> - when the recovery started.</li>
 </ul>
 <p>You can check it with the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.recovery}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.recovery}'</span>
 </code></pre></div>
 <p>On the next full cluster crash, the Operator uses this record as a guardrail against data loss. It relies on the fact that within one cluster UUID, the <code>seqno</code> only grows. The Operator doesn’t change the cluster UUID when it recovers the cluster. The UUID changes only when a new Galera cluster is created, such as during a restore. If the node the Operator would bootstrap from reports a different cluster UUID, or a <code>seqno</code> lower than <code>lastRecoverySeqNo</code>, bootstrapping from it could discard committed transactions. In this case, the Operator doesn’t recover the cluster. It emits the <code>AutomaticRecoveryRefused</code> event with both the recorded and the current values, and the Pods keep waiting:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span><span class="nv">reason</span><span class="o">=</span>AutomaticRecoveryRefused
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--field-selector<span class="w"> </span><span class="nv">reason</span><span class="o">=</span>AutomaticRecoveryRefused
 </code></pre></div>
 <p>The event message looks like this:</p>
-<div class="no-copy highlight"><pre><span></span><code>automatic recovery refused: cluster UUID or seqno regressed since last recovery (last uuid=f2bf3215-d296-11f1-bfc4-ba01f4b3c974, last seqno=51; current uuid=2278238c-d29b-11f1-8044-f2ed9b3d176b, current seqno=3). Follow the documented manual bootstrap/recovery procedure
+<div class="language-text no-copy highlight"><pre><span></span><code>automatic recovery refused: cluster UUID or seqno regressed since last recovery (last uuid=f2bf3215-d296-11f1-bfc4-ba01f4b3c974, last seqno=51; current uuid=2278238c-d29b-11f1-8044-f2ed9b3d176b, current seqno=3). Follow the documented manual bootstrap/recovery procedure
 </code></pre></div>
 <p>The UUID or the <code>seqno</code> changes when a new Galera cluster starts without a recovery by the Operator. For example:</p>
 <ul>
@@ -6771,12 +6771,12 @@ above example).</p>
 </li>
 <li>
 <p>Remove the outdated record. The <code>status</code> is a subresource, so you need <code>kubectl</code> 1.24 or newer:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--subresource<span class="o">=</span>status<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"status":{"recovery":null}}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--subresource<span class="o">=</span>status<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"status":{"recovery":null}}'</span>
 </code></pre></div>
 </li>
 <li>
 <p>Check that the record is gone:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.recovery}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.recovery}'</span>
 </code></pre></div>
 <p>A reconcile that was already running when you patched the status can write the old record back. If the output is not empty, run the patch again.</p>
 </li>
@@ -6816,11 +6816,11 @@ indicated otherwise.</p>
 <p>Check the current Update Strategy with the following command to make sure
     <a href="update.html#update-strategies">Smart Updates</a> are turned off during the
     recovery:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.updateStrategy}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.updateStrategy}'</span>
 </code></pre></div>
 <p>If the returned value is <code>SmartUpdate</code>, please change it to <code>onDelete</code>
 with the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{"spec": {"updateStrategy": "OnDelete" }}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{"spec": {"updateStrategy": "OnDelete" }}'</span>
 </code></pre></div>
 </li>
 <li>
@@ -6829,45 +6829,45 @@ with the following command:</p>
 <p class="admonition-title">Note</p>
 <p>Please make sure the Percona XtraDB Cluster version for the debug image matches the version currently in use in the cluster.
 You can run the following command to find out which Percona XtraDB Cluster image is in use:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.image}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.image}'</span>
 </code></pre></div>
 </div>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:8.0.45-36.1-debug"}}}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:8.0.45-36.1-debug"}}}'</span>
 </code></pre></div>
 </li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For Percona XtraDB Cluster 5.7 this command should be as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:5.7.44-31.65-debug"}}}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:5.7.44-31.65-debug"}}}'</span>
 </code></pre></div>
 </div>
 <ol>
 <li>
 <p>Restart all Pods:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
 </code></pre></div>
 </li>
 <li>
 <p>Wait until the Pod <code>0</code> is ready, and execute the following code (it is
     required for the Pod liveness check):</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">until</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.phase}'</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Running'</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">10</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>touch<span class="w"> </span>/var/lib/mysql/sst_in_progress<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">until</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.phase}'</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Running'</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">10</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>touch<span class="w"> </span>/var/lib/mysql/sst_in_progress<span class="p">;</span><span class="w"> </span><span class="k">done</span>
 </code></pre></div>
 </li>
 <li>
 <p>Wait for all Percona XtraDB Cluster Pods to start, and execute the following
     code to make sure no mysqld processes are running:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">pid</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>ps<span class="w"> </span>-C<span class="w"> </span>mysqld-ps<span class="w"> </span>-o<span class="w"> </span><span class="nv">pid</span><span class="o">=</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$pid</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span><span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="nv">$pid</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span><span class="p">;</span><span class="w">  </span><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">pid</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>ps<span class="w"> </span>-C<span class="w"> </span>mysqld-ps<span class="w"> </span>-o<span class="w"> </span><span class="nv">pid</span><span class="o">=</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$pid</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span><span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="nv">$pid</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span><span class="p">;</span><span class="w">  </span><span class="k">done</span>
 </code></pre></div>
 </li>
 <li>
 <p>Wait for all Percona XtraDB Cluster Pods to start, then find the Percona
     XtraDB Cluster instance with the most recent data - i.e. the one with the
     highest <a href="https://www.percona.com/blog/2017/12/14/sequence-numbers-seqno-percona-xtradb-cluster/">sequence number (seqno) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"###############cluster1-pxc-</span><span class="nv">$i</span><span class="s2">##############"</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>cat<span class="w"> </span>/var/lib/mysql/grastate.dat<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"###############cluster1-pxc-</span><span class="nv">$i</span><span class="s2">##############"</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>cat<span class="w"> </span>/var/lib/mysql/grastate.dat<span class="p">;</span><span class="w"> </span><span class="k">done</span>
 </code></pre></div>
 <p>The output of this command should be similar to the following one:</p>
-<div class="highlight"><pre><span></span><code>###############cluster1-pxc-0##############
+<div class="language-text highlight"><pre><span></span><code>###############cluster1-pxc-0##############
 # GALERA saved state
 version: 2.1
 uuid:    7e037079-6517-11ea-a558-8e77af893c93
@@ -6892,7 +6892,7 @@ above example).</p>
 <li>
 <p>Now execute the following commands <em>in a separate shell</em> to start this
     instance:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>--<span class="w"> </span>mysqld<span class="w"> </span>--wsrep_recover
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>--<span class="w"> </span>mysqld<span class="w"> </span>--wsrep_recover
 kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>--<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/safe_to_bootstrap: 0/safe_to_bootstrap: 1/g'</span><span class="w"> </span>/var/lib/mysql/grastate.dat
 kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>--<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/wsrep_cluster_address=.*/wsrep_cluster_address=gcomm:\/\//g'</span><span class="w"> </span>/etc/mysql/node.cnf
 kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-2<span class="w"> </span>--<span class="w"> </span>mysqld
@@ -6908,26 +6908,26 @@ be available for the incoming connections.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Please make sure the Percona XtraDB Cluster version for the debug image matches the version currently in use in the cluster.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:8.0.45-36.1"}}}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:8.0.45-36.1"}}}'</span>
 </code></pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For Percona XtraDB Cluster 5.7 this command should be as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:5.7.44-31.65"}}}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span><span class="s2">"merge"</span><span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"pxc":{"image":"percona/percona-xtradb-cluster:5.7.44-31.65"}}}'</span>
 </code></pre></div>
 </div>
 <ol>
 <li>
 <p>Restart all Pods besides the <code>cluster1-pxc-2</code> Pod (the recovery donor).</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">until</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.phase}'</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Running'</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">10</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>rm<span class="w"> </span>/var/lib/mysql/sst_in_progress<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">$(($(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pxc.size}'</span><span class="k">)</span><span class="o">-</span><span class="m">1</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">until</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.phase}'</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'Running'</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">10</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cluster1-pxc-<span class="nv">$i</span><span class="w"> </span>--<span class="w"> </span>rm<span class="w"> </span>/var/lib/mysql/sst_in_progress<span class="p">;</span><span class="w"> </span><span class="k">done</span>
 kubectl<span class="w"> </span>delete<span class="w"> </span>pods<span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span><span class="w"> </span>cluster1-pxc-0<span class="w"> </span>cluster1-pxc-1
 </code></pre></div>
 </li>
 <li>
 <p>Wait for the successful startup of the Pods which were deleted during the
     previous step, and finally remove the <code>cluster1-pxc-2</code> Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pods<span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span><span class="w"> </span>cluster1-pxc-2
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pods<span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span><span class="w"> </span>cluster1-pxc-2
 </code></pre></div>
 </li>
 <li>
@@ -6938,7 +6938,7 @@ kubectl<span class="w"> </span>delete<span class="w"> </span>pods<span class="w"
 <p class="admonition-title">Note</p>
 <p>If you have changed the update strategy on the 1<sup>st</sup> step, don’t
 forget to revert it back to <code>SmartUpdate</code> with the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{"spec": {"updateStrategy": "SmartUpdate" }}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{"spec": {"updateStrategy": "SmartUpdate" }}'</span>
 </code></pre></div>
 </div>
 <hr>

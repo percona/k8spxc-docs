@@ -8,31 +8,31 @@ In the following examples we will access the container `pxc` of the `cluster1-px
 
 - Run `date` command:
 
-  ```
+  ```bash
   kubectl exec -ti cluster1-pxc-0 -c pxc -- date
   ```
 
   Expected output
 
-  ```
+  ```text
   Thu Nov 24 10:01:17 UTC 2022
   ```
 
   You will see an error if the command is not present in a container. For example, trying to run the `time` command, which is not present in the container, by executing `kubectl exec -ti cluster1-pxc-0 -c pxc -- time` would show the following result:
 
-  ```
+  ```text
   error: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec "71bdb96a65af89d3672cd0d69a8f2c1068542a97b1938e7f6f17d29a87d76453": OCI runtime exec failed: exec failed: unable to start container process: exec: "time": executable file not found in $PATH: unknown
   ```
 
 - Print `/var/log/mysqld.log` file to a terminal:
 
-  ```
+  ```bash
   kubectl exec -ti cluster1-pxc-0 -c pxc -- cat /var/log/mysqld.log
   ```
 
 - Similarly, opening an Interactive terminal, executing a pair of commands in the container, and exiting it may look as follows:
 
-  ```
+  ```bash
   kubectl exec -ti cluster1-pxc-0 -c pxc -- bash
   bash-4.4$ hostname
   cluster1-pxc-0
@@ -51,13 +51,13 @@ You can prevent such infinite boot loop by putting the Percona XtraDB Cluster co
 
 For example, you can do it for the `pxc` container of an appropriate Percona XtraDB Cluster instance as follows:
 
-```
+```bash
 kubectl exec -it cluster1-pxc-0 -c pxc -- sh -c 'touch /var/lib/mysql/sleep-forever'
 ```
 
 If `pxc` container can’t start, you can use `logs` container instead:
 
-```
+```bash
 kubectl exec -it cluster1-pxc-0 -c logs -- sh -c 'touch /var/lib/mysql/sleep-forever'
 ```
 

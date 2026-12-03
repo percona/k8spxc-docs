@@ -14,7 +14,7 @@ You can add external PVCs either when creating the cluster or at runtime. You ca
 
 To add an external PVC, edit your `deploy/cr.yaml` file and include the following under the `pxc.extraPVCs`, `proxysql.extraPVCs`, or `haproxy.extraPVCs` sections:
 
-```
+```yaml
 pxc:
   extraPVCs:
     - name: shared-data

@@ -8,7 +8,7 @@
 
 - **Installation**
 
-  For installation please refer to [the documentation page](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  For installation please refer to [the documentation page](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
@@ -16,7 +16,7 @@
 
 - Now you can [see HAProxy metrics](https://docs.percona.com/percona-monitoring-and-management/2/setting-up/client/haproxy.html) in your favorite Percona Monitoring and Management (PMM) dashboards automatically.
 
-- The [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) feature allows an asynchronous replication between two Percona XtraDB Clusters, including scenarios when one of the clusters is outside of the Kubernetes environment. The feature is intended for the following use cases:
+- The [cross-site replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) feature allows an asynchronous replication between two Percona XtraDB Clusters, including scenarios when one of the clusters is outside of the Kubernetes environment. The feature is intended for the following use cases:
 
   - provide migrations of your Percona XtraDB Cluster to Kubernetes or vice versa,
   - migrate regular MySQL database to Percona XtraDB Cluster under the Operator control, or carry on backward migration,
@@ -24,14 +24,14 @@
 
 ## New Features
 
-- [K8SPXC-657](https://jira.percona.com/browse/K8SPXC-657): Use Secrets to store custom configuration with sensitive data for [Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/options.html#use-a-secret-object), [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html#use-a-secret-object), and [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html#use-a-secret-object) Pods
-- [K8SPXC-308](https://jira.percona.com/browse/K8SPXC-308): Implement Percona XtraDB Cluster [asynchronous replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.html) within the Operator
-- [K8SPXC-688](https://jira.percona.com/browse/K8SPXC-688): Define [environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.html) in the Custom Resource to provide containers with additional customizations
+- [K8SPXC-657](https://jira.percona.com/browse/K8SPXC-657): Use Secrets to store custom configuration with sensitive data for [Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/options.md#use-a-secret-object), [HAProxy](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md#use-a-secret-object), and [ProxySQL](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md#use-a-secret-object) Pods
+- [K8SPXC-308](https://jira.percona.com/browse/K8SPXC-308): Implement Percona XtraDB Cluster [asynchronous replication](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/replication.md) within the Operator
+- [K8SPXC-688](https://jira.percona.com/browse/K8SPXC-688): Define [environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/containers-conf.md) in the Custom Resource to provide containers with additional customizations
 
 ## Improvements
 
 - [K8SPXC-673](https://jira.percona.com/browse/K8SPXC-673): HAProxy Pods now come with Percona Monitoring and Management integration and support
-- [K8SPXC-791](https://jira.percona.com/browse/K8SPXC-791): Allow [stopping the restart-on-fail loop](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-images.html) for Percona XtraDB Cluster and Log Collector Pods without special debug images
+- [K8SPXC-791](https://jira.percona.com/browse/K8SPXC-791): Allow [stopping the restart-on-fail loop](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-images.md) for Percona XtraDB Cluster and Log Collector Pods without special debug images
 - [K8SPXC-764](https://jira.percona.com/browse/K8SPXC-764): Unblock backups even if just a single instance is available by setting the `allowUnsafeConfigurations` flag to true
 - [K8SPXC-765](https://jira.percona.com/browse/K8SPXC-765): Automatically delete custom configuration ConfigMaps if the variable in Custom Resource was unset (Thanks to Oleksandr Levchenkov for contributing)
 - [K8SPXC-734](https://jira.percona.com/browse/K8SPXC-734): Simplify manual recovery by automatically getting Percona XtraDB Cluster namespace in the pxc container entrypoint script (Thanks to Michael Lin for contributing)
@@ -52,7 +52,7 @@
 ## Bugs Fixed
 
 - [K8SPXC-757](https://jira.percona.com/browse/K8SPXC-757): Fixed a bug where manual crash recovery interfered with auto recovery functionality even with the `auto_recovery` flag set to false
-- [K8SPXC-706](https://jira.percona.com/browse/K8SPXC-706): TLS certificates [renewal by a cert-manager was failing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.html) (Thanks to Jeff Andrews for reporting this issue)
+- [K8SPXC-706](https://jira.percona.com/browse/K8SPXC-706): TLS certificates [renewal by a cert-manager was failing](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.md) (Thanks to Jeff Andrews for reporting this issue)
 - [K8SPXC-785](https://jira.percona.com/browse/K8SPXC-785): Fixed a bug where backup to S3 was producing false-positive error messages even if backup was successful
 - [K8SPXC-642](https://jira.percona.com/browse/K8SPXC-642): Fixed a bug where PodDisruptionBudget was blocking the upgrade of HAProxy (Thanks to Davi S Evangelista for reporting this issue)
 - [K8SPXC-585](https://jira.percona.com/browse/K8SPXC-585): Fixed a bug where the Operator got stuck if the wrong user credentials were set in the Secret object (Thanks to Sergiy Prykhodko for reporting this issue)

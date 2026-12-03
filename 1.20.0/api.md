@@ -8,7 +8,7 @@ Percona Operator for MySQL based on Percona XtraDB Cluster provides an [aggregat
 
 1. Create the namespace name you will use, if not exist:
 
-   ```
+   ```yaml
    $ kubectl create namespace my-namespace-name
    ```
 
@@ -20,7 +20,7 @@ Percona Operator for MySQL based on Percona XtraDB Cluster provides an [aggregat
 
 1. Prepare
 
-   ```
+   ```yaml
    # set correct API address
    KUBE_CLUSTER=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
    API_SERVER=$(kubectl config view -o jsonpath="{.clusters[?(@.name==\"$KUBE_CLUSTER\")].cluster.server}" | sed -e 's#https://##')
@@ -34,31 +34,31 @@ Percona Operator for MySQL based on Percona XtraDB Cluster provides an [aggregat
 
 **Description:**
 
-```
+```bash
 The command to create a new Percona XtraDB Cluster with all its resources
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl apply -f percona-xtradb-cluster-operator/deploy/cr.yaml
 ```
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v{{ apiversion }}/namespaces/default/perconaxtradbclusters
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v{{ apiversion }}/namespaces/default/perconaxtradbclusters" \
             -H "Content-Type: application/json" \
             -H "Accept: application/json" \
@@ -70,7 +70,7 @@ curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v{{ apiversion }}/na
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1-5-0",
    "kind":"PerconaXtraDBCluster",
@@ -232,7 +232,7 @@ Example
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1-5-0",
    "kind":"PerconaXtraDBCluster",
@@ -611,31 +611,31 @@ Example
 
 **Description:**
 
-```
+```bash
 Lists all Percona XtraDB Clusters that exist in your kubernetes cluster
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl get pxc
 ```
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters?limit=500
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XGET "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters?limit=500" \
             -H "Accept: application/json;as=Table;v=v1;g=meta.k8s.io,application/json;as=Table;v=v1beta1;g=meta.k8s.io,application/json" \
             -H "Authorization: Bearer $KUBE_TOKEN"
@@ -643,7 +643,7 @@ curl -k -v -XGET "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default
 
 **Request Body:**
 
-```
+```bash
 None
 ```
 
@@ -651,7 +651,7 @@ None
 
 Example
 
-```
+```json
 {
    "kind":"Table",
    "apiVersion":"meta.k8s.io/v1",
@@ -1135,31 +1135,31 @@ Example
 
 **Description:**
 
-```
+```bash
 Gets all information about the specified Percona XtraDB Cluster
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl get pxc/cluster1 -o json
 ```
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XGET "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1" \
             -H "Accept: application/json" \
             -H "Authorization: Bearer $KUBE_TOKEN"
@@ -1167,7 +1167,7 @@ curl -k -v -XGET "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default
 
 **Request Body:**
 
-```
+```bash
 None
 ```
 
@@ -1175,7 +1175,7 @@ None
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBCluster",
@@ -1857,14 +1857,14 @@ Example
 
 **Description:**
 
-```
+```bash
 Increase or decrease the size of the Percona XtraDB Cluster nodes to fit the
 current high availability needs
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl patch pxc cluster1 --type=merge --patch '{
 "spec": {"pxc":{ "size": "5" }
 }}'
@@ -1872,19 +1872,19 @@ kubectl patch pxc cluster1 --type=merge --patch '{
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XPATCH "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1" \
             -H "Authorization: Bearer $KUBE_TOKEN" \
             -H "Content-Type: application/merge-patch+json"
@@ -1898,7 +1898,7 @@ curl -k -v -XPATCH "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/defau
 
 Example
 
-```
+```json
 {
 "spec": {"pxc":{ "size": "5" }
 }}
@@ -1916,7 +1916,7 @@ Example
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBCluster",
@@ -2506,13 +2506,13 @@ Example
 
 **Description:**
 
-```
+```bash
 Change the image of Percona XtraDB Cluster containers inside the cluster
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl patch pxc cluster1 --type=merge --patch '{
 "spec": {"pxc":{ "image": "percona/percona-xtradb-cluster:5.7.30-31.43" }
 }}'
@@ -2520,19 +2520,19 @@ kubectl patch pxc cluster1 --type=merge --patch '{
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XPATCH "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusters/cluster1" \
             -H "Authorization: Bearer $KUBE_TOKEN" \
             -H "Accept: application/json" \
@@ -2546,7 +2546,7 @@ curl -k -v -XPATCH "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/defau
 
 Example
 
-```
+```json
 {
 "spec": {"pxc":{ "image": "percona/percona-xtradb-cluster:5.7.30-31.43" }
 }}
@@ -2564,7 +2564,7 @@ Example
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBCluster",
@@ -3164,39 +3164,39 @@ Example
 
 **Description:**
 
-```
+```bash
 Create a custom config map containing the contents of the file my.cnf to be
 passed on to the Percona XtraDB Cluster containers when they are created
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl create configmap cluster1-pxc3 --from-file=my.cnf
 ```
 
 **my.cnf (Contains mysql configuration):**
 
-```
+```text
 [mysqld]
 max_connections=250
 ```
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/api/v1/namespaces/default/configmaps
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XPOST "https://$API_SERVER/api/v1/namespaces/default/configmaps" \
             -H "Accept: application/json" \
             -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -3208,7 +3208,7 @@ curl -k -v -XPOST "https://$API_SERVER/api/v1/namespaces/default/configmaps" \
 
 Example
 
-```
+```json
 {
    "apiVersion":"v1",
    "data":{
@@ -3232,7 +3232,7 @@ Example
 
 Example
 
-```
+```json
 {
    "kind":"ConfigMap",
    "apiVersion":"v1",
@@ -3273,32 +3273,32 @@ Example
 
 **Description:**
 
-```
+```bash
 Takes a backup of the Percona XtraDB Cluster containers data to be able to
 recover from disasters or make a roll-back later
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl apply -f percona-xtradb-cluster-operator/deploy/backup/backup.yaml
 ```
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterbackups
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterbackups" \
             -H "Accept: application/json" \
             -H "Content-Type: application/json" \
@@ -3309,7 +3309,7 @@ curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/defaul
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBClusterBackup",
@@ -3331,7 +3331,7 @@ Example
 
 1. **spec**:
 
-> ```
+> ```text
 > 1. pxcCluster(String, min-length:1) : `name of Percona XtraDB Cluster`
 >
 > 2. storageName(String, min-length:1) : `name of storage claim to use`
@@ -3341,7 +3341,7 @@ Example
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBClusterBackup",
@@ -3387,32 +3387,32 @@ Example
 
 **Description:**
 
-```
+```bash
 Restores Percona XtraDB Cluster data to an earlier version to recover from a
 problem or to make a roll-back
 ```
 
 **Kubectl Command:**
 
-```
+```bash
 kubectl apply -f percona-xtradb-cluster-operator/deploy/backup/restore.yaml
 ```
 
 **URL:**
 
-```
+```bash
 https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterrestores
 ```
 
 **Authentication:**
 
-```
+```bash
 Authorization: Bearer $KUBE_TOKEN
 ```
 
 **cURL Request:**
 
-```
+```bash
 curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/default/perconaxtradbclusterrestores" \
             -H "Accept: application/json" \
             -H "Content-Type: application/json" \
@@ -3424,7 +3424,7 @@ curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/defaul
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBClusterRestore",
@@ -3446,7 +3446,7 @@ Example
 
 1. **spec**:
 
-> ```
+> ```text
 > 1. pxcCluster(String, min-length:1) : `name of Percona XtraDB Cluster`
 >
 > 2. backupName(String, min-length:1) : `name of backup to restore from`
@@ -3456,7 +3456,7 @@ Example
 
 Example
 
-```
+```json
 {
    "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBClusterRestore",

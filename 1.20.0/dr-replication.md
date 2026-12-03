@@ -6,11 +6,11 @@ The sites must have the same copy of data. To do so, configure the replication b
 
 ## Prepare the primary site
 
-Your replica site needs to connect to your primary site to replicate data from it. For this, each database Pod on the primary site must have an external IP addresses to be reached directly. This is done by exposing the database cluster Pods using the LoadBalancer service type. Read more about [exposing a cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.html#service-per-pod).
+Your replica site needs to connect to your primary site to replicate data from it. For this, each database Pod on the primary site must have an external IP addresses to be reached directly. This is done by exposing the database cluster Pods using the LoadBalancer service type. Read more about [exposing a cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/expose.md#service-per-pod).
 
 1. Since the primary site is already running, we will patch its configuration with the following command. Replace the `<namespace>` placeholder with your namespace:
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 -n <namespace> --type=merge --patch '{
      "spec": {
      "pxc": {
@@ -28,7 +28,7 @@ Your replica site needs to connect to your primary site to replicate data from i
 
    Run the following command to add this configuration:
 
-   ```
+   ```json
    $ kubectl patch pxc cluster1 -n <namespace> --type=merge --patch '{
      "spec": {
        "pxc": {
@@ -44,13 +44,13 @@ Your replica site needs to connect to your primary site to replicate data from i
 
 1. Check that the Pods are exposed by listing the services:
 
-   ```
+   ```bash
      kubectl get services -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME                              TYPE           CLUSTER-IP       EXTERNAL-IP      PORT(S)
    cluster1-pxc-0                    LoadBalancer   34.118.227.242   104.197.82.173   3306:32522/TCP                          7m5s
    cluster1-pxc-1                    LoadBalancer   34.118.236.108   34.44.97.95      3306:32361/TCP                          7m5s
@@ -69,7 +69,7 @@ Configure the replication channel on the replica site. Specify the following Cus
 
 Run the following command to apply a patch to the replica site’s configuration with the required information. Don’t forget to replace the `<placeholders>` with your values:
 
-```
+```bash
 kubectl patch pxc cluster1 -n <namespace> --type=merge --patch '{
 "spec": {
   "pxc": {
@@ -92,47 +92,47 @@ kubectl patch pxc cluster1 -n <namespace> --type=merge --patch '{
 
 To verify that the replication is working, do the following:
 
-1. [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.html) on the primary site.
+1. [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md) on the primary site.
 
 1. Create a database and a table.
 
-   ```
+   ```text
    mysql> CREATE DATABASE demo;
    ```
 
    Expected output
 
-   ```
+   ```text
    Query OK, 1 row affected (0.02 sec)
    ```
 
-   ```
+   ```text
    mysql> CREATE TABLE demo.users(user_id INT PRIMARY KEY, user_name VARCHAR(30));
    ```
 
    Expected output
 
-   ```
+   ```text
    Query OK, 0 rows affected (0.03 sec)
    ```
 
 1. Insert some data into the database:
 
-   ```
+   ```text
    mysql> INSERT INTO demo.users VALUES (1, 'percona');
    ```
 
-1. [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.html) on the replica site.
+1. [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md) on the replica site.
 
 1. Retrieve the data from the database:
 
-   ```
+   ```text
    mysql> SELECT * FROM demo.users;
    ```
 
    Expected output
 
-   ```
+   ```text
    +---------+-----------+
    | user_id | user_name |
    +---------+-----------+

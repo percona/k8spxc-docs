@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/constraints.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/constraints.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/constraints.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6821,7 +6821,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The <code>nodeSelector</code> field lets you specify a list of key-value labels that a node must have in order for a Pod to be scheduled on it. For example, to ensure Pods land on nodes with SSD storage or in specific availability zones.</p>
 <p>If a node doesn’t have all the labels you specify in <code>nodeSelector</code>, your Pod won’t run on that node. In other words, <code>nodeSelector</code> acts like a filter so that only nodes with the right labels are eligible to host your Pod.</p>
 <p>The following example binds the Pod to any node having a <code>disktype: ssd</code> label:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">nodeSelector</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">nodeSelector</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">disktype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssd</span>
 </code></pre></div>
 <h2 id="affinity-and-anti-affinity">Affinity and Anti-affinity<a data-markdown-ignore class="headerlink" href="#affinity-and-anti-affinity" title="Permanent link">¶</a></h2>
@@ -6846,12 +6846,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </ul>
 <p><strong>Example</strong></p>
 <p>This configuration ensures that Percona XtraDB Cluster Pods are not placed on the same node:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">affinity</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">affinity</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">antiAffinityTopologyKey</span><span class="p">:</span><span class="w"> </span><span class="s">"kubernetes.io/hostname"</span>
 </code></pre></div>
 <h3 id="advanced-anti-affinity-via-kubernetes-constraints">Advanced anti-affinity via Kubernetes constraints<a data-markdown-ignore class="headerlink" href="#advanced-anti-affinity-via-kubernetes-constraints" title="Permanent link">¶</a></h3>
 <p>For complex scheduling requirements, use the <code>advanced</code> option. This disables the <code>antiAffinityTopologyKey</code> effect and allows the use of standard Kubernetes affinity constraints:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">affinity</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">affinity</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">advanced</span><span class="p">:</span>
 <span class="w">     </span><span class="nt">podAffinity</span><span class="p">:</span>
 <span class="w">       </span><span class="nt">requiredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
@@ -6910,7 +6910,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><code>NoExecute</code> - Pods are evicted from the node (with optional <code>tolerationSeconds</code>)</li>
 </ul>
 <p>This is the example configuration of a toleration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">tolerations</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">tolerations</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="s">"node.alpha.kubernetes.io/unreachable"</span>
 <span class="w">  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="s">"Exists"</span>
 <span class="w">  </span><span class="nt">effect</span><span class="p">:</span><span class="w"> </span><span class="s">"NoExecute"</span>
@@ -6935,14 +6935,14 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>Create PriorityClasses in your Kubernetes cluster</li>
 <li>Specify <code>PriorityClassName</code> in the <a href="https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/cr.yaml">deploy/cr.yaml <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> file:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="nt">priorityClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high-priority</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">priorityClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high-priority</span>
 </code></pre></div>
 <p>See <a href="https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption">Kubernetes Pod Priority documentation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for more information on how to define and use priority classes in your cluster.</p>
 <h2 id="pod-disruption-budgets">Pod Disruption Budgets<a data-markdown-ignore class="headerlink" href="#pod-disruption-budgets" title="Permanent link">¶</a></h2>
 <p>A Pod Disruption Budget (PDB) in Kubernetes helps keep your applications available during voluntary disruptions, such as deleting a deployment or draining a node for maintenance by a cluster administrator. A Pod Disruption Budget sets a limit on how many Pods can be unavailable at the same time due to these voluntary actions. </p>
 <p>You can configure Pod disruption budget for Percona XtraDB Cluster, ProxySQL and HAProxy Pods using the <code>podDisruptionBudget</code> option in the Custom Resource.</p>
 <p>This is the example configuration for Percona XtraDB Cluster Pods:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">pxc</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">podDisruptionBudget</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">maxUnavailable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">      </span><span class="nt">minAvailable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>

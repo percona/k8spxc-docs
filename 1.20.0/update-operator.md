@@ -12,7 +12,7 @@ The database cluster upgrade process is similar for all installation methods, in
 
 1. Plan your Kubernetes cluster or Operator upgrades with version compatibility in mind.
 
-   The Operator is supported and tested on specific Kubernetes versions. Always refer to the Operator’s [release notes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/index.html) to verify the supported Kubernetes platforms.
+   The Operator is supported and tested on specific Kubernetes versions. Always refer to the Operator’s [release notes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/index.md) to verify the supported Kubernetes platforms.
 
    Note that while the Operator might run on unsupported or untested Kubernetes versions, this is not recommended. Doing so can cause various issues, and in some cases, the Operator may fail if deprecated API versions have been removed.
 
@@ -36,31 +36,31 @@ The database cluster upgrade process is similar for all installation methods, in
 
    Patch versions don’t influence the upgrade, so you can safely move from `1.15.1` to `1.16.1`.
 
-   Check the [Release notes index](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/index.html) for the list of the Operator versions.
+   Check the [Release notes index](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/index.md) for the list of the Operator versions.
 
 1. CRD supports the **last 3 minor versions of the Operator**. This means it is compatible with the newest Operator version and the two older minor versions. If the Operator is older than the CRD *by no more than two versions*, you should be able to continue using the old Operator version. But updating the CRD *and* Operator is the **recommended path**.
 
 1. Starting with version 1.12.0, the Operator no longer has a separate API version for each release in CRD. Instead, the CRD has the API version `v1`. Therefore, if you installed the CRD when the Operator version was **older than 1.12.0**, you must update the API version in the CRD manually to run the upgrade. To check your CRD version, use the following command:
 
-   ```
+   ```bash
    kubectl get crd perconaxtradbclusters.pxc.percona.com -o yaml | yq .status.storedVersions
    ```
 
    Sample output
 
-   ```
+   ```text
    - v1-11-0
    - v1
    ```
 
    If the CRD version is other than `v1` or has multiple entries, run the manual update.
 
-1. The Operator versions 1.14.0 and 1.15.0 **should be excluded** from the incremental upgrades sequence in favor of [1.14.1](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.1.html) and [1.15.1](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.1.html) releases.
+1. The Operator versions 1.14.0 and 1.15.0 **should be excluded** from the incremental upgrades sequence in favor of [1.14.1](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.1.md) and [1.15.1](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.1.md) releases.
 
    - The upgrade path from the version 1.14.1 should be 1.14.1 -> 1.15.1.
    - Direct upgrades from 1.13.0 to 1.14.1 and from 1.14.0 to 1.15.1 are supported.
 
-1. To upgrade multiple [single-namespace Operator deployments](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html#namespace-scope) in one Kubernetes cluster, where each Operator controls a database cluster in its own namespace, do the following:
+1. To upgrade multiple [single-namespace Operator deployments](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md#namespace-scope) in one Kubernetes cluster, where each Operator controls a database cluster in its own namespace, do the following:
 
    - upgrade the CRD (not 3 minor versions far from the oldest Operator installation in the Kubernetes cluster) first
    - upgrade the Operators in each namespace incrementally to the latest minor version (e.g. from 1.15.1 to 1.16.1, then to 1.17.0)
@@ -75,7 +75,7 @@ The upgrade includes the following steps.
 
    **Manually**
 
-   ```
+   ```bash
    kubectl proxy &  \
    curl \
           --header "Content-Type: application/json-patch+json" \
@@ -86,7 +86,7 @@ The upgrade includes the following steps.
 
    Expected output
 
-   ```
+   ```text
    {
     {...},
      "status": {
@@ -99,26 +99,26 @@ The upgrade includes the following steps.
 
    **Via kubectl patch**
 
-   ```
+   ```bash
    kubectl patch customresourcedefinitions perconaxtradbclusters.pxc.percona.com --subresource='status' --type='merge' -p '{"status":{"storedVersions":["v1"]}}'
    ```
 
    Expected output
 
-   ```
+   ```text
    customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com patched
    ```
 
 1. Update the Custom Resource Definition for the Operator and the Role-based access control. Take the latest versions from the official repository on GitHub with the following commands:
 
-   ```
+   ```bash
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/crd.yaml
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/rbac.yaml
    ```
 
-1. Next, update the Percona Server for MySQL Operator Deployment in Kubernetes by changing the container image of the Operator Pod to the latest version. Find the image name for the current Operator release [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html). Then [apply a patch](https://kubernetes.io/docs/tasks/run-application/update-api-object-kubectl-patch/) to the Operator Deployment and specify the image name and version. Use the following command to update the Operator to the `1.20.0` version:
+1. Next, update the Percona Server for MySQL Operator Deployment in Kubernetes by changing the container image of the Operator Pod to the latest version. Find the image name for the current Operator release [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md). Then [apply a patch](https://kubernetes.io/docs/tasks/run-application/update-api-object-kubectl-patch/) to the Operator Deployment and specify the image name and version. Use the following command to update the Operator to the `1.20.0` version:
 
-   ```
+   ```bash
    kubectl patch deployment percona-xtradb-cluster-operator \
      -p'{"spec":{"template":{"spec":{"containers":[{"name":"percona-xtradb-cluster-operator","image":"percona/percona-xtradb-cluster-operator:1.20.0"}]}}}}'
    ```
@@ -133,7 +133,7 @@ The upgrade includes the following steps.
 
 1. Update the Custom Resource, the database, backup, proxy and PMM Client image names with a newer version tag. This step ensures all new features and improvements of the latest release work well within your environment.
 
-   Find the image names [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.html).
+   Find the image names [in the list of certified images](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/images.md).
 
    Check your custom HAProxy configuration **before** the upgrade to be compatible with the one available with the Operator version you’re upgrading to. Find the `haproxy-global.cfg` for the Operator version 1.20.0 [here](https://github.com/percona/percona-docker/blob/pxc-operator-1.20.0/haproxy/dockerdir/etc/haproxy/haproxy-global.cfg) . Adjust your configuration, if needed.
 
@@ -149,7 +149,7 @@ The upgrade includes the following steps.
 
    **For Percona XtraDB Cluster 8.4**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -164,7 +164,7 @@ The upgrade includes the following steps.
 
    **For Percona XtraDB Cluster 8.0**
 
-   ```
+   ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
           "crVersion":"1.20.0",
@@ -179,7 +179,7 @@ The upgrade includes the following steps.
 
    **For Percona XtraDB Cluster 5.7**
 
-   ````
+   ````text
    ```bash
    kubectl patch pxc cluster1 --type=merge --patch '{
       "spec": {
@@ -193,43 +193,59 @@ The upgrade includes the following steps.
       }}'
    ````
 
-   ```
+   ````
 
    **Without PMM Client**
 
    **For Percona XtraDB Cluster 8.4**
 
-   ```
-
-   kubectl patch pxc cluster1 --type=merge --patch '{ "spec": { "crVersion":"1.20.0", "pxc":{ "image": "percona/percona-xtradb-cluster:8.4.8-8.1" }, "proxysql": { "image": "percona/proxysql2:2.7.3-1.3" }, "haproxy": { "image": "percona/haproxy:2.8.18-1" }, "backup": { "image": "percona/percona-xtrabackup:8.4.0-5.1" }, "logcollector": { "image": "percona/fluentbit:5.0.6" } }}'
-
-   ```
+   ```bash
+   kubectl patch pxc cluster1 --type=merge --patch '{
+      "spec": {
+          "crVersion":"1.20.0",
+          "pxc":{ "image": "percona/percona-xtradb-cluster:8.4.8-8.1" },
+          "proxysql": { "image": "percona/proxysql2:2.7.3-1.3" },
+          "haproxy":  { "image": "percona/haproxy:2.8.18-1" },
+          "backup":   { "image": "percona/percona-xtrabackup:8.4.0-5.1" },
+          "logcollector": { "image": "percona/fluentbit:5.0.6" }
+      }}'
+   ````
 
    **For Percona XtraDB Cluster 8.0**
 
-   ```
-
-   kubectl patch pxc cluster1 --type=merge --patch '{ "spec": { "crVersion":"1.20.0", "pxc":{ "image": "percona/percona-xtradb-cluster:8.0.45-36.1" }, "proxysql": { "image": "percona/proxysql2:2.7.3-1.3" }, "haproxy": { "image": "percona/haproxy:2.8.18-1" }, "backup": { "image": "percona/percona-xtrabackup:8.0.35-35.1" }, "logcollector": { "image": "percona/fluentbit:5.0.6" } }}'
-
+   ```bash
+   kubectl patch pxc cluster1 --type=merge --patch '{
+      "spec": {
+          "crVersion":"1.20.0",
+          "pxc":{ "image": "percona/percona-xtradb-cluster:8.0.45-36.1" },
+          "proxysql": { "image": "percona/proxysql2:2.7.3-1.3" },
+          "haproxy":  { "image": "percona/haproxy:2.8.18-1" },
+          "backup":   { "image": "percona/percona-xtrabackup:8.0.35-35.1" },
+          "logcollector": { "image": "percona/fluentbit:5.0.6" }
+      }}'
    ```
 
    **For Percona XtraDB Cluster 5.7**
 
-   ```
-
-   kubectl patch pxc cluster1 --type=merge --patch '{ "spec": { "crVersion":"1.20.0", "pxc":{ "image": "percona/percona-xtradb-cluster:5.7.44-31.65" }, "proxysql": { "image": "percona/proxysql2:2.7.3-1.3" }, "haproxy": { "image": "percona/haproxy:2.8.18-1" }, "backup": { "image": "percona/percona-xtrabackup:2.4.29" }, "logcollector": { "image": "percona/fluentbit:5.0.6" } }}'
-
-   ```
-
+   ```bash
+   kubectl patch pxc cluster1 --type=merge --patch '{
+      "spec": {
+          "crVersion":"1.20.0",
+          "pxc":{ "image": "percona/percona-xtradb-cluster:5.7.44-31.65" },
+          "proxysql": { "image": "percona/proxysql2:2.7.3-1.3" },
+          "haproxy":  { "image": "percona/haproxy:2.8.18-1" },
+          "backup":   { "image": "percona/percona-xtrabackup:2.4.29" },
+          "logcollector": { "image": "percona/fluentbit:5.0.6" }
+      }}'
    ```
 
 ## Upgrade via Helm
 
-If you have [installed the Operator using Helm](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.html), you can upgrade the Operator with the `helm upgrade` command.
+If you have [installed the Operator using Helm](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.md), you can upgrade the Operator with the `helm upgrade` command.
 
 1. Update the [Custom Resource Definition](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) for the Operator, taking it from the official repository on Github, and do the same for the Role-based access control:
 
-   ```
+   ```bash
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/crd.yaml
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/rbac.yaml
    ```
@@ -240,7 +256,7 @@ If you have [installed the Operator using Helm](https://docs.percona.com/percona
 
    If you installed the Operator with default parameters, the upgrade can be done as follows:
 
-   ```
+   ```bash
    helm upgrade my-op percona/pxc-operator --version 1.20.0
    ```
 
@@ -250,7 +266,7 @@ If you have [installed the Operator using Helm](https://docs.percona.com/percona
 
    You can get the list of the used options in YAML format with the `helm get values my-op -a > my-values.yaml` command. Then pass this file directly to the upgrade command as follows:
 
-   ```
+   ```bash
    helm upgrade my-op percona/pxc-operator --version 1.20.0 -f my-values.yaml
    ```
 
@@ -258,7 +274,10 @@ If you have [installed the Operator using Helm](https://docs.percona.com/percona
 
 ## Upgrade via Operator Lifecycle Manager (OLM)
 
-If you have [installed the Operator on the OpenShift platform using OLM](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/openshift.html#install-via-the-operator-lifecycle-manager-olm), you can upgrade the Operator within it.
+If you have [installed the Operator on the OpenShift platform using OLM](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/openshift.md#install-via-the-operator-lifecycle-manager-olm), you can upgrade the Operator within it.
 
 1. List installed Operators for your Namespace to see if there are upgradable items.
+
+   *Image: image*
+
 1. Click the “Upgrade available” link to see upgrade details, then click “Preview InstallPlan” button, and finally “Approve” to upgrade the Operator.

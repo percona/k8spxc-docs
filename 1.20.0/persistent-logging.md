@@ -12,7 +12,7 @@ Logs are stored for 7 days and then rotated.
 
 To view collected logs, use the following command:
 
-```
+```bash
 kubectl logs cluster1-pxc-0 -c logs -n <namespace>
 ```
 

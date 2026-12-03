@@ -11,8 +11,8 @@ To check available configuration options, see the following manifests:
 
 Also check the following documentation sections:
 
-- [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.html)
-- [Custom Resource Options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html) reference.
+- [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md)
+- [Custom Resource Options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md) reference.
 
 Tip
 
@@ -26,19 +26,19 @@ To customize the configuration, do the following:
 
 1. Clone the repository with all manifests and source code by executing the following command:
 
-   ```
+   ```bash
    git clone -b v1.20.0 https://github.com/percona/percona-xtradb-cluster-operator
    ```
 
 1. To customize the Operator Deployment, edit the required environment variables and apply the modified `deploy/bundle.yaml` file as follows:
 
-   ```
+   ```bash
    kubectl apply --server-side -f deploy/bundle.yaml -n <namespace>
    ```
 
 1. To customize Percona XtraDB Cluster, edit the required options in the `deploy/cr.yaml` file and apply it as follows:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -52,13 +52,13 @@ You can provide custom parameters to Helm using either the `--set` flag or a `va
 
 To pass a custom parameter to Helm, use the `--set key=value` flag with the `helm install` command as follows:
 
-```
+```bash
 helm install <release-name> <chart> --set key=value
 ```
 
 For example, to install Percona XtraDB Cluster in the `pxc` namespace with 20 Gi storage, run:
 
-```
+```bash
 helm install my-db percona/pxc-db --version 1.20.0 --namespace pxc \
 --set pxc.volumeSpec.persistentVolumeClaim.resources.requests.storage=20Gi \
 --set backup.enabled=false
@@ -68,7 +68,7 @@ helm install my-db percona/pxc-db --version 1.20.0 --namespace pxc \
 
 Create a `values.yaml` file with your custom parameters and pass it to `helm install` with the `-f` or `--values` flag:
 
-```
+```bash
 helm install my-db percona/pxc-db --version 1.20.0 --namespace <namespace> -f values.yaml
 ```
 
@@ -76,7 +76,7 @@ Example `values.yaml`:
 
 values.yaml
 
-```
+```yaml
 pxc:
   size: 3
   volumeSpec:
@@ -99,14 +99,14 @@ You can override the default naming with the `nameOverride` or `fullnameOverride
 
 *Using `nameOverride`* — replaces the chart name but keeps the release name:
 
-```
+```bash
 helm install my-op percona/pxc-operator --namespace my-namespace \
   --set nameOverride=pxc-operator
 ```
 
 Deployment name: `my-op-pxc-operator`.
 
-```
+```bash
 helm install cluster1 percona/pxc-db -n my-namespace \
   --set nameOverride=pxc
 ```
@@ -115,14 +115,14 @@ Cluster name: `cluster1-pxc`.
 
 *Using `fullnameOverride`* — replaces the full resource name:
 
-```
+```bash
 helm install my-op percona/pxc-operator --namespace my-namespace \
   --set fullnameOverride=percona-xtradb-cluster-operator
 ```
 
 Deployment name: `percona-xtradb-cluster-operator`.
 
-```
+```bash
 helm install cluster1 percona/pxc-db -n my-namespace \
   --set fullnameOverride=my-pxc-db
 ```
@@ -137,9 +137,9 @@ Use names that satisfy [Kubernetes naming rules](https://kubernetes.io/docs/conc
 
 The following table lists commonly used values for the Operator and database charts. For the full list of options, see the chart values files.
 
-| Value                | Charts                                                                                                                                                                                                 | Description                                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nameOverride`       | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml), [pxc-db](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-db/values.yaml) | Replaces the chart name in generated resource names                                                                                           |
-| `fullnameOverride`   | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml), [pxc-db](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-db/values.yaml) | Replaces the entire generated resource name                                                                                                   |
-| `watchAllNamespaces` | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml)                                                                                               | Deploy the Operator in cluster-wide mode to watch all namespaces                                                                              |
-| `disableTelemetry`   | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml)                                                                                               | Disable telemetry collection. See [Telemetry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/telemetry.html) for details |
+| Value                | Charts                                                                                                                                                                                                 | Description                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nameOverride`       | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml), [pxc-db](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-db/values.yaml) | Replaces the chart name in generated resource names                                                                                         |
+| `fullnameOverride`   | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml), [pxc-db](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-db/values.yaml) | Replaces the entire generated resource name                                                                                                 |
+| `watchAllNamespaces` | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml)                                                                                               | Deploy the Operator in cluster-wide mode to watch all namespaces                                                                            |
+| `disableTelemetry`   | [pxc-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/pxc-operator/values.yaml)                                                                                               | Disable telemetry collection. See [Telemetry](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/telemetry.md) for details |

@@ -2,7 +2,7 @@
 
 # Backup methods
 
-The Operator supports two backup methods. See [Backup and restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.html) for how backups fit into the bigger picture — storage, scheduling, and restore paths.
+The Operator supports two backup methods. See [Backup and restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups.md) for how backups fit into the bigger picture — storage, scheduling, and restore paths.
 
 ## SST method (default)
 
@@ -17,7 +17,7 @@ When you create a Backup object:
 
 The backup is resource-consuming and can affect performance. The Operator chooses a secondary Pod as the donor when the cluster has more than one Pod. A one-Pod cluster uses that same Pod.
 
-After the backup is stored in the [backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html), the Operator marks the backup Pod Completed, deletes it, and updates the Backup object status.
+After the backup is stored in the [backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md), the Operator marks the backup Pod Completed, deletes it, and updates the Backup object status.
 
 ## XtraBackup sidecar method (tech preview)
 
@@ -42,7 +42,7 @@ As with the SST method, the Operator uses one of the secondary Percona XtraDB Cl
 - Only cloud storage backups are available (S3-compatible storage, including Google Cloud Storage, or Azure Blob Storage)
 - IAM profiles are not yet supported. The support for IAM profiles is planned to be added in future releases.
 
-To enable this method, set `PXCO_FEATURE_GATES=XtrabackupSidecar=true` in the Operator Deployment. See [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.html#pxco_feature_gates) for detailed instructions.
+To enable this method, set `PXCO_FEATURE_GATES=XtrabackupSidecar=true` in the Operator Deployment. See [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/env-vars-operator.md#pxco_feature_gates) for detailed instructions.
 
 Important
 
@@ -50,4 +50,4 @@ Enabling the `PXCO_FEATURE_GATES=XtrabackupSidecar=true` affects all clusters ma
 
 ## Next step
 
-[Configure a backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.html)
+[Configure a backup storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage.md)

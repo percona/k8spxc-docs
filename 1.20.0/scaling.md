@@ -2,7 +2,7 @@
 
 # Horizontal and vertical scaling
 
-This page covers scaling compute resources, Percona XtraDB Cluster (PXC) node count, and proxy Pod count. For scaling storage, see [Resize storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.html). For an overview of all available ways to scale, see [About scaling and storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.html).
+This page covers scaling compute resources, Percona XtraDB Cluster (PXC) node count, and proxy Pod count. For scaling storage, see [Resize storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-storage-resize.md). For an overview of all available ways to scale, see [About scaling and storage](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/scaling-about.md).
 
 ## Scale compute resources
 
@@ -10,7 +10,7 @@ The Operator deploys and manages multiple components, such as Percona XtraDB Clu
 
 To add more resources to your PXC nodes, edit the following section in the Custom Resource:
 
-```
+```yaml
 spec:
   pxc:
     resources:
@@ -22,11 +22,11 @@ spec:
         cpu: 2
 ```
 
-See the [Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html) reference for the equivalent fields on other components.
+See the [Custom Resource options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md) reference for the equivalent fields on other components.
 
 **Verify that the change took effect:**
 
-```
+```bash
 kubectl get pxc <cluster-name> -n <namespace> -o yaml
 ```
 
@@ -41,9 +41,9 @@ If you set `requests`/`limits` too low for what the database actually needs, Pod
 
 ## Horizontal scaling
 
-The size of the cluster is controlled by the [`pxc.size`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#pxcsize) key in the Custom Resource. Changing this option and applying it adds or removes PXC nodes.
+The size of the cluster is controlled by the [`pxc.size`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#pxcsize) key in the Custom Resource. Changing this option and applying it adds or removes PXC nodes.
 
-```
+```yaml
 spec:
   pxc:
     size: 5
@@ -51,21 +51,21 @@ spec:
 
 Apply the change:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml
 ```
 
 Alternatively, scale on the fly using the `kubectl scale` command. This works because the `PerconaXtraDBCluster` Custom Resource defines a `scale` subresource tied to `pxc.size`:
 
-```
+```bash
 kubectl scale --replicas=5 pxc/<cluster-name> -n <namespace>
 ```
 
 ### Choose a safe node count
 
-By default, the Operator accepts only odd numbers for `pxc.size`. The recommended range is **3 or 5**. This restriction is by design: Galera quorum voting needs an odd count so that if the network splits, one side always has a majority. An even count can tie the vote and leave the cluster without a clear primary. See [Design overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture.html) for how quorum voting works. If you set the `pxc.size` to an even number or outside the 3–5 range via `kubectl apply` or `kubectl scale`, the change gets accepted. But the Operator refuses to reconcile the cluster:
+By default, the Operator accepts only odd numbers for `pxc.size`. The recommended range is **3 or 5**. This restriction is by design: Galera quorum voting needs an odd count so that if the network splits, one side always has a majority. An even count can tie the vote and leave the cluster without a clear primary. See [Design overview](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/architecture.md) for how quorum voting works. If you set the `pxc.size` to an even number or outside the 3–5 range via `kubectl apply` or `kubectl scale`, the change gets accepted. But the Operator refuses to reconcile the cluster:
 
-```
+```bash
 kubectl get pxc <cluster-name> -n <namespace> -o jsonpath='{.status.state}'
 # error
 kubectl get pxc <cluster-name> -n <namespace> -o jsonpath='{.status.message}'
@@ -76,11 +76,11 @@ Warning
 
 `kubectl describe pxc <cluster-name>` does **not** show this as a Kubernetes Event — the `Events:` section stays empty. Check `.status.state` and `.status.message` directly (as above), not the Events list, to see why a scaling change didn’t take effect.
 
-If you need a cluster with an even number of members or outside the 3–5 node range, set the [`unsafeFlags.pxcSize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#unsafeflagspxcsize) flag to `true`. Read the following section before you apply this unsafe configuration.
+If you need a cluster with an even number of members or outside the 3–5 node range, set the [`unsafeFlags.pxcSize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#unsafeflagspxcsize) flag to `true`. Read the following section before you apply this unsafe configuration.
 
 **Do:**
 
-- Keep `pxc.size` at 3 or 5 unless you’ve read [`unsafeFlags. pxcSize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#unsafeflagspxcsize) and accept the tradeoffs.
+- Keep `pxc.size` at 3 or 5 unless you’ve read [`unsafeFlags. pxcSize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#unsafeflagspxcsize) and accept the tradeoffs.
 - Confirm the `.status.state` returns `ready` after every size change.
 - Always change `pxc.size` in the Custom Resource, never the generated StatefulSet.
 
@@ -93,9 +93,9 @@ If you need a cluster with an even number of members or outside the 3–5 node r
 
 HAProxy and ProxySQL Pods scale independently of the PXC database nodes. You can change the number of proxy Pods only via the Custom Resource directly. There’s no `kubectl scale` shortcut for proxy size — the Custom Resource’s scale subresource only covers `pxc.size` (see [Horizontal scaling](#horizontal-scaling)).
 
-Use the [`haproxy.size`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#haproxysize) or [`proxysql.size`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#proxysqlsize) options depending on which proxy your cluster uses (check `spec.haproxy.enabled` / `spec.proxysql.enabled` — only one is active at a time).
+Use the [`haproxy.size`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#haproxysize) or [`proxysql.size`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#proxysqlsize) options depending on which proxy your cluster uses (check `spec.haproxy.enabled` / `spec.proxysql.enabled` — only one is active at a time).
 
-```
+```yaml
 spec:
   haproxy:
     size: 3
@@ -103,7 +103,7 @@ spec:
 
 Apply the change:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml
 ```
 
@@ -113,12 +113,12 @@ Check `.status.state` is `ready` and, under `.status.haproxy` (or `.status.proxy
 
 - **Choose a safe proxy count:** by default, HAProxy and ProxySQL must each have **at least 2** Pods. Setting a lower value is accepted by `kubectl apply` but the Operator refuses to reconcile it, the same way an unsafe `pxc.size` does:
 
-  ```
+  ```bash
   kubectl get pxc <cluster-name> -n <namespace> -o jsonpath='{.status.message}'
   # Error: check safe defaults: HAProxy size must be at least 2. Set spec.unsafeFlags.proxySize to true to disable this check
   ```
 
-  To go below 2, set [`unsafeFlags.proxySize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#unsafeflagsproxysize) to `true`.
+  To go below 2, set [`unsafeFlags.proxySize`](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#unsafeflagsproxysize) to `true`.
 
 - **Don’t** scale the proxy StatefulSet directly. The Operator doesn’t automatically reconcile manual changes to match the Custom Resource. This leaves the cluster out of sync with the Custom Resource until the `haproxy.size` or `proxysql.size` are changed and the Operator reconciles.
 

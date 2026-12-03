@@ -22,19 +22,19 @@ To encode a value, run this command:
 
 **On Linux**
 
-```
+```bash
 echo -n "1000" | base64 --wrap=0
 ```
 
 **On macOS**
 
-```
+```bash
 echo -n "1000" | base64
 ```
 
 To verify or decode an encoded value:
 
-```
+```bash
 echo "MTAwMA==" | base64 --decode
 1000
 ```
@@ -43,7 +43,7 @@ echo "MTAwMA==" | base64 --decode
 
 Create a Kubernetes Secret with your encoded environment variables. Here’s an example Secret manifest:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -58,7 +58,7 @@ data:
 
 Save this manifest to a file (for example, `deploy/my-env-secret.yaml`) and create the Secret:
 
-```
+```bash
 kubectl create -f deploy/my-env-secret.yaml -n <namespace>
 ```
 
@@ -66,14 +66,14 @@ kubectl create -f deploy/my-env-secret.yaml -n <namespace>
 
 1. Add the Secret name to your cluster configuration. Edit the `deploy/cr.yaml` file and add the `envVarsSecret` key to the `haproxy` section:
 
-   ```
+   ```yaml
    haproxy:
      envVarsSecret: my-env-var-secrets
    ```
 
 1. Apply the updated configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -98,13 +98,13 @@ Set the appropriate path as the value for the `LD_PRELOAD` environment variable.
 
 **On Linux**
 
-```
+```bash
 echo -n "/usr/lib64/libjemalloc.so.2" | base64 --wrap=0
 ```
 
 **On macOS**
 
-```
+```bash
 echo -n "/usr/lib64/libjemalloc.so.2" | base64
 ```
 
@@ -112,13 +112,13 @@ echo -n "/usr/lib64/libjemalloc.so.2" | base64
 
 **On Linux**
 
-```
+```bash
 echo -n "/usr/lib64/libjemalloc.so.1" | base64 --wrap=0
 ```
 
 **On macOS**
 
-```
+```bash
 echo -n "/usr/lib64/libjemalloc.so.1" | base64
 ```
 
@@ -126,7 +126,7 @@ echo -n "/usr/lib64/libjemalloc.so.1" | base64
 
 Create a Kubernetes Secret with the encoded value:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -138,7 +138,7 @@ data:
 
 Save this manifest to a file (for example, `deploy/my-new-env-var-secret.yaml`) and create the Secret:
 
-```
+```bash
 kubectl create -f deploy/my-new-env-var-secret.yaml -n <namespace>
 ```
 
@@ -146,13 +146,13 @@ kubectl create -f deploy/my-new-env-var-secret.yaml -n <namespace>
 
 1. Add the Secret to the `pxc` section in your `deploy/cr.yaml` file:
 
-   ```
+   ```yaml
    pxc:
      envVarsSecret: my-new-env-var-secrets
    ```
 
 1. Apply the updated configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```

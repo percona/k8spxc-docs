@@ -128,7 +128,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.md"></head>
   
   
     
@@ -138,7 +138,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/dr-replication.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6686,7 +6686,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Since the primary site is already running, we will patch its configuration with the following command. Replace the <code>&lt;namespace&gt;</code> placeholder with your namespace:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">  "spec": {</span>
 <span class="s1">  "pxc": {</span>
 <span class="s1">    "expose": {</span>
@@ -6703,7 +6703,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><code>pxc.replicationChannels.[].isSource</code> defines what cluster the data is replicated from. Set the value to <code>true</code>.</li>
 </ul>
 <p>Run the following command to add this configuration:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code><span class="err">$</span><span class="w"> </span><span class="err">kubec</span><span class="kc">tl</span><span class="w"> </span><span class="err">pa</span><span class="kc">t</span><span class="err">ch</span><span class="w"> </span><span class="err">pxc</span><span class="w"> </span><span class="err">clus</span><span class="kc">ter</span><span class="mi">1</span><span class="w"> </span><span class="mi">-</span><span class="kc">n</span><span class="w"> </span><span class="err">&lt;</span><span class="kc">na</span><span class="err">mespace&gt;</span><span class="w"> </span><span class="mi">--</span><span class="kc">t</span><span class="err">ype=merge</span><span class="w"> </span><span class="mi">--</span><span class="err">pa</span><span class="kc">t</span><span class="err">ch</span><span class="w"> </span><span class="err">'</span><span class="p">{</span>
+<div class="language-json highlight" data-prompt="$"><pre><span></span><code><span class="err">$</span><span class="w"> </span><span class="err">kubec</span><span class="kc">tl</span><span class="w"> </span><span class="err">pa</span><span class="kc">t</span><span class="err">ch</span><span class="w"> </span><span class="err">pxc</span><span class="w"> </span><span class="err">clus</span><span class="kc">ter</span><span class="mi">1</span><span class="w"> </span><span class="mi">-</span><span class="kc">n</span><span class="w"> </span><span class="err">&lt;</span><span class="kc">na</span><span class="err">mespace&gt;</span><span class="w"> </span><span class="mi">--</span><span class="kc">t</span><span class="err">ype=merge</span><span class="w"> </span><span class="mi">--</span><span class="err">pa</span><span class="kc">t</span><span class="err">ch</span><span class="w"> </span><span class="err">'</span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"spec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"pxc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"replicationChannels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -6718,11 +6718,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Check that the Pods are exposed by listing the services:</p>
-<div class="highlight"><pre><span></span><code><span class="w">  </span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="w">  </span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                              TYPE           CLUSTER-IP       EXTERNAL-IP      PORT(S)
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                              TYPE           CLUSTER-IP       EXTERNAL-IP      PORT(S)
 cluster1-pxc-0                    LoadBalancer   34.118.227.242   104.197.82.173   3306:32522/TCP                          7m5s
 cluster1-pxc-1                    LoadBalancer   34.118.236.108   34.44.97.95      3306:32361/TCP                          7m5s
 cluster1-pxc-2                    LoadBalancer   34.118.236.170   35.222.208.249   3306:31607/TCP
@@ -6739,7 +6739,7 @@ cluster1-pxc-2                    LoadBalancer   34.118.236.170   35.222.208.249
 <li><code>spec.pxc.replicationChannels[].sourcesList</code> - The list of sources. Specify the external IP addresses of the database Pods from the primary site. </li>
 </ul>
 <p>Run the following command to apply a patch to the replica site’s configuration with the required information. Don’t forget to replace the <code>&lt;placeholders&gt;</code> with your values:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>pxc<span class="w"> </span>cluster1<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{</span>
 <span class="s1">"spec": {</span>
 <span class="s1">  "pxc": {</span>
 <span class="s1">    "replicationChannels": [</span>
@@ -6764,24 +6764,24 @@ cluster1-pxc-2                    LoadBalancer   34.118.236.170   35.222.208.249
 </li>
 <li>
 <p>Create a database and a table.</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; CREATE DATABASE demo;
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; CREATE DATABASE demo;
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Query OK, 1 row affected (0.02 sec)
+<div class="language-text no-copy highlight"><pre><span></span><code>Query OK, 1 row affected (0.02 sec)
 </code></pre></div>
 </details>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; CREATE TABLE demo.users(user_id INT PRIMARY KEY, user_name VARCHAR(30));
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; CREATE TABLE demo.users(user_id INT PRIMARY KEY, user_name VARCHAR(30));
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Query OK, 0 rows affected (0.03 sec)
+<div class="language-text no-copy highlight"><pre><span></span><code>Query OK, 0 rows affected (0.03 sec)
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Insert some data into the database:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; INSERT INTO demo.users VALUES (1, 'percona');
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; INSERT INTO demo.users VALUES (1, 'percona');
 </code></pre></div>
 </li>
 <li>
@@ -6789,11 +6789,11 @@ cluster1-pxc-2                    LoadBalancer   34.118.236.170   35.222.208.249
 </li>
 <li>
 <p>Retrieve the data from the database:</p>
-<div class="highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SELECT * FROM demo.users;
+<div class="language-text highlight" data-prompt="mysql&gt; "><pre><span></span><code>mysql&gt; SELECT * FROM demo.users;
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>+---------+-----------+
+<div class="language-text no-copy highlight"><pre><span></span><code>+---------+-----------+
 | user_id | user_name |
 +---------+-----------+
 |       1 | percona   |

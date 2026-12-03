@@ -129,7 +129,7 @@ specific transaction or time. You can also skip a specific transaction instead o
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md"></head>
   
   
     
@@ -139,7 +139,7 @@ specific transaction or time. You can also skip a specific transaction instead o
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md" tabindex="-1">https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6820,7 +6820,7 @@ under the <code>backup</code> section of the <a href="https://github.com/percona
 </li>
 </ul>
 <p>The following example shows how the <code>pitr</code> subsection looks like if you use the S3 storage:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">pitr</span><span class="p p-Indicator">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -6841,11 +6841,11 @@ under the <code>backup</code> section of the <a href="https://github.com/percona
 <h3 id="gather-metrics-data">Gather metrics data<a data-markdown-ignore class="headerlink" href="#gather-metrics-data" title="Permanent link">¶</a></h3>
 <p>You can connect to the point-in-time recovery Pod using the <code>&lt;pitr-pod-service&gt;:8080/metrics</code> endpoint to gather these metrics and further analyze them.</p>
 <p>List services to get the point-in-time-recovery service name:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'pitr'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'pitr'</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>cluster1-pitr                         ClusterIP   34.118.225.138   &lt;none&gt;        8080/TCP
+<div class="language-text no-copy highlight"><pre><span></span><code>cluster1-pitr                         ClusterIP   34.118.225.138   &lt;none&gt;        8080/TCP
 </code></pre></div>
 </details>
 <h4 id="access-locally-via-port-forwarding">Access locally via port forwarding<a data-markdown-ignore class="headerlink" href="#access-locally-via-port-forwarding" title="Permanent link">¶</a></h4>
@@ -6853,14 +6853,14 @@ under the <code>backup</code> section of the <a href="https://github.com/percona
 <ol>
 <li>
 <p>Forward the Kubernetes service’s port:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>svc/cluster1-pitr<span class="w"> </span><span class="m">8080</span>:8080
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>svc/cluster1-pitr<span class="w"> </span><span class="m">8080</span>:8080
 </code></pre></div>
 </li>
 <li>
 <p>Open your browser and visit <code>&lt;http://localhost:8080/metrics&gt;</code></p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code># HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+<div class="language-text no-copy highlight"><pre><span></span><code># HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
 # TYPE go_gc_duration_seconds summary
 go_gc_duration_seconds{quantile="0"} 0.000109735
 go_gc_duration_seconds{quantile="0.25"} 0.000147529
@@ -7015,16 +7015,16 @@ pxc_binlog_collector_uploaded_total 1
 <ol>
 <li>
 <p>Connect to the cluster as follows, replacing the <code>&lt;namespace&gt;</code> placeholder with your value:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 </li>
 <li>
 <p>Connect to the point-in-time recovery port using <code>curl</code>:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>cluster1-pitr:8080/metrics
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>cluster1-pitr:8080/metrics
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code># HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+<div class="language-text no-copy highlight"><pre><span></span><code># HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
 # TYPE go_gc_duration_seconds summary
 go_gc_duration_seconds{quantile="0"} 0.000109735
 go_gc_duration_seconds{quantile="0.25"} 0.000147529

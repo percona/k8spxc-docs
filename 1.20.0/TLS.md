@@ -13,11 +13,11 @@ The Percona Operator for MySQL uses Transport Layer Security (TLS) cryptographic
 
 Choose one of three ways to provision TLS certificates, depending on how much control you need over certificate generation and renewal:
 
-| Method                                                                                                     | Renewal                                                | Best for                                                                           |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| Operator-generated (default)                                                                               | Manual. Generate and apply new certificates yourself   | Getting started without installing extra components                                |
-| [cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.html)  | Automatic. Short-term certificates renewed on schedule | Clusters that need automated certificate lifecycle management                      |
-| [Custom certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.html) | Manual. You control the validity period and renewal    | Environments with an existing PKI or specific security and compliance requirements |
+| Method                                                                                                   | Renewal                                                | Best for                                                                           |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Operator-generated (default)                                                                             | Manual. Generate and apply new certificates yourself   | Getting started without installing extra components                                |
+| [cert-manager](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-cert-manager.md)  | Automatic. Short-term certificates renewed on schedule | Clusters that need automated certificate lifecycle management                      |
+| [Custom certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md) | Manual. You control the validity period and renewal    | Environments with an existing PKI or specific security and compliance requirements |
 
 **For testing purposes**, you can use pre-generated certificates available in the `deploy/ssl-secrets.yaml` file. But we strongly recommend **to not use them on any production system**!
 
@@ -30,29 +30,29 @@ To verify server identity when connecting with TLS, use `--ssl-mode=VERIFY_CA` o
 
 Get the CA certificate for your proxy. This example is for HAProxy:
 
-```
+```bash
 kubectl get secret cluster1-ssl-internal -n <namespace> -o jsonpath='{.data.ca\.crt}' | base64 -d > ca.pem
 ```
 
-Then connect with it, using the same host as [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.html):
+Then connect with it, using the same host as [Connect to Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/connect.md):
 
 **with HAProxy (default)**
 
-```
+```bash
 mysql -h cluster1-haproxy -uroot -p'<root_password>' --ssl-mode=VERIFY_IDENTITY --ssl-ca=path/to/ca.pem
 ```
 
 **with ProxySQL**
 
-```
+```bash
 mysql -h cluster1-proxysql -uroot -p'<root_password>' --ssl-mode=VERIFY_IDENTITY --ssl-ca=path/to/ca.pem
 ```
 
-`--ssl-mode=VERIFY_IDENTITY` also checks the hostname you connect with against the certificate’s Subject Alternative Names (SANs). If the connection fails, confirm which certificate is actually being served. See [Verify the certificate is in use](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.html#verify-the-certificate-is-in-use).
+`--ssl-mode=VERIFY_IDENTITY` also checks the hostname you connect with against the certificate’s Subject Alternative Names (SANs). If the connection fails, confirm which certificate is actually being served. See [Verify the certificate is in use](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-manual.md#verify-the-certificate-is-in-use).
 
 ## See also
 
 Related tasks:
 
-- [Update certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.html)
-- [Disable TLS temporarily](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.html)
+- [Update certificates](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-update.md)
+- [Disable TLS temporarily](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/tls-disable.md)

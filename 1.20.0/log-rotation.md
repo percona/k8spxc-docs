@@ -30,7 +30,7 @@ When you change logrotate configuration, the Operator detects config changes and
 
    This example runs log rotation every 6 hours:
 
-   ```
+   ```yaml
    spec:
      logcollector:
        logRotate:
@@ -39,7 +39,7 @@ When you change logrotate configuration, the Operator detects config changes and
 
 1. Apply the Custom Resource:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -53,7 +53,7 @@ You must provide the full `logrotate` configuration because the Operator replace
 
 Here’s the example configuration:
 
-```
+```yaml
 spec:
   logcollector:
     logRotate:
@@ -77,7 +77,7 @@ spec:
 
 Apply the Custom Resource:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
@@ -91,7 +91,7 @@ For example, the following ConfigMap adds separate rotation rules for Galera-rel
 
    custom-logrotate.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: ConfigMap
    metadata:
@@ -121,13 +121,13 @@ For example, the following ConfigMap adds separate rotation rules for Galera-rel
 
 1. Create the ConfigMap:
 
-   ```
+   ```bash
    kubectl apply -f custom-logrotate.yaml -n <namespace>
    ```
 
 1. Reference the ConfigMap in your Custom Resource:
 
-   ```
+   ```yaml
    spec:
      logcollector:
        logRotate:
@@ -137,6 +137,6 @@ For example, the following ConfigMap adds separate rotation rules for Galera-rel
 
 1. Update the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```

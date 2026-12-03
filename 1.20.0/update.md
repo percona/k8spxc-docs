@@ -47,14 +47,14 @@ You can chose how you want to update your database cluster when you run an upgra
 
 - *On Delete* strategy requires [a user to manually delete a Pod to make Kubernetes StatefulSet controller recreate it with the updated configuration](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#update-strategies) .
 
-To select an update strategy, set the `updateStrategy` key in the [Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html) manifest to one of the following:
+To select an update strategy, set the `updateStrategy` key in the [Custom Resource](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md) manifest to one of the following:
 
 - `SmartUpdate`
 - `RollingUpdate`
 - `OnDelete`
 
-For a manual update of your database cluster using the `RollingUpdate` or `OnDelete` strategies, refer to [the low-level Kubernetes way of database upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.html) guide.
+For a manual update of your database cluster using the `RollingUpdate` or `OnDelete` strategies, refer to [the low-level Kubernetes way of database upgrades](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_manually.md) guide.
 
 ## Update on OpenShift
 
-If you run the Operator on [Red Hat Marketplace](https://marketplace.redhat.com) or you run Red Hat certified Operators on [OpenShift](https://www.redhat.com/en/technologies/cloud-computing/openshift) , you need to do additional steps during the upgrade. See [this HOWTO](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_openshift.html) for details.
+If you run the Operator on [Red Hat Marketplace](https://marketplace.redhat.com) or you run Red Hat certified Operators on [OpenShift](https://www.redhat.com/en/technologies/cloud-computing/openshift) , you need to do additional steps during the upgrade. See [this HOWTO](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/update_openshift.md) for details.

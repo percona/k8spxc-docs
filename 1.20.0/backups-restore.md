@@ -2,18 +2,18 @@
 
 # Restore from a backup
 
-To restore your Percona XtraDB Cluster from a backup, you create a `PerconaXtraDBClusterRestore` object using a restore configuration file. The example of such file is [deploy/backup/restore.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/backup/restore.yaml) . You can check available options in the [restore options reference](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/restore-cr.html).
+To restore your Percona XtraDB Cluster from a backup, you create a `PerconaXtraDBClusterRestore` object using a restore configuration file. The example of such file is [deploy/backup/restore.yaml](https://github.com/percona/percona-xtradb-cluster-operator/blob/v1.20.0/deploy/backup/restore.yaml) . You can check available options in the [restore options reference](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/restore-cr.md).
 
 ## Restore scenarios
 
-| Destination                 | Use it when…                                                                                                                       | Tutorial                                                                                                                                  |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| The same cluster (in-place) | You want to roll the cluster back to an earlier state if a mistake happens. For example, after a bad `DELETE` or a failed upgrade. | [Restore to the same cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.html)          |
-| A side cluster              | You want to test a change or inspect data without touching production on the same Kubernetes cluster.                              | [Restore to a side cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-side-cluster.html)        |
-| A new cluster               | You’re migrating or copying data to a different Kubernetes cluster or environment.                                                 | [Restore to a new cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.html)       |
-| After a disaster            | The original cluster and its Kubernetes environment are both gone.                                                                 | [Restore the cluster after a disaster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-disaster.html) |
+| Destination                 | Use it when…                                                                                                                       | Tutorial                                                                                                                                |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| The same cluster (in-place) | You want to roll the cluster back to an earlier state if a mistake happens. For example, after a bad `DELETE` or a failed upgrade. | [Restore to the same cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.md)          |
+| A side cluster              | You want to test a change or inspect data without touching production on the same Kubernetes cluster.                              | [Restore to a side cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-side-cluster.md)        |
+| A new cluster               | You’re migrating or copying data to a different Kubernetes cluster or environment.                                                 | [Restore to a new cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.md)       |
+| After a disaster            | The original cluster and its Kubernetes environment are both gone.                                                                 | [Restore the cluster after a disaster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-disaster.md) |
 
-Any of these can also land on an exact time or transaction instead of the last full backup. Refer to the [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html) for guidelines.
+Any of these can also land on an exact time or transaction instead of the last full backup. Refer to the [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md) for guidelines.
 
 ## Choose `backupName` or `backupSource`
 
@@ -37,26 +37,26 @@ Every restore names its source in one of two ways. Use exactly one - setting bot
 
 1. Find the correct cluster name.
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
 1. Export the the cluster name and the namespace where it is running as environment variables. Replace the `cluster1` and `<namespace>` with your values:
 
-   ```
+   ```bash
    export CLUSTER=cluster1
    export NAMESPACE=<namespace>
    ```
 
 1. List backups to retrieve the desired backup name. Replace the `<namespace>` with your value:
 
-   ```
+   ```bash
    kubectl get pxc-backup -n $NAMESPACE
    ```
 
 1. For point-in-time recovery, disable storing binlogs point-in-time functionality on the existing cluster. You must do it regardless of whether you made the backup with point-in-time recovery or without it. Use the following command and replace the cluster name and the `<namespace>` with your values:
 
-   ```
+   ```bash
    kubectl patch pxc $CLUSTER \
      -n $NAMESPACE \
      --type merge \
@@ -65,9 +65,9 @@ Every restore names its source in one of two ways. Use exactly one - setting bot
 
 ## Restore limitations
 
-- **Storage type.** Restoring from an `emptyDir` or `hostPath` volume isn’t supported — back up from one if you need to, then restore the result onto a Persistent Volume instead. A Persistent Volume restore only works within the same Kubernetes cluster ([in-place](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.html) or a [side cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-side-cluster.html)). A [new cluster on a different Kubernetes environment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.html), a [disaster restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-disaster.html), and any [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html) restore all require the full backup to be in cloud storage (S3 or Azure).
+- **Storage type.** Restoring from an `emptyDir` or `hostPath` volume isn’t supported — back up from one if you need to, then restore the result onto a Persistent Volume instead. A Persistent Volume restore only works within the same Kubernetes cluster ([in-place](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.md) or a [side cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-side-cluster.md)). A [new cluster on a different Kubernetes environment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-to-new-cluster.md), a [disaster restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-disaster.md), and any [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md) restore all require the full backup to be in cloud storage (S3 or Azure).
 - **User passwords.** A full-backup restore tolerates changed passwords since Operator 1.18.0 — see [Restore the cluster when backup has different passwords](#restore-the-cluster-when-a-backup-has-different-passwords). A point-in-time restore doesn’t: it still requires a Secret with the passwords that were in effect at backup time. This is a known limitation.
-- **Automatic crash recovery after a restore.** A restore starts a new Galera cluster with a new cluster UUID. The Operator doesn’t reset the `status.recovery` record of its previous automatic recovery, so the next full cluster crash can be refused. After a restore into a cluster that the Operator recovered before, [remove the recovery record](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.html#remove-the-recovery-record-after-the-restore).
+- **Automatic crash recovery after a restore.** A restore starts a new Galera cluster with a new cluster UUID. The Operator doesn’t reset the `status.recovery` record of its previous automatic recovery, so the next full cluster crash can be refused. After a restore into a cluster that the Operator recovered before, [remove the recovery record](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore-in-place.md#remove-the-recovery-record-after-the-restore).
 
 ## Restore the cluster when a backup has different passwords
 
@@ -77,7 +77,7 @@ Starting with version 1.18.0, the Operator no longer requires matching secrets b
 
 Important
 
-To run a [point-in-time restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html) you still require a Secret object with the same user passwords. This is a known limitation and will be addressed in a future release. Please refer to the flow described below for now.
+To run a [point-in-time restore](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md) you still require a Secret object with the same user passwords. This is a known limitation and will be addressed in a future release. Please refer to the flow described below for now.
 
 **For the Operator versions 1.17.0 and earlier**, read on.
 
@@ -85,7 +85,7 @@ If the cluster is restored to a backup which has different user passwords, the O
 
 Let’s consider an example with four backups, first two of which were done before the password rotation and therefore have different passwords:
 
-```
+```text
 NAME      CLUSTER    STORAGE   DESTINATION      STATUS      COMPLETED   AGE
 backup1   cluster1   fs-pvc    pvc/xb-backup1   Succeeded   23m         24m
 backup2   cluster1   fs-pvc    pvc/xb-backup2   Succeeded   18m         19m
@@ -104,7 +104,7 @@ In the above example passwords are changed after backup2 was finished, and then 
 
    **in Linux**
 
-   ```
+   ```bash
    cat <<EOF | base64 --wrap=0
    ALTER USER 'root'@'%' IDENTIFIED BY '<latestPass>';
    ALTER USER 'root'@'localhost' IDENTIFIED BY '<latestPass>';
@@ -119,7 +119,7 @@ In the above example passwords are changed after backup2 was finished, and then 
 
    **in macOS**
 
-   ```
+   ```bash
    cat <<EOF | base64
    ALTER USER 'root'@'%' IDENTIFIED BY '<latestPass>';
    ALTER USER 'root'@'localhost' IDENTIFIED BY '<latestPass>';
@@ -134,7 +134,7 @@ In the above example passwords are changed after backup2 was finished, and then 
 
 1. After you obtained the needed base64-encoded string, create the appropriate Secret:
 
-   ```
+   ```bash
    kubectl apply -f - <<EOF
    apiVersion: v1
    kind: Secret

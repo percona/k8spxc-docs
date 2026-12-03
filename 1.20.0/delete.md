@@ -28,13 +28,13 @@ The steps are the following:
 
 1. List the Custom Resources. Replace the `<namespace>` placeholder with your value
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
 1. Delete the Custom Resource with the name of your cluster
 
-   ```
+   ```bash
    kubectl delete pxc <cluster_name> -n <namespace>
    ```
 
@@ -42,19 +42,19 @@ The steps are the following:
 
    Sample output
 
-   ```
+   ```text
    perconaxtradbcluster.pxc.percona.com "cluster1" deleted
    ```
 
 1. Check that the cluster is deleted by listing the Custom Resources again:
 
-   ```
+   ```bash
    kubectl get pxc -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    No resources found in <namespace> namespace.
    ```
 
@@ -68,31 +68,31 @@ To uninstall the Operator, delete the [Deployments](https://kubernetes.io/docs/c
 
 1. List the deployments. Replace the `<namespace>` placeholder with your namespace.
 
-   ```
+   ```bash
    kubectl get deploy -n <namespace>
    ```
 
 1. Delete the `percona-*` deployment
 
-   ```
+   ```bash
    kubectl delete deploy percona-xtradb-cluster-operator -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    deployment.apps "percona-xtradb-cluster-operator" deleted
    ```
 
 1. Check that the Operator is deleted by listing the Pods. As a result you should have no Pods related to it.
 
-   ```
+   ```bash
    kubectl get pods -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    No resources found in <namespace> namespace.
    ```
 
@@ -102,19 +102,19 @@ To uninstall the Operator, delete the [Deployments](https://kubernetes.io/docs/c
 
    Get the list of CRDs.
 
-   ```
+   ```bash
    kubectl get crd
    ```
 
 1. Delete the `percona*.pxc.percona.com` CRDs
 
-   ```
+   ```bash
    kubectl delete crd perconaxtradbclusterbackups.pxc.percona.com perconaxtradbclusterrestores.pxc.percona.com perconaxtradbclusters.pxc.percona.com
    ```
 
    Sample output
 
-   ```
+   ```text
    customresourcedefinition.apiextensions.k8s.io "perconaxtradbclusterbackups.pxc.percona.com" deleted
    customresourcedefinition.apiextensions.k8s.io "perconaxtradbclusterrestores.pxc.percona.com" deleted
    customresourcedefinition.apiextensions.k8s.io "perconaxtradbclusters.pxc.percona.com" deleted
@@ -126,26 +126,26 @@ To delete the Operator, do the following:
 
 1. List the Helm charts:
 
-   ```
+   ```bash
    helm list -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    cluster1    <namespace>         1           2023-10-31 10:18:10.763049 +0100 CET    deployed    pxc-db-1.20.0        1.20.0
    my-op       <namespace>         1           2023-10-31 10:15:18.41444 +0100 CET     deployed    pxc-operator-1.20.0   1.20.0
    ```
 
 1. Delete the [release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) for Percona XtraDB Cluster
 
-   ```
+   ```bash
    helm uninstall cluster1 --namespace <namespace>
    ```
 
 1. Delete the [release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) for the Operator
 
-   ```
+   ```bash
    helm uninstall my-op --namespace <namespace>
    ```
 
@@ -153,7 +153,7 @@ To delete the Operator, do the following:
 
 By default, TLS-related objects and data volumes remain in Kubernetes environment after you delete the cluster to allow you to recreate it without losing the data.
 
-You can automate resource cleanup by turning on `percona.com/delete-pxc-pvc` and/or `percona.com/delete-ssl` [finalizers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.html#metadata-name)). You can also delete TLS-related objects and PVCs manually.
+You can automate resource cleanup by turning on `percona.com/delete-pxc-pvc` and/or `percona.com/delete-ssl` [finalizers](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/operator.md#metadata-name)). You can also delete TLS-related objects and PVCs manually.
 
 To manually clean up resources, do the following:
 
@@ -161,13 +161,13 @@ To manually clean up resources, do the following:
 
    1. List PVCs. Replace the `<namespace>` placeholder with your namespace:
 
-      ```
+      ```bash
       kubectl get pvc -n <namespace>
       ```
 
       Sample output
 
-      ```
+      ```text
       NAME                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
       datadir-cluster1-pxc-0   Bound    pvc-be4e2398-6fc9-456a-836b-9f0bc36d2a16   6Gi        RWO            standard-rwo   3m57s
       datadir-cluster1-pxc-1   Bound    pvc-8a9ed524-2f79-4ed1-9265-a09947084e08   6Gi        RWO            standard-rwo   2m41s
@@ -176,13 +176,13 @@ To manually clean up resources, do the following:
 
    1. Delete PVCs related to your cluster. The following command deletes PVCs for the `cluster1` cluster:
 
-      ```
+      ```bash
       kubectl delete pvc datadir-cluster1-pxc-0 datadir-cluster1-pxc-1 datadir-cluster1-pxc-2 -n <namespace>
       ```
 
       Sample output
 
-      ```
+      ```text
       persistentvolumeclaim "datadir-cluster1-pxc-0" deleted
       persistentvolumeclaim "datadir-cluster1-pxc-1" deleted
       persistentvolumeclaim "datadir-cluster1-pxc-2" deleted
@@ -194,12 +194,12 @@ To manually clean up resources, do the following:
 
    1. List Secrets:
 
-      ```
+      ```bash
       kubectl get secrets -n <namespace>
       ```
 
    1. Delete the Secret:
 
-      ```
+      ```bash
       kubectl delete secret <secret_name> -n <namespace>
       ```

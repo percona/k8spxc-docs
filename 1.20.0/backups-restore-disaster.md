@@ -6,29 +6,29 @@ Use this page when the original cluster and its Kubernetes environment are both 
 
 ## Prerequisites
 
-- A succeeded backup in the cloud storage (S3 or Azure). A Persistent Volume backup doesn’t survive the loss of its Kubernetes cluster, so it can’t be used here. See [Restore limitations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.html#restore-limitations).
+- A succeeded backup in the cloud storage (S3 or Azure). A Persistent Volume backup doesn’t survive the loss of its Kubernetes cluster, so it can’t be used here. See [Restore limitations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md#restore-limitations).
 - The Secret with the access credentials for that storage. Recreate it if it was lost along with the cluster.
-- If you plan to apply [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html) as part of this restore, you need the user passwords that were in effect on the source cluster. See [Restore limitations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.html#restore-limitations).
+- If you plan to apply [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md) as part of this restore, you need the user passwords that were in effect on the source cluster. See [Restore limitations](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md#restore-limitations).
 
 ## Rebuild the cluster from a backup
 
-1. Set up the namespace and install the Operator, if they don’t already exist. Use the [Quickstart](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.html) for the installation steps.
+1. Set up the namespace and install the Operator, if they don’t already exist. Use the [Quickstart](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/kubectl.md) for the installation steps.
 
 1. Export the namespace where the cluster runs as an environment variable. Replace the `<namespace>` with your value:
 
    `bash export NAMESPACE=<namespace>`
 
-1. Create the Secret with the new cluster’s system-user credentials as described in [System Users](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.html#system-users). Separately, recreate the cloud-storage credentials Secret by following [Create the S3 credentials Secret](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.html#create-the-s3-credentials-secret) or [Create a Secret for Azure](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-azure.html#create-a-secret).
+1. Create the Secret with the new cluster’s system-user credentials as described in [System Users](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/users.md#system-users). Separately, recreate the cloud-storage credentials Secret by following [Create the S3 credentials Secret](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-s3.md#create-the-s3-credentials-secret) or [Create a Secret for Azure](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-storage-azure.md#create-a-secret).
 
 1. Deploy a fresh Percona XtraDB Cluster with the name you want to restore into:
 
-   ```
+   ```bash
    kubectl apply -f https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.20.0/deploy/cr.yaml -n $NAMESPACE
    ```
 
 1. Confirm the new cluster reports the `ready` status before you restore into it:
 
-   ```
+   ```bash
    kubectl get pxc -n $NAMESPACE
    ```
 
@@ -37,11 +37,11 @@ Use this page when the original cluster and its Kubernetes environment are both 
    - `destination` - the surviving backup’s location.
    - `<storage-type>.credentialsSecret` - reference the Secret you created earlier here
    - specify other storage related settings like bucket name, region, prefix, if you use them.
-   - To restore to an exact time or transaction instead of the full backup as-is, add a `pitr` section — see [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.html).
+   - To restore to an exact time or transaction instead of the full backup as-is, add a `pitr` section — see [Restore with point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr-restore.md).
 
    This example configures the restore with point-in-time recovery using AWS S3 storage.
 
-   ```
+   ```yaml
    apiVersion: pxc.percona.com/v1
    kind: PerconaXtraDBClusterRestore
    metadata:
@@ -66,7 +66,7 @@ Use this page when the original cluster and its Kubernetes environment are both 
 
 1. Start the restore:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
    ```
 
@@ -74,13 +74,13 @@ Use this page when the original cluster and its Kubernetes environment are both 
 
 1. Confirm the Restore object reports `Succeeded`:
 
-   ```
+   ```bash
    kubectl get pxc-restore -n $NAMESPACE
    ```
 
 1. Confirm the cluster reports the `ready` status:
 
-   ```
+   ```bash
    kubectl get pxc -n $NAMESPACE
    ```
 

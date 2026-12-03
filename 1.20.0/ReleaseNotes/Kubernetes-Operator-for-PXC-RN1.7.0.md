@@ -8,19 +8,19 @@
 
 - **Installation**
 
-  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## New Features
 
-- [K8SPXC-530](https://jira.percona.com/browse/K8SPXC-530): Add support for [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.html)
+- [K8SPXC-530](https://jira.percona.com/browse/K8SPXC-530): Add support for [point-in-time recovery](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-pitr.md)
 - [K8SPXC-564](https://jira.percona.com/browse/K8SPXC-564): PXC cluster will now recover automatically from a full crash when Pods are stuck in CrashLoopBackOff status
-- [K8SPXC-497](https://jira.percona.com/browse/K8SPXC-497): Official support for [Percona Monitoring and Management (PMM) v.2](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.html)
+- [K8SPXC-497](https://jira.percona.com/browse/K8SPXC-497): Official support for [Percona Monitoring and Management (PMM) v.2](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/monitoring.md)
 
 **NOTE**: Monitoring with PMM v.1 configured according to the [unofficial instruction](https://www.percona.com/blog/2020/07/23/using-percona-kubernetes-operators-with-percona-monitoring-and-management/) will not work after the upgrade. Please switch to PMM v.2.
 
 ## Improvements
 
-- [K8SPXC-485](https://jira.percona.com/browse/K8SPXC-485): [Percona XtraDB Cluster Pod logs are now stored on Persistent Volumes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-logs.html). Users can debug the issues even after the Pod restart
+- [K8SPXC-485](https://jira.percona.com/browse/K8SPXC-485): [Percona XtraDB Cluster Pod logs are now stored on Persistent Volumes](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/debug-logs.md). Users can debug the issues even after the Pod restart
 - [K8SPXC-389](https://jira.percona.com/browse/K8SPXC-389): User can now change ServiceType for HAProxy replicas Kubernetes service
 - [K8SPXC-546](https://jira.percona.com/browse/K8SPXC-546): Reduce the number of ConfigMap object updates from the Operator to improve performance of the Kubernetes cluster
 - [K8SPXC-553](https://jira.percona.com/browse/K8SPXC-553): Change default configuration of ProxySQL to WRITERS_ARE_READERS=yes so Percona XtraDB Cluster continues operating with a single node left

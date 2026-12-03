@@ -8,18 +8,18 @@
 
 - **Installation**
 
-  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.html#installation-guidelines)
+  [Installing Percona Kubernetes Operator for Percona XtraDB Cluster](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/System-Requirements.md#installation-guidelines)
 
 ## New Features
 
-- [K8SPXC-394](https://jira.percona.com/browse/K8SPXC-394): Support of [“cluster-wide” mode](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.html) for Percona XtraDB Cluster Operator
-- [K8SPXC-416](https://jira.percona.com/browse/K8SPXC-416): [Support of the proxy-protocol](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.html#enabling-the-proxy-protocol) in HAProxy (to use this feature, you should have a Percona XtraDB Cluster image version `8.0.21` or newer)
-- [K8SPXC-429](https://jira.percona.com/browse/K8SPXC-429): A possibility to [restore backups to a new Kubernetes-based environment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.html) with no existing Percona XtraDB Cluster Custom Resource
-- [K8SPXC-343](https://jira.percona.com/browse/K8SPXC-343): Helm chart [officially provided with the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.html)
+- [K8SPXC-394](https://jira.percona.com/browse/K8SPXC-394): Support of [“cluster-wide” mode](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/cluster-wide.md) for Percona XtraDB Cluster Operator
+- [K8SPXC-416](https://jira.percona.com/browse/K8SPXC-416): [Support of the proxy-protocol](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/haproxy-conf.md#enabling-the-proxy-protocol) in HAProxy (to use this feature, you should have a Percona XtraDB Cluster image version `8.0.21` or newer)
+- [K8SPXC-429](https://jira.percona.com/browse/K8SPXC-429): A possibility to [restore backups to a new Kubernetes-based environment](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/backups-restore.md) with no existing Percona XtraDB Cluster Custom Resource
+- [K8SPXC-343](https://jira.percona.com/browse/K8SPXC-343): Helm chart [officially provided with the Operator](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/helm.md)
 
 ## Improvements
 
-- [K8SPXC-144](https://jira.percona.com/browse/K8SPXC-144): Allow [adding ProxySQL configuration options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.html#passing-custom-configuration-options-to-proxysql)
+- [K8SPXC-144](https://jira.percona.com/browse/K8SPXC-144): Allow [adding ProxySQL configuration options](https://docs.percona.com/percona-operator-for-xtradb-cluster/1.20.0/proxysql-conf.md#passing-custom-configuration-options-to-proxysql)
 - [K8SPXC-398](https://jira.percona.com/browse/K8SPXC-398): New `crVersion key` in `deploy/cr.yaml` to indicate the API version that the Custom Resource corresponds to (thanks to user mike.saah for contribution)
 - [K8SPXC-474](https://jira.percona.com/browse/K8SPXC-474): The init container now has the same resource requests as the main container of a correspondent Pod (thanks to user yann.leenhardt for contribution)
 - [K8SPXC-372](https://jira.percona.com/browse/K8SPXC-372): Support new versions of cert-manager by the Operator (thanks to user rf_enigm for contribution)
