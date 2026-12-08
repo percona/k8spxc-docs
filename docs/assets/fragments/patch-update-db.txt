@@ -9,11 +9,9 @@
 
 4. Update the Custom Resource, the database, backup, proxy and PMM Client image names with a newer version tag. Find the image names [in the list of certified images](images.md).
 
-    We recommend to update the PMM Server **before** the upgrade of PMM Client. In order to use PMM3, [upgrade your PMM Server to version 3 :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html). 
-    
-    If you haven't updated your PMM Server yet, exclude PMM Client from the list of images to update.
+    Update PMM Server before you upgrade the PMM Client. 
 
-    To keep using PMM2, specify the PMM Client version compatible with PMM Server 2.
+    If you don't use PMM, leave the PMM Client image out of this update.
 
     Since this is a working cluster, the way to update the Custom Resource is to [apply a patch  :octicons-link-external-16:](https://kubernetes.io/docs/tasks/run-application/update-api-object-kubectl-patch/) with the `kubectl patch pxc` command.
 

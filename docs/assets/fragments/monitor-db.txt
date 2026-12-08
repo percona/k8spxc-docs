@@ -1,22 +1,14 @@
-The Operator integrates natively with [Percona Monitoring and Management (PMM) :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/index.html) for comprehensive database monitoring. While [custom monitoring solutions](monitoring.md#implement-custom-monitoring-solution-without-pmm) solutions are also supported, they require manual setup and are not automated by the Operator.
+The Operator integrates natively with [Percona Monitoring and Management (PMM) :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/index.html) for database monitoring. [Custom monitoring solutions](monitoring.md#implement-custom-monitoring-solution-without-pmm) are also supported. They require manual setup, and the Operator does not automate them.
 
-The Operator is compatible with both PMM versions 2 and 3. We recommend using the latest PMM version 3 for optimal monitoring capabilities.
+In this section, you learn how to monitor Percona XtraDB Cluster with PMM.
 
-In this section, you'll learn how to monitor Percona XtraDB Cluster using PMM.
+PMM is a client/server application. It includes the [PMM Server :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/reference/index.html#pmm-server) and the [PMM Clients :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/reference/index.html#pmm-client) running on each node with the database you wish to monitor.
 
-PMM is a client/server application. It includes the [PMM Server :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/reference/index.html#pmm-server) and the number of [PMM Clients :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/reference/index.html#pmm-client) running on each node with the
-database you wish to monitor.
+A PMM Client collects metrics and sends the data to the PMM Server. You connect to the PMM Server to see database metrics on dashboards.
 
-A PMM Client collects needed metrics and sends gathered data
-to the PMM Server. As a user, you connect to the PMM Server to see database metrics on a number of dashboards.
-PMM Server and PMM Client are installed separately.
+PMM Client must be compatible with PMM Server. You install them separately. This tutorial uses PMM3.
 
-## Considerations
-
-1. If you are using PMM server version 2, use a PMM client image compatible with PMM 2. If you are using PMM server version 3, use a PMM client image compatible with PMM 3. Check [Percona certified images](images.md) for the right one.
-2. If you specified both authentication methods for PMM server configuration and they have non-empty values, priority goes to PMM 3. 
-3. For migration from PMM2 to PMM3, see [PMM upgrade documentation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html). Also check the [Automatic migration of API keys :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html#automatic-migration-of-api-keys) page.
-4. Query Analytics (QAN) reads MySQL queries from Performance Schema, which the Operator configures on each cluster node. If your applications use server-side prepared statements (common with drivers such as JDBC), expect QAN to show query examples as placeholders (`?`) rather than literal values, and EXPLAIN to be unavailable for them. This is how upstream MySQL exposes prepared statements to Performance Schema — expected behavior, not a limitation of PMM or the Operator.
+Query Analytics (QAN) reads MySQL queries from Performance Schema, which the Operator configures on each cluster node. If your applications use server-side prepared statements (common with drivers such as JDBC), QAN shows query examples as placeholders (`?`) rather than literal values, and EXPLAIN is unavailable for them. This is how upstream MySQL exposes prepared statements to Performance Schema.
 
 
 ## Install PMM Server
@@ -31,72 +23,31 @@ PMM Client is installed as a side-car container in the database, HAProxy and Pro
 
 ### Configure authentication
 
-=== "PMM3"
+PMM3 uses Grafana service accounts to control access to PMM Server components and resources. To authenticate in PMM Server, generate a service account token. [Generate a service account and token :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html#generate-a-service-account-and-token). Specify the Admin role for the service account.
 
-    PMM3 uses Grafana service accounts to control access to PMM server components and resources. To authenticate in PMM server, you need a service account token. [Generate a service account and token :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html?h=authe#generate-a-service-account-and-token). Specify the Admin role for the service account.
-
-    !!! warning
-
-        When you create a service account token, you can select its lifetime: it can be either a permanent token that never expires or the one with the expiration date. PMM server cannot rotate service account tokens after they expire. So you must take care of reconfiguring PMM Client in this case.
-
-=== "PMM2"
-
-    [Get the PMM API key from PMM Server :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/2/details/api.    html#api-keys-and-authentication). The API key must have the role "Admin". You need this key to authorize PMM Client within PMM Server. 
-
-    === ":material-view-dashboard-variant: From PMM UI" 
-
-        [Generate the PMM API key :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/2/details/api.html#api-keys-and-authentication){.md-button} 
-
-    === ":material-console: From command line"
-
-        You can query your PMM Server installation for the API
-        Key using `curl` and `jq` utilities. Replace `<login>:<password>@<server_host>` placeholders with your real PMM Server login, password, and hostname in the following command:
-        
-        ```bash
-        API_KEY=$(curl --insecure -X POST -H "Content-Type: application/json" -d '{"name":"operator", "role": "Admin"}' "https://<login>:<password>@<server_host>/graph/api/auth/keys" | jq .key)
-        ```
-
-    !!! warning
-
-        The API key is not rotated. 
-
-### Create a secret
-
-Now you must pass the credentials to the Operator. To do so, create a Secret object.
+The Operator signs in to PMM Server with the username `service_token` and the value of `pmmservertoken`.
 
 !!! warning
 
-    PMM3 Client only works with PMM Server tokens. Make sure to use the  `pmmservertoken` option for PMM3 Client. Otherwise you may face issues with the setup. 
+    When you create a service account token, you can select its lifetime: it can be either a permanent token that never expires or the one with the expiration date. PMM Server cannot rotate service account tokens after they expire. So you must take care of reconfiguring PMM Client in this case.
 
-1. Create a Secret configuration file. You can use the [deploy/secrets.yaml :octicons-link-external-16:](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v{{ release }}/deploy/secrets.yaml) secrets file.
+### Create a secret
 
-    === "PMM 3"
-        
-        Specify the service account token as the `pmmservertoken` value in the secrets file:
+Pass the token to the Operator in a Secret.
 
-        ```yaml
-        apiVersion: v1
-        kind: Secret
-        metadata:
-          name: cluster1-secrets
-        type: Opaque
-        stringData:
-          pmmservertoken: ""
-        ``` 
+1. Create a Secret configuration file. You can use the [deploy/secrets.yaml :octicons-link-external-16:](https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v{{ release }}/deploy/secrets.yaml) secrets file. Specify the service account token as the `pmmservertoken` value:
 
-    === "PMM 2"
+    ```yaml
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: cluster1-secrets
+    type: Opaque
+    stringData:
+      pmmservertoken: ""
+    ```
 
-        Specify the API key as the `pmmserverkey` value in the secrets file:
-
-        ```yaml
-        apiVersion: v1
-        kind: Secret
-        metadata:
-          name: cluster1-secrets
-        type: Opaque
-        stringData:
-          pmmserverkey: ""
-        ``` 
+    The example shows only the PMM Server token. Include the other system-user credentials in the same Secret. See [System users](users.md#system-users).
 
 2. Create the Secrets object using the `deploy/secrets.yaml` file. Replace the `<namespace>` placeholder with your value.
 
@@ -121,7 +72,7 @@ Now you must pass the credentials to the Operator. To do so, create a Secret obj
      ```yaml
        pmm:
          enabled: true
-         image: percona/pmm-client:{{pmm2recommended}}
+         image: percona/pmm-client:{{ pmm3recommended }}
          serverHost: monitoring-service
      ```
     
@@ -131,7 +82,7 @@ Now you must pass the credentials to the Operator. To do so, create a Secret obj
     kubectl apply -f deploy/cr.yaml -n <namespace>
     ```
         
-6. Check that corresponding Pods are not in a cycle of stopping and restarting.
+3. Check that corresponding Pods are not in a cycle of stopping and restarting.
     This cycle occurs if there are errors on the previous steps:
 
     ```bash

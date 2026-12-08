@@ -2621,7 +2621,7 @@ PMM client Docker image to use.
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `percona/pmm-client:{{ pmm2recommended }}` |
+| :material-code-string: string     | `percona/pmm-client:{{ pmm3recommended }}` |
 
 ### `pmm.serverHost`
 
@@ -2638,15 +2638,6 @@ A custom name to define for a cluster. PMM Server uses this name to properly par
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `testClusterName` |
-
-
-### `pmm.serverUser`
-
-The PMM Server User. The PMM Server password should be configured using Secrets.
-
-| Value type  | Example    |
-| ----------- | ---------- |
-| :material-code-string: string     | `admin` |
 
 ### `pmm.resources.requests.memory`
 

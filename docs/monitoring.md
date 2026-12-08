@@ -15,43 +15,6 @@ documentation, such as username, password, service-name, host, etc. Assigning
 values to these parameters is not recommended and can negatively affect the
 functionality of the PMM setup carried out by the Operator.
 
-## Update the secrets file
-
-The `deploy/secrets.yaml` file contains all values for each key/value pair in a
-convenient plain text format. But the resulting Secrets Objects contains
-passwords stored as base64-encoded strings. If you want to *update* the password
-field, you need to encode the new password into the base64 format and pass it to
-the Secrets Object.
-
-To encode a password or any other parameter, run the following command:
-
-=== "on Linux" 
-
-    ```bash 
-    echo -n "password" | base64 --wrap=0
-    ``` 
-
-=== "on macOS" 
-
-    ```bash 
-    echo -n "password" | base64
-    ```
-
-For example, to set the new PMM API key to `new_key` in the `cluster1-secrets`
-object, do the following:
-
-=== "in Linux"
-
-    ```bash
-    kubectl patch secret/cluster1-secrets -p '{"data":{"pmmserverkey": "'$(echo -n new_key | base64 --wrap=0)'"}}'
-    ```
-
-=== "on macOS"
-
-    ```bash
-    kubectl patch secret/cluster1-secrets -p '{"data":{"pmmserverkey": "'$(echo -n new_key | base64)'"}}'
-    ```
-
 ## Check PMM Client health and status
 
 A probe is a diagnostic mechanism in Kubernetes which helps determine whether a container is functioning correctly and whether it should continue to run, accept traffic, or be restarted.

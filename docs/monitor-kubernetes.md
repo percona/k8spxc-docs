@@ -8,54 +8,27 @@ This document describes how to set up monitoring of the Kubernetes cluster healt
 
 These steps may also apply if you use another Prometheus-compatible storage.
 
-The Operator is compatible with both PMM versions 2 and 3. We recommend using the latest PMM version 3 for optimal monitoring capabilities.
-
-The steps in this tutorial are for PMM 3. 
+The steps in this tutorial use PMM3. 
 
 ## Pre-requisites
 
 To set up monitoring of Kubernetes, you need the following:
 
-1. PMM Server up and running. You can run PMM Server as a Docker image, a virtual appliance, or on an AWS instance. Please refer to the [official PMM documentation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-server/index.html) for the installation instructions of PMM 3. 
-
-    See [PMM upgrade documentation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html) for how you can upgrade to PMM3. Also check the [Automatic migration of API keys :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html#automatic-migration-of-api-keys) page.
+1. PMM Server up and running. You can run PMM Server as a Docker image, a virtual appliance, or on an AWS instance. Please refer to the [official PMM documentation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-server/index.html) for the installation instructions.
 
 2. [Helm v3 :octicons-link-external-16:](https://docs.helm.sh/using_helm/#installing-helm).
 3. [kubectl :octicons-link-external-16:](https://kubernetes.io/docs/tasks/tools/).
-4. PMM 3 Service account token or PMM2 API key. 
+4. PMM3 service account token.
 
-## Configure authentication 
+## Configure authentication
 
-=== "PMM3 (recommended)"
+PMM3 uses Grafana service accounts to control access to PMM Server components and resources. To authenticate in PMM Server, generate a service account token. [Generate a service account and token :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html#generate-a-service-account-and-token). Specify the Admin role for the service account.
 
-    PMM3 uses Grafana service accounts to control access to PMM server components and resources. To authenticate in PMM server, you need a service account token. [Generate a service account and token :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/api/authentication.html?h=authe#generate-a-service-account-and-token). Specify the Admin role for the service account.
+The token must have the format `glsa_*************************_9e35351b`.
 
-    The token must have the format `glsa_*************************_9e35351b`.
+!!! warning
 
-    !!! warning
-
-        When you create a service account token, you can select its lifetime: it can be either a permanent token that never expires or the one with the expiration date. PMM server cannot rotate service account tokens after they expire. So you must take care of reconfiguring PMM Client in this case.
-
-=== "PMM2"
-
-    [Get the PMM API key from PMM Server :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/2/details/api.    html#api-keys-and-authentication). The API key must have the role "Admin". You need this key to authorize PMM Client within PMM Server. 
-
-    === ":material-view-dashboard-variant: From PMM UI" 
-
-        [Generate the PMM API key :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/2/details/api.html#api-keys-and-authentication){.md-button} 
-
-    === ":material-console: From command line"
-
-        You can query your PMM Server installation for the API
-        Key using `curl` and `jq` utilities. Replace `<login>:<password>@<server_host>` placeholders with your real PMM Server login, password, and hostname in the following command:
-        
-        ```bash
-        API_KEY=$(curl --insecure -X POST -H "Content-Type: application/json" -d '{"name":"operator", "role": "Admin"}' "https://<login>:<password>@<server_host>/graph/api/auth/keys" | jq .key)
-        ```
-
-    !!! warning
-
-        The API key is not rotated. 
+    When you create a service account token, you can select its lifetime: it can be either a permanent token that never expires or the one with the expiration date. PMM Server cannot rotate service account tokens after they expire. So you must take care of reconfiguring PMM Client in this case. 
 
 ## Install the Victoria Metrics Kubernetes monitoring stack
 
@@ -126,13 +99,13 @@ To set up monitoring of Kubernetes, you need the following:
         === ":simple-linux: Linux"     
 
             ````bash
-            $ echo -n <API-key> | base64 --wrap=0
+            $ echo -n <PMM-SERVER-TOKEN> | base64 --wrap=0
             ````    
 
         === ":simple-apple: macOS" 
 
             ```bash
-            echo -n <API-key> | base64 
+            echo -n <PMM-SERVER-TOKEN> | base64 
             ```    
 
     2. Create the Namespace where you want to set up monitoring. The following command creates the Namespace `monitoring-system`. You can specify a different name. In the latter steps, specify your namespace instead of the `<namespace>` placeholder.
@@ -141,7 +114,7 @@ To set up monitoring of Kubernetes, you need the following:
         kubectl create namespace monitoring-system
         ```    
 
-    3. Create the YAML file for the [Kubernetes Secrets :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) and specify the base64-encoded API key value within. Let's name this file `pmm-api-vmoperator.yaml`.
+    3. Create the YAML file for the [Kubernetes Secrets :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) and specify the base64-encoded service account token within. The Victoria Metrics chart reads this value from the `api_key` field. Name this file `pmm-api-vmoperator.yaml`.
 
         ```yaml title="pmm-api-vmoperator.yaml"
         apiVersion: v1
