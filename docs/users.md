@@ -106,13 +106,19 @@ Instead of using the Custom Resource, you can create unprivileged users directly
 
 To create a user manually, use separate statements to create the account and grant privileges:
 
-1. Connect to your cluster. Replace `cluster1` with your actual cluster name and `root_password` with your root password:
+1. Get the root password from the Secret with [system user credentials](#system-users) and save it in a variable. The Secret name is `<cluster-name>-secrets` unless you set a different name in the `secretsName` option. Replace `cluster1` with your cluster name:
 
     ```bash
-    kubectl run -it --rm percona-client --image=percona/percona-xtradb-cluster:{{pxc84recommended}} --restart=Never -- mysql -hcluster1-pxc -uroot -proot_password
+    ROOT_PASSWORD=$(kubectl get secret cluster1-secrets -o jsonpath='{.data.root}' | base64 --decode)
     ```
 
-2. Create the user account:
+2. Connect to your cluster:
+
+    ```bash
+    kubectl run -it --rm percona-client --image=percona/percona-xtradb-cluster:{{pxc84recommended}} --restart=Never -- mysql -hcluster1-pxc -uroot -p"$ROOT_PASSWORD"
+    ```
+
+3. Create the user account:
 
     ```sql
     CREATE USER 'user1'@'%' IDENTIFIED BY 'password1';
@@ -122,7 +128,7 @@ To create a user manually, use separate statements to create the account and gra
 
         MySQL password for the user you create should not exceed 32 characters due to the [replication-specific limit introduced in MySQL 5.7.5 :octicons-link-external-16:](https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-5.html).
 
-3. Grant privileges to the user:
+4. Grant privileges to the user:
 
     ```sql
     GRANT ALL PRIVILEGES ON database1.* TO 'user1'@'%';
