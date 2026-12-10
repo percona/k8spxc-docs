@@ -3,34 +3,14 @@
    "kind":"ConfigMap",
    "apiVersion":"v1",
    "metadata":{
-      "name":"cluster1-pxc3",
+      "name":"cluster1-pxc",
       "namespace":"default",
-      "selfLink":"/api/v1/namespaces/default/configmaps/cluster1-pxc3",
       "uid":"d92c7196-f399-4e20-abc7-b5de62c0691b",
       "resourceVersion":"85258",
-      "creationTimestamp":"2020-05-28T14:19:41Z",
-      "managedFields":[
-         {
-            "manager":"kubectl",
-            "operation":"Update",
-            "apiVersion":"v1",
-            "time":"2020-05-28T14:19:41Z",
-            "fieldsType":"FieldsV1",
-            "fieldsV1":{
-               "f:data":{
-                  ".":{
-
-                  },
-                  "f:my.cnf":{
-
-                  }
-               }
-            }
-         }
-      ]
+      "creationTimestamp":"2026-06-10T10:30:00Z"
    },
    "data":{
-      "my.cnf":""
+      "my.cnf":"[mysqld]\nmax_connections=250\n"
    }
 }
 ```
