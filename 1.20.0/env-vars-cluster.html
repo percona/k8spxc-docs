@@ -6893,23 +6893,24 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>The Percona XtraDB Cluster Pods include the <code>jemalloc</code> allocator. You can enable it with the <code>LD_PRELOAD</code> environment variable.</p>
 <p>Here’s how to do it:</p>
 <h3 id="encode-the-ld_preload-value">Encode the LD_PRELOAD value<a data-markdown-ignore class="headerlink" href="#encode-the-ld_preload-value" title="Permanent link">¶</a></h3>
-<p>The path to the <code>jemalloc</code> library depends on your MySQL version:</p>
+<p>The <code>jemalloc</code> shared library version depends on the CPU architecture :</p>
 <ul>
-<li>For <strong>Percona XtraDB Cluster MySQL 8.4 and newer</strong>, use <code>/usr/lib64/libjemalloc.so.2</code></li>
-<li>For <strong>Percona XtraDB Cluster MySQL 8.0</strong>, use <code>/usr/lib64/libjemalloc.so.1</code></li>
+<li>On <strong>x86_64</strong> (AMD64), use <code>/usr/lib64/libjemalloc.so.1</code> for every Percona XtraDB Cluster version.</li>
+<li>On <strong>ARM64</strong>, use <code>/usr/lib64/libjemalloc.so.2</code> for every Percona XtraDB Cluster version.</li>
 </ul>
-<p>Set the appropriate path as the value for the <code>LD_PRELOAD</code> environment variable. Encode it with base64 before including it in your Secret.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">8.4 and newer</label><label for="__tabbed_2_2">8.0</label></div>
+<p>Starting with version 1.21.0, when you set <code>pxc.mysqlAllocator</code> to <code>jemalloc</code> and <code>crVersion</code> is 1.21.0 or later, the Operator sets <code>LD_PRELOAD</code> to both paths. The dynamic linker loads the library that exists on the node. Use the steps below only when you set <code>LD_PRELOAD</code> yourself.</p>
+<p>Set the path that matches your node architecture as the value of <code>LD_PRELOAD</code>. Encode it with base64 before you add it to the Secret.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">x86_64 (AMD64)</label><label for="__tabbed_2_2">ARM64</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_3_1">On Linux</label><label for="__tabbed_3_2">On macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.2"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.1"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.2"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.1"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 </code></pre></div>
 </div>
 </div>
@@ -6919,11 +6920,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_4_1">On Linux</label><label for="__tabbed_4_2">On macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.1"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.2"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.1"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/usr/lib64/libjemalloc.so.2"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 </code></pre></div>
 </div>
 </div>
@@ -6963,7 +6964,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 7, 2026 07:39:38 UTC">May 7, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 08:45:07 UTC">December 10, 2026</span>
       
         <br>
         Created:

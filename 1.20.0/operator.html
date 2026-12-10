@@ -17132,7 +17132,13 @@ in <a href="replication.html">cross-site replication</a>.</p>
 <h3 id="pxcmysqlallocator"><code>pxc.mysqlAllocator</code><a data-markdown-ignore class="headerlink" href="#pxcmysqlallocator" title="Permanent link">¶</a></h3>
 <p>Specifies which memory allocator to use for the MySQL process. Available since Operator version 1.19.0 for Percona XtraDB Cluster 8.0 and later.</p>
 <p>Supported values: <code>jemalloc</code>, <code>tcmalloc</code>. When left empty or omitted, the default <code>libc</code> allocator is used.</p>
-<p>For how the Operator handles <code>jemalloc</code> memory allocator, see <a href="ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.html#version-aware-jemalloc-path-selection-on-arm64-architectures-for-optimized-memory-usage">Correct <code>jemalloc</code> path on ARM64 based on Percona XtraDB Cluster version</a>.</p>
+<p>The <code>jemalloc</code> library path depends on CPU architecture of the Percona XtraDB Cluster image:</p>
+<ul>
+<li><strong>x86_64</strong> (AMD64): <code>/usr/lib64/libjemalloc.so.1</code> for every Percona XtraDB Cluster version</li>
+<li><strong>ARM64</strong>: <code>/usr/lib64/libjemalloc.so.2</code> for every Percona XtraDB Cluster version</li>
+</ul>
+<p>Starting with version 1.21.0, when <code>crVersion</code> is 1.21.0 or later, the Operator sets <code>LD_PRELOAD</code> to both paths. The dynamic linker loads the library that exists on the node. An earlier <code>crVersion</code> keeps the previous image-tag path so the StatefulSet is not restarted during the upgrade.</p>
+<p>To set <code>LD_PRELOAD</code> yourself, see <a href="env-vars-cluster.html#configure-alternative-memory-allocator">Configure alternative memory allocator</a>.</p>
 <table>
 <thead>
 <tr>
@@ -22176,7 +22182,7 @@ file contains the following configuration options for the regular Percona XtraDB
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 11:18:20 UTC">November 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 08:45:07 UTC">December 10, 2026</span>
       
         <br>
         Created:
