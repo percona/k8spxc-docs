@@ -64,8 +64,7 @@
       "pmm":{
          "enabled":false,
          "image":"percona/percona-xtradb-cluster-operator:1.5.0-pmm",
-         "serverHost":"monitoring-service",
-         "serverUser":"pmm"
+         "serverHost":"monitoring-service"
       },
       "backup":{
          "image":"percona/percona-xtradb-cluster-operator:1.5.0-pxc8.0-backup",
