@@ -378,8 +378,10 @@ curl -k -v -XPATCH "https://$API_SERVER/apis/pxc.percona.com/v1/namespaces/pxc/p
 ```bash
 Create a ConfigMap with the contents of the my.cnf file. The Operator passes
 it to the Percona XtraDB Cluster containers. The ConfigMap name must be
-<cluster-name>-pxc. If you create or change it for a running cluster, the
-Operator restarts the Pods to apply the configuration
+<cluster-name>-pxc. For a running cluster, SmartUpdate (the default) and
+RollingUpdate restart the Pods to apply configuration changes. With OnDelete,
+delete the Pods manually one at a time, waiting for each to become ready
+before deleting the next
 ```
 
 **Kubectl Command:**
