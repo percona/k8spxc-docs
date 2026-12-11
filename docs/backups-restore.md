@@ -36,7 +36,7 @@ You restore an incremental backup the same way as a full one: set `backupName` o
 Keep in mind the following:
 
 * The full backup and every incremental backup up to your target must be in storage. If one of them is missing, the restore fails.
-* With `backupSource`, set `destination` to the destination of the incremental backup. It looks like `s3://<bucket>/<prefix>/cluster1-<timestamp>-full.incr/cluster1-<timestamp>-incr`. The Operator finds the rest of the chain from this path. Set the storage fields, such as the `s3` subsection, in `backupSource` too. Using `storageName` instead of them fails. See [Restore with `backupSource.storageName` fails](debug-restores.md#restore-fails-backupsource-storagename).
+* With `backupSource`, set `destination` to the destination of the incremental backup. It looks like `s3://<bucket>/<prefix>/cluster1-<timestamp>-full.incr/cluster1-<timestamp>-incr`. The Operator finds the rest of the chain from this path. Set the storage fields, such as the `s3` subsection, in `backupSource` too. Using `storageName` instead of them fails. See [Restore fails when `backupSource` has `storageName` instead of the storage settings](debug-restores.md#restore-fails-backupsource-storagename).
 * You can use an incremental backup as the starting point for point-in-time recovery. See [Restore with point-in-time recovery](backups-pitr-restore.md).
 * After the restore, make a full backup before the next incremental one. The restore replaces the data on the database Pods, so the old chain can't continue.
 

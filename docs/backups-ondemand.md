@@ -49,7 +49,7 @@ To make an on-demand backup, use
         
         To learn how the Operator builds a chain of incremental backups, see [About incremental backups](backups-incremental.md).
         
-        You need a full backup with the `Succeeded` status in the same storage. If you don't have one, make it first using the steps from the **Full backup** tab.
+        You need a full backup with the `Succeeded` status in the same storage. If you don't have one, make it first using the steps from the **Full backup** tab, but set `spec.storageName` to **the same cloud storage as the incremental backup** (`s3-us-west` in the examples below).
 
         * Set the `metadata.name` key to assign a name to the backup.
         * Set the `spec.pxcCluster` key to the name of your cluster.

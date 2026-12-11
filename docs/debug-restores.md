@@ -48,7 +48,7 @@ Use this page when a restore doesn't finish, ends in the `Failed` state, or does
 
 ## Restore issues
 
-### Restore fails because another restore is running {: #restore-fails-concurrent-restore}
+### Restore fails because another restore is running 
 
 **Symptom:** `status.comments` is `unable to continue, concurrent restore job <name> running now`.
 
@@ -56,7 +56,7 @@ Use this page when a restore doesn't finish, ends in the `Failed` state, or does
 
 **Fix:** wait until the other restore is `Succeeded` or `Failed`, then create the restore again.
 
-### Restore fails because the backup isn't complete {: #restore-fails-backup-not-finished}
+### Restore fails because the backup isn't complete 
 
 **Symptom:** `status.comments` contains `didn't finished yet, current state: <state>`.
 
@@ -64,7 +64,7 @@ Use this page when a restore doesn't finish, ends in the `Failed` state, or does
 
 **Fix:** wait for the backup to succeed, or choose another backup that has the `Succeeded` status.
 
-### Restore fails because the backup files aren't in storage {: #restore-fails-backup-files-not-found}
+### Restore fails because the backup files aren't in storage 
 
 **Symptom:** `status.comments` starts with `failed to validate restore job:` and contains `backup files not found on <destination>`, `backup not found`, or `no backups found`.
 
@@ -81,16 +81,30 @@ Use this page when a restore doesn't finish, ends in the `Failed` state, or does
 2. Make sure the files exist at that path in the storage, and that the storage settings and credentials in the cluster Custom Resource point to it.
 3. For `backupSource`, check the `destination` and storage fields in the restore object. See [Choose `backupName` or `backupSource`](backups-restore.md#choose-backupname-or-backupsource).
 
-### Restore with `backupSource.storageName` fails {: #restore-fails-backupsource-storagename}
+### Restore fails when `backupSource` has `storageName` instead of the storage settings
 
-**Symptom:** a restore with `spec.backupSource.destination` and `spec.backupSource.storageName` fails at once. `status.comments` is one of the following:
+**Symptom:** a restore from S3 or Azure storage fails at once. Its `spec.backupSource` has `destination` and `storageName`, but no `s3` or `azure` subsection. `status.comments` shows one of the following:
 
-* `failed to validate restore job: failed to create restore job: resolve incremental chain: failed to get storage options: unknown storage type`
-* `failed to validate restore job: failed to create restore job: nil s3 backup status storage`
+* `failed to validate restore job: failed to create restore job: nil s3 backup status storage` for a full backup
+* `failed to validate restore job: failed to create restore job: resolve incremental chain: failed to get storage options: unknown storage type` for an incremental backup
 
-**Cause:** the Operator doesn't take the storage settings from the storage named in `storageName`.
+**Cause:** `spec.backupSource` can point to the storage in two ways: by name with `storageName`, or with the storage settings in an `s3` or `azure` subsection. For S3 and Azure storage, the Operator reads the bucket, the credentials Secret, the region and the endpoint only from the subsection. It doesn't look up the storage that `storageName` names in `spec.backup.storages`, so the restore has no storage to read from. Restores with `backupSource` and the specified storage settings work.
 
-**Fix:** instead of `storageName`, set the storage fields in `spec.backupSource`: the `s3` or `azure` subsection with the bucket or container, the credentials Secret, the region and the endpoint, as in your `deploy/cr.yaml` file. For an S3-compatible endpoint without TLS, also set `verifyTLS: false`. See [Restore to a new cluster](backups-restore-to-new-cluster.md).
+**Fix:** replace `storageName` with the `s3` or `azure` subsection. Copy the values from the storage in your `deploy/cr.yaml` file. For an S3-compatible endpoint without TLS, also set `verifyTLS: false`. For example:
+
+```yaml
+spec:
+  pxcCluster: cluster1
+  backupSource:
+    destination: s3://S3-BUCKET-NAME/BACKUP-NAME
+    s3:
+      bucket: S3-BUCKET-NAME
+      credentialsSecret: my-cluster-name-backup-s3
+      region: us-west-2
+      endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
+```
+
+For more examples, see [Restore to a new cluster](backups-restore-to-new-cluster.md).
 
 ### Restore fails because Secrets are missing {: #restore-fails-secrets-not-found}
 
