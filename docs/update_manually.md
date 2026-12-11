@@ -14,7 +14,7 @@ Running a manual database upgrade allows you to do just that. You can use one of
 
 ## Before you start
 
-1. We recommend to [update PMM Server :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/2/how-to/upgrade.html) **before** upgrading PMM Client.
+1. Update the PMM Server before you upgrade the PMM Client. Use a PMM Client image compatible with PMM3. Check [Percona certified images](images.md).
 
 2. If you are using [custom configuration for HAProxy](haproxy-conf.md#passing-custom-configuration-options-to-haproxy), check the HAProxy configuration file provided by the Operator **before the upgrade**. Find the `haproxy-global.cfg` for the Operator version   {{ release }} [here :octicons-link-external-16:](https://github.com/percona/percona-docker/blob/pxc-operator-{{ release }}/haproxy/dockerdir/etc/haproxy/haproxy-global.cfg)).
 

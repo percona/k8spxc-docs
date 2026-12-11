@@ -178,7 +178,7 @@ For manual installation or update, follow the instructions below:
             "haproxy":  { "image": "docker.io/percona/haproxy:{{ haproxyrecommended }}" },
             "backup":   { "image": "docker.io/percona/percona-xtrabackup:{{ pxb80recommended }}" },
             "logcollector": { "image": "docker.io/percona/fluentbit:{{ fluentbitrecommended }}" },
-            "pmm":      { "image": "docker.io/percona/pmm-client:{{ pmm2recommended }}" }
+            "pmm":      { "image": "docker.io/percona/pmm-client:2.44.1-1" }
                }}'
           }
         }'

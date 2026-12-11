@@ -139,7 +139,7 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
             "haproxy":{ "image": "docker.io/percona/haproxy:{{ haproxyrecommended }}" },
             "backup":{ "image": "docker.io/percona/percona-xtrabackup:{{ pxb80recommended }}" },
             "logcollector":{ "image": "docker.io/percona/fluentbit:{{ fluentbitrecommended }}" },
-            "pmm":{ "image": "docker.io/percona/pmm-client:{{ pmm2recommended }}" }
+            "pmm":{ "image": "docker.io/percona/pmm-client:{{ pmm3recommended }}" }
           }
         }'
         ```
@@ -243,7 +243,7 @@ The following steps apply if you plan to use OpenShift 4.19. See the [Considerat
 
     !!! warning
 
-        The above command upgrades various components of the cluster including PMM Client. If you didn't follow the [official recommendation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/2/how-to/upgrade.html) to upgrade PMM Server before upgrading PMM Client, you can avoid PMM Client upgrade by removing it from the list of images as follows:
+        The previous command upgrades cluster components, including the PMM Client. Starting with version 1.21.0, the Operator supports only PMM3. Create a PMM3 service account token and store it in `pmmservertoken` before you upgrade. [Upgrade PMM Server to version 3 :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html) before you upgrade the PMM Client. If you have not switched to PMM3 yet, remove the PMM Client from the list of images:
 
         === "Operator 1.14.0 or newer"
 

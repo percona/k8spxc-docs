@@ -73,7 +73,7 @@ its own namespace, do the following:
     * upgrade the Operators in each namespace incrementally to the
        latest minor version (e.g. from 1.15.1 to 1.16.1, then to 1.17.0) 
 
-5. Starting with version 1.18.0, the Operator supports PMM2 and PMM3. If you are using PMM server version 2, use a PMM client image compatible with PMM 2. If you are using PMM server version 3, use a PMM client image compatible with PMM 3. See [PMM upgrade documentation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html) for how to migrate from version 2 to version 3.
+5. Starting with version 1.21.0, the Operator supports only PMM3. If you monitor the cluster with PMM2, create a PMM3 service account token and store it in the `pmmservertoken` key before you upgrade the Operator. The Operator does not start the PMM Client without that token. See [Configure authentication](monitoring.md#configure-authentication) and the [PMM upgrade documentation :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html).
     
 ## Upgrade manually
 
@@ -146,11 +146,9 @@ The upgrade includes the following steps.
 
     Check your custom HAProxy configuration **before** the upgrade to be compatible with the one available with the Operator version you're upgrading to. Find the `haproxy-global.cfg` for the Operator version {{ release }} [here :octicons-link-external-16:](https://github.com/percona/percona-docker/blob/pxc-operator-{{ release }}/haproxy/dockerdir/etc/haproxy/haproxy-global.cfg). Adjust your configuration, if needed.
 
-    We recommend to update the PMM Server **before** the upgrade of PMM Client. In order to use PMM3, [upgrade your PMM Server to version 3 :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/pmm-upgrade/migrating_from_pmm_2.html). 
+    Update PMM Server before you upgrade the PMM Client. 
 
-    To keep using PMM2, specify the PMM Client version compatible with PMM Server 2.
-    
-    If you haven't updated your PMM Server yet, exclude PMM Client from the list of images to update.
+    If you don't use PMM, leave the PMM Client image out of this update.
 
     Since this is a working cluster, the way to update the Custom Resource is to [apply a patch  :octicons-link-external-16:](https://kubernetes.io/docs/tasks/run-application/update-api-object-kubectl-patch/) with the `kubectl patch pxc` command.
 

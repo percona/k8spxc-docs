@@ -112,9 +112,6 @@
                      },
                      "f:serverHost":{
 
-                     },
-                     "f:serverUser":{
-
                      }
                   },
                   "f:proxysql":{
@@ -315,8 +312,7 @@
       "pmm":{
          "enabled":false,
          "image":"percona/percona-xtradb-cluster-operator:1.5.0-pmm",
-         "serverHost":"monitoring-service",
-         "serverUser":"pmm"
+         "serverHost":"monitoring-service"
       },
       "proxysql":{
          "affinity":{
