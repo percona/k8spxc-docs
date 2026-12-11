@@ -2835,7 +2835,7 @@ You can override this setting for a specific backup in the `deploy/backup/backup
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `300` |
 
-### backup.suspendedDeadlineSeconds
+### `backup.suspendedDeadlineSeconds`
 
 The maximum time in seconds for a backup to remain in a suspended state. The Operator compares the timestamp when the backup job was suspended against the current time. After the defined suspension time expires, the backup is automatically marked as "failed".  
 
@@ -3211,7 +3211,7 @@ Scheduled time to make a backup specified in the [crontab format :octicons-link-
 
 ### `backup.schedule.keep`
 
-The amount of most recent backups to store. Older backups are automatically deleted. Set `keep` to zero or completely remove it to disable automatic deletion of backups. **This option is deprecated and will be removed in version 1.21.0**.
+The amount of most recent backups to store. Older backups are automatically deleted. Set `keep` to zero or completely remove it to disable automatic deletion of backups. **This option is deprecated and will be removed after version 1.21.0. Use [`backup.schedule.retention`](#backupscheduleretentiontype) instead.**
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3240,6 +3240,14 @@ Defines if the backups are deleted from the cloud storage too. Supported only fo
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-toggle-switch-outline: boolean     | `true` |
+
+### `backup.schedule.type`
+
+The type of the backups this schedule makes: `full` or `incremental`. Available starting with version 1.21.0. See [Schedule incremental backups](backups-scheduled.md#schedule-incremental-backups).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `full` |
 
 ### `backup.schedule.storageName`
 

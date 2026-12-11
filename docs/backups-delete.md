@@ -19,3 +19,20 @@ When the name is known, backup can be deleted as follows:
 ```bash
 kubectl delete pxc-backup/<backup-name>
 ```
+
+## Delete incremental backups
+
+The Operator deletes incremental backups from the end of the backup chain. To learn how chains work, see [Incremental backups](backups-incremental.md#backup-chains).
+
+* When you delete an incremental backup, the Operator always deletes its files from storage too.
+* You can delete only the newest incremental backup of a chain. If you delete one from the middle, the Operator keeps it until you delete all later backups of the chain. Until then, the backup object has the `metadata.deletionTimestamp` field set, while `kubectl get pxc-backup` still shows its status as `Succeeded`.
+* To delete a whole chain, delete its full backup. If it has the `percona.com/delete-backup` finalizer, the Operator deletes all incremental backups of the chain, newest first, and then the full backup.
+* If the full backup doesn't have the `percona.com/delete-backup` finalizer, the Operator deletes only the full backup object. The incremental backup objects and the files of the whole chain stay in storage. You can still restore any incremental backup of this chain with the `backupName` option.
+
+To check that a deleted incremental backup waits for later backups, look at its finalizers:
+
+```bash
+kubectl get pxc-backup <backup-name> -o jsonpath='{.metadata.finalizers}'
+```
+
+If the output still contains `percona.com/delete-backup` after you deleted the backup, later backups of the chain still depend on it. See [Deleted incremental backup stays in `Terminating`](debug-backups.md#deleted-incremental-backup-stays-in-terminating).

@@ -86,6 +86,43 @@ Apply the configuration to start the restore:
 kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 ```
 
+## Restore from an incremental backup
+
+Restore an incremental backup the same way as a full one: set `backupName` or `backupSource` to the incremental backup. The Operator applies its full backup and every incremental backup up to it, so the whole chain must be in the same storage. To learn how incremental backups work, see [About incremental backups](backups-incremental.md).
+
+Example with `backupName`:
+
+```yaml
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBClusterRestore
+metadata:
+  name: restore1
+spec:
+  pxcCluster: cluster1
+  backupName: backup-incr-1
+```
+
+Example with `backupSource`. Set `destination` to the destination of the incremental backup from the `kubectl get pxc-backup -n $NAMESPACE` output, and define the storage in the `s3` or `azure` subsection:
+
+```yaml
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBClusterRestore
+metadata:
+  name: restore1
+spec:
+  pxcCluster: cluster1
+  backupSource:
+    verifyTLS: true
+    destination: s3://S3-BUCKET-NAME/cluster1-2026-12-01-10:00:00-full.incr/cluster1-2026-12-01-11:00:00-incr
+    s3:
+      bucket: S3-BUCKET-NAME
+      credentialsSecret: my-cluster-name-backup-s3
+      region: us-west-2
+      endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
+```
+
+After the restore, make a full backup before the next incremental one. The restore replaces the data on the database Pods, so the old chain can't continue.
+
 ## Verify the restore
 
 --8<-- "verify-restore.md"

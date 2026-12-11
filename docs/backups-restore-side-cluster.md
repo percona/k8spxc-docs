@@ -91,6 +91,41 @@ Start the restore:
 kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 ```
 
+## Restore from an incremental backup
+
+Restore an incremental backup the same way as a full one: set `backupName` or `backupSource` to the incremental backup. The Operator applies its full backup and every incremental backup up to it, so the whole chain must be in storage. To learn how chains work, see [About incremental backups](backups-incremental.md).
+
+Example with `backupName`, for a side cluster in the same namespace:
+
+```yaml
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBClusterRestore
+metadata:
+  name: restore-to-side-cluster
+spec:
+  pxcCluster: cluster2
+  backupName: backup-incr-1
+```
+
+Example with `backupSource`. Set `destination` to the destination of the incremental backup from `kubectl get pxc-backup -n <source-namespace>`, and define the storage in the `s3` or `azure` subsection:
+
+```yaml
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBClusterRestore
+metadata:
+  name: restore-to-side-cluster
+spec:
+  pxcCluster: cluster2
+  backupSource:
+    destination: s3://S3-BUCKET-NAME/cluster1-2026-12-01-10:00:00-full.incr/cluster1-2026-12-01-11:00:00-incr
+    s3:
+      bucket: S3-BUCKET-NAME
+      credentialsSecret: my-cluster-name-backup-s3
+      region: us-west-2
+```
+
+To make incremental backups on the new cluster, make a full backup of it to serve as the base for the incremental chain.
+
 ## Point-in-time recovery
 
 PITR works the same way for a side cluster as it does for an in-place restore. See [Restore with point-in-time recovery](backups-pitr-restore.md).
