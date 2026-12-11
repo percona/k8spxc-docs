@@ -7084,8 +7084,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>To create a user manually, use separate statements to create the account and grant privileges:</p>
 <ol>
 <li>
-<p>Connect to your cluster. Replace <code>cluster1</code> with your actual cluster name and <code>root_password</code> with your root password:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-hcluster1-pxc<span class="w"> </span>-uroot<span class="w"> </span>-proot_password
+<p>Get the root password from the Secret with <a href="#system-users">system user credentials</a> and save it in a variable. The Secret name is <code>&lt;cluster-name&gt;-secrets</code> unless you set a different name in the <code>secretsName</code> option. Replace <code>cluster1</code> with your cluster name:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">ROOT_PASSWORD</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cluster1-secrets<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.root}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span>
+</code></pre></div>
+</li>
+<li>
+<p>Connect to your cluster:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-xtradb-cluster:8.4.8-8.1<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>mysql<span class="w"> </span>-hcluster1-pxc<span class="w"> </span>-uroot<span class="w"> </span>-p<span class="s2">"</span><span class="nv">$ROOT_PASSWORD</span><span class="s2">"</span>
 </code></pre></div>
 </li>
 <li>
@@ -7294,7 +7299,7 @@ configuration file.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 28, 2026 10:24:39 UTC">October 28, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 10:39:37 UTC">December 11, 2026</span>
       
         <br>
         Created:

@@ -2,602 +2,602 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/index.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/System-Requirements.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/TLS.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ai-docs.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/aks.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/annotations.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/api.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/architecture-probes.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/architecture-reconciliation.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/architecture-responsibilities.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/architecture-workflows.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/architecture.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backup-cr.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backup-tutorial.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-compress.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-copy.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-delete.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-methods.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-move-from-external-db.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-ondemand.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-pitr-find-gtid.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-pitr-restore.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-pitr.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-restore-disaster.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-restore-in-place.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-restore-side-cluster.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-restore-to-new-cluster.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-restore.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-scheduled.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-storage-azure.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-storage-pvc.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-storage-s3.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups-storage.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/backups.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/cluster-wide.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/compare.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/connect.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/constraints.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/containers-conf.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/copyright.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/custom-install.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/custom-registry.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/data-insert.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/data-source.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/debug-events.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/debug-images.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/debug-logs.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/debug-shell.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/debug-storage.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/debug.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/delete.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/dr-failover.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/dr-primary.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/dr-replica.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/dr-replication.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/dr-restore.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/dr.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/eks.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/encryption-setup-tls.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/encryption-setup.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/encryption.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/env-vars-cluster.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/env-vars-operator.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/everest.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/expose.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/external-pvc.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/failover-about.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/failover-in-cluster.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/faq.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/get-help.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/gke.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/glossary.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/haproxy-conf.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/helm.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/images.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/kubectl.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/kubernetes.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/legal-notice.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/load-balancing.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/log-rotation.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/minikube.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/monitor-kubernetes.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/monitoring-tutorial.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/monitoring.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/mysql-plugins-components-examples.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/mysql-plugins-components.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/objects-created.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/openshift.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/operator-boundaries.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/operator.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/options.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/pause.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/persistent-logging.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/proxy-switching.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/proxysql-conf.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/quickstart.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/reconciliation-concurrency.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/recovery.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/replication.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/restore-cr.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/scaling-about.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/scaling-storage-resize.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/scaling.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/services.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/sidecar.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/sst-retry-limit.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/storage.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/telemetry.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/tls-cert-manager.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/tls-disable.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/tls-manual.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/tls-migrate-to-cert-manager.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/tls-update.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/trademark-policy.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update-automatic.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update-db.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update-minor-set-version.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update-operator.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update_manually.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/update_openshift.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/users.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/versions.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/what-next.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/index.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.0.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.1.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.10.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.11.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.12.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.13.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.14.1.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.15.1.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.16.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.16.1.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.17.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.18.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.19.1.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.2.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.20.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.3.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.4.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.5.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.6.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.7.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.8.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-xtradb-cluster/latest/ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.9.0.html</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>

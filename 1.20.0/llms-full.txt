@@ -4749,10 +4749,16 @@ Instead of using the Custom Resource, you can create unprivileged users directly
 
 To create a user manually, use separate statements to create the account and grant privileges:
 
-1. Connect to your cluster. Replace `cluster1` with your actual cluster name and `root_password` with your root password:
+1. Get the root password from the Secret with [system user credentials](#system-users) and save it in a variable. The Secret name is `<cluster-name>-secrets` unless you set a different name in the `secretsName` option. Replace `cluster1` with your cluster name:
 
    ```bash
-   kubectl run -it --rm percona-client --image=percona/percona-xtradb-cluster:8.4.8-8.1 --restart=Never -- mysql -hcluster1-pxc -uroot -proot_password
+   ROOT_PASSWORD=$(kubectl get secret cluster1-secrets -o jsonpath='{.data.root}' | base64 --decode)
+   ```
+
+1. Connect to your cluster:
+
+   ```bash
+   kubectl run -it --rm percona-client --image=percona/percona-xtradb-cluster:8.4.8-8.1 --restart=Never -- mysql -hcluster1-pxc -uroot -p"$ROOT_PASSWORD"
    ```
 
 1. Create the user account:
