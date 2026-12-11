@@ -1,5 +1,5 @@
 ```json
 {
-"spec": {"pxc":{ "size": "5" }
+"spec": {"pxc":{ "size": 5 }
 }}
 ```

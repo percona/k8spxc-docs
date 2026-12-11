@@ -1,0 +1,7 @@
+??? example
+
+    ```json
+    {
+    "spec": {"pxc":{ "image": "percona/percona-xtradb-cluster:{{ pxc84recommended }}" }
+    }}
+    ```
