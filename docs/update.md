@@ -7,9 +7,11 @@ The upgrade process consists of these steps:
 * Upgrade the Operator  
 * Upgrade the database (Percona XtraDB Cluster).
 
+To apply a security build for the Operator version you already run, see [Operator security builds](security-builds.md).
+
 ## Update scenarios
 
-You can either upgrade both the Operator and the database, or you can upgrade only the database. To decide which scenario to choose, read on.
+You can upgrade both the Operator and the database, upgrade only the database, or apply a security build to the Operator version you already run. To decide which scenario to choose, read on.
 
 ### Full upgrade (CRD, Operator, and the database)
 
@@ -32,6 +34,10 @@ When choosing this scenario, consider the following:
 
 * Check that the current Operator version supports the new database version.
 * Some features may require an Operator upgrade later for full functionality.
+
+### Apply a security build
+
+Apply a security build to patch the Operator version you already run with fixes for High and Critical Common Vulnerabilities and Exposures (CVE). See [Apply security builds](security-builds.md).
 
 ## Update strategies
 
