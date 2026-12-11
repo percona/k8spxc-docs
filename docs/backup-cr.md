@@ -46,6 +46,22 @@ The name of the storage configuration defined in your `deploy/cr.yaml` file in t
 | ----------- | ---------- |
 | :material-code-string: string     | `fs-pvc`         |
 
+### `type`
+
+The type of the backup: `full` copies the whole dataset, `incremental` copies only the data changed since the previous backup in its chain. Available starting with version 1.21.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `full` |
+
+### `incrementalBaseBackupName`
+
+The name of the full backup to start an incremental backup chain from in the **same** storage. When unset, the Operator uses the latest full backup with the `Succeeded` status as the base for the incremental chain. Each new increment is added to the end of the chain it belongs to. Available starting with version 1.21.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `backup1` |
+
 ### `activeDeadlineSeconds`
 
 The timeout value in seconds, after which backup job will automatically fail.

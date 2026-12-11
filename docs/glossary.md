@@ -8,6 +8,12 @@ The Galera Arbitrator daemon, `garbd`. A member of the Galera group that doesn't
 
 See [Backup methods](backups-methods.md).
 
+## Backup chain {: #backup-chain}
+
+A full backup and the incremental backups that build on it, in the order they were made. Each incremental backup holds only the data changed since the previous backup of the chain. To restore an incremental backup, the Operator needs the whole chain up to it.
+
+See [About incremental backups](backups-incremental.md).
+
 ## Cluster {: #cluster}
 
 The word *cluster* has two meanings in these docs. A *Kubernetes cluster* is the set of machines that Kubernetes manages. A *Percona XtraDB Cluster* is the database cluster that one [Custom Resource](#custom-resource) describes: its database nodes and its proxies. One Kubernetes cluster can run several of them. Pages that say "the cluster" mean the database cluster, unless they say "Kubernetes cluster".
@@ -63,6 +69,12 @@ See [In-cluster failover](failover-in-cluster.md#rejoining-the-cluster).
 A small Kubernetes object that works as a lock. The Operator uses a Lease so that only one backup runs at a time when `backup.allowParallel` is `false`.
 
 See [Objects the Operator creates](objects-created.md).
+
+## Log sequence number (LSN) {: #lsn}
+
+A number that InnoDB increases with every change to the data. An incremental backup starts at the LSN where the previous backup of its chain ended. Every [node](#node) has its own LSN sequence, so all backups of a chain come from the same database Pod.
+
+See [About incremental backups](backups-incremental.md#backup-chains).
 
 ## Node {: #node}
 
