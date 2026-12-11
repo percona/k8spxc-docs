@@ -35,4 +35,4 @@ To check that a deleted incremental backup waits for later backups, look at its 
 kubectl get pxc-backup <backup-name> -o jsonpath='{.metadata.finalizers}'
 ```
 
-If the output still contains `percona.com/delete-backup` after you deleted the backup, later backups of the chain still depend on it. See [Deleted incremental backup stays in `Terminating`](debug-backups.md#deleted-incremental-backup-stays-in-terminating).
+If the output still contains `percona.com/delete-backup` after you requested deletion, cleanup is still pending. Check the Operator log: `Cannot delete incremental backup which is in middle of the chain` confirms that later backups still depend on it. Storage access errors can also prevent cleanup. See [Deleted incremental backup stays in `Terminating`](debug-backups.md#deleted-incremental-backup-stays-in-terminating).
