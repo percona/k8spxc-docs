@@ -238,7 +238,9 @@ nav:
     - Configuration:
           - "Application and system users": users.md
           - "Exposing the cluster": expose.md
-          - "Changing MySQL Options": options.md
+          - MySQL configuration:
+            - "Fine-tune MySQL options": options.md
+            - "Automatic configuration tuning": autoconfig.md
           - Extend MySQL with plugins and components:
               - "About plugins and components": mysql-plugins-components.md
               - "Configure plugins and components": mysql-plugins-components-examples.md
