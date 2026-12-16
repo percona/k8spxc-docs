@@ -33,6 +33,8 @@ When choosing this scenario, consider the following:
 * Check that the current Operator version supports the new database version.
 * Some features may require an Operator upgrade later for full functionality.
 
+To move to a new major version of Percona XtraDB Cluster, such as from 8.0 to 8.4, follow [Major upgrade of Percona XtraDB Cluster](update-major.md). It lists the preparation a major upgrade needs.
+
 ## Update strategies
 
 You can chose how you want to update your database cluster when you run an upgrade:
