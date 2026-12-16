@@ -438,7 +438,7 @@ The Percona XtraDB Cluster version that [automatic configuration tuning](autocon
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `{{ pxc84recommended }}` |
+| :material-code-string: string     | `{{ pxc84recommended.split('-')[0] }}` |
 
 ### `pxc.sstRetryCount`
 

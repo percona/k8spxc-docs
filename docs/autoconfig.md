@@ -60,7 +60,7 @@ spec:
     autoConfig:
       enabled: true
       loadType: someWrites
-      version: {{ pxc84recommended }}   # the version of your Percona XtraDB Cluster image
+      version: {{ pxc84recommended.split('-')[0] }}   # the version of your Percona XtraDB Cluster image
     resources:
       requests:
         cpu: "2"
