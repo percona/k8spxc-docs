@@ -16,7 +16,9 @@ Even though recovery is automatic, there are some behaviors that affect your app
 
 ### Pod recreation
 
-Kubernetes probes drive recovery independently of the proxy. The readiness probe removes a Pod from the `cluster1-pxc` Service, and so from the proxy configuration, after the node has been out of the primary component, or neither `Synced` nor a donor, for about 2.5 minutes. The liveness probe restarts the `pxc` container when the node stays outside the primary component for about 30 seconds. The probe starts 5 minutes after the container starts (`pxc.livenessProbes.initialDelaySeconds: 300`). A node whose container started less than 5 minutes ago can stay outside the primary component until then. See [Health checks and probes](architecture-probes.md).
+Kubernetes probes handle failed nodes on their own, separately from the proxy. The *readiness* probe checks if a node is healthy. A healthy node is in the primary component and is `Synced` or a donor. If a node stays unhealthy for about 2.5 minutes, the readiness probe fails. Kubernetes then removes the Pod from the `cluster1-pxc` Service, and the proxy removes the node from its configuration.
+
+The *liveness* probe checks if a node is in the primary component. If a node stays outside it for about 30 seconds, the liveness probe fails, and Kubernetes restarts the `pxc` container. The liveness probe doesn't run during the first 5 minutes after the container starts. This delay is set via the `pxc.livenessProbe.initialDelaySeconds` option, 300 seconds by default. So a node that started less than 5 minutes ago isn't restarted, even if it is outside the primary component. See [Health checks and probes](architecture-probes.md).
 
 ### Rejoining the cluster
 
