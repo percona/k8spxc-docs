@@ -1,0 +1,20 @@
+### Applications can't connect after the upgrade
+
+**Symptom.** Applications fail to connect with the `Plugin 'mysql_native_password' is not loaded` error.
+
+**Cause.** The application user authenticates with `mysql_native_password`, which Percona XtraDB Cluster 8.4 turns off by default.
+
+**Fix.**
+
+1. Switch the user to `caching_sha2_password`. See [Check users for `mysql_native_password`](update-major-checklist.md#check-users-for-mysql_native_password).
+2. If you can't switch it now, add `mysql_native_password=ON` to the `[mysqld]` section of your [MySQL configuration](options.md). The Pods restart to apply it.
+
+### The Operator logs "downgrades are not supported"
+
+**Symptom.** The Operator log contains `skipping version update: version service returned an older PXC version and downgrades are not supported`.
+
+**Cause.** `upgradeOptions.apply` points to an 8.0 channel, such as `8.0-recommended`, but the cluster runs 8.4. The Operator doesn't downgrade the cluster and keeps the 8.4 images.
+
+**Fix.** Set `upgradeOptions.apply` to an 8.4 channel, or to `Disabled`. See [Automatic minor upgrades](update-automatic.md).
+
+For other issues, see [Initial troubleshooting](debug.md).
