@@ -885,7 +885,7 @@ In cases where the Pods require complex tuning the advanced option turns off the
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+| :material-text-long: subdoc     | |
 
 ### `pxc.tolerations`
 
@@ -2626,7 +2626,7 @@ Additional configuration options (see [Fluent Bit official documentation :octico
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+| :material-text-long: subdoc     | |
 
 ### `logcollector.resources.requests.memory`
 
