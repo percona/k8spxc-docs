@@ -69,6 +69,8 @@ The available metrics are:
 * `pxc_binlog_collector_last_processing_timestamp` - Records the timestamp of the last successful binlog collection operation.
 * `pxc_binlog_collector_last_upload_timestamp` - Records the timestamp of the last successful binlog upload to the storage
 * `pxc_binlog_collector_uploaded_total` - The total number of successfully uploaded binlogs
+* `pxc_binlog_collector_failure_total` - The total number of failed binlog collection cycles.
+* `pxc_binlog_collector_source_host` - The database node the collector reads binlogs from. The series for the current node has the value `1`, with the node name in the `host` label. Available starting with version 1.21.0.
 
 ### Gather metrics data
 
