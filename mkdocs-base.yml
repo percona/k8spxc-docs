@@ -233,7 +233,11 @@ nav:
             - "To a specific version": update-minor-set-version.md
             - "Automatic minor upgrades": update-automatic.md
             - "Manual upgrade": update_manually.md
-          - "Major upgrade from 8.0 to 8.4": update-major.md
+          - "Major upgrade":
+            - "Overview": update-major.md
+            - "Pre-upgrade checklist": update-major-checklist.md
+            - "Upgrade with a new cluster": update-major-new-cluster.md
+            - "Upgrade in place": update-major-in-place.md
           - "Upgrade Percona XtraDB Cluster on OpenShift": update_openshift.md
 
     - Configuration:
