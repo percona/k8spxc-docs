@@ -1,11 +1,11 @@
 ```json
 {
-   "apiVersion":"pxc.percona.com/v1-5-0",
+   "apiVersion":"pxc.percona.com/v1",
    "kind":"PerconaXtraDBCluster",
    "metadata":{
       "name":"cluster1",
       "finalizers":[
-         "delete-pxc-pods-in-order"
+         "percona.com/delete-pxc-pods-in-order"
       ]
    },
    "spec":{
@@ -13,7 +13,6 @@
       "vaultSecretName":"keyring-secret-vault",
       "sslSecretName":"my-cluster-ssl",
       "sslInternalSecretName":"my-cluster-ssl-internal",
-      "allowUnsafeConfigurations":true,
       "pxc":{
          "size":3,
          "image":"percona/percona-xtradb-cluster:8.0.19-10.1",
@@ -99,13 +98,21 @@
             {
                "name":"sat-night-backup",
                "schedule":"0 0 * * 6",
-               "keep":3,
+               "retention":{
+                  "type":"count",
+                  "count":3,
+                  "deleteFromStorage":true
+               },
                "storageName":"s3-us-west"
             },
             {
                "name":"daily-backup",
                "schedule":"0 0 * * *",
-               "keep":5,
+               "retention":{
+                  "type":"count",
+                  "count":5,
+                  "deleteFromStorage":true
+               },
                "storageName":"fs-pvc"
             }
          ]
