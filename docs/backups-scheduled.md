@@ -1,4 +1,4 @@
-# Making scheduled backups
+# Make scheduled backups
 
 Backups schedule is defined in the `backup` section of the Custom
 Resource and can be configured via the [deploy/cr.yaml :octicons-link-external-16:](https://github.com/percona/percona-xtradb-cluster-operator/blob/v{{release}}/deploy/cr.yaml)
@@ -18,6 +18,8 @@ file.
 
     * you can optionally define the retention policy for backups: how many 
        backups which should be kept in the storage.
+
+    * starting with version 1.21.0, you can optionally set the `backup.schedule.type` key to `full` or `incremental`. The default is `full`. See [Schedule incremental backups](#schedule-incremental-backups).
 
 Here is an example of the `deploy/cr.yaml` with a scheduled Saturday night
 backup kept on the Amazon S3 storage:
@@ -42,6 +44,44 @@ backup:
      storageName: s3-us-west
   ...
 ```
+
+## Schedule incremental backups
+
+!!! warning "Alpha feature"
+
+    Incremental backups are an alpha feature and aren't recommended for production use yet. Check the [requirements for incremental backups](backups-incremental.md#requirements) before you schedule them.
+
+To schedule incremental backups, define two schedules that use **the same** Amazon S3, S3-compatible or Azure storage: one with `type: full` and one with `type: incremental`. Each incremental backup builds on the latest full backup with the `Succeeded` status in that storage. To learn how these backups form chains, see [About incremental backups](backups-incremental.md).
+
+The following example makes a full backup every Sunday and an incremental backup every hour:
+
+```yaml
+...
+backup:
+  schedule:
+    - name: weekly-full
+      schedule: "0 2 * * 0"
+      storageName: s3-us-west
+      type: full
+      retention:
+        type: count
+        count: 4
+        deleteFromStorage: true
+    - name: hourly-incremental
+      schedule: "0 * * * *"
+      storageName: s3-us-west
+      type: incremental
+  ...
+```
+
+Retention works per chain:
+
+* Only full backups of this schedule count toward `retention.count`. In this example, the Operator keeps the four latest full backups. It doesn't count or delete full backups that you made on demand.
+* When the Operator deletes a full backup, it also deletes all incremental backups of its chain.
+
+Schedule the first full backup before the first incremental one. An incremental backup fails if no full backup with the `Succeeded` status exists in the storage.
+
+Avoid running both schedules at the same minute. When they start together, either backup can run first. If the incremental backup runs first, it goes to the chain of the previous full backup, which can be a full backup you made on demand.
 
 ## Verify a scheduled backup ran
 

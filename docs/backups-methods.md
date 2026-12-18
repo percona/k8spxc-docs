@@ -32,7 +32,7 @@ As with the SST method, the Operator uses one of the secondary Percona XtraDB Cl
 * **Better performance**: Direct access to data files without network overhead
 * **Easier troubleshooting**: The sidecar container runs continuously in the Percona XtraDB Cluster Pod, so you can check backup logs and status at any time. SST backups may fail with cryptic errors when a network issue occurs. This makes it difficult to diagnose the root cause or intervene to resolve problems.
 * **Native encryption**: Built-in support for encrypted backups with proper key management. This functionality is not yet available in version 1.19.0 but will be added in future releases.
-* **Incremental backups**: Make your backups more efficient by saving only the data that has changed since the last backup, rather than copying the entire database each time. This reduces the amount of backup storage required and allows you to take backups more frequently with less impact on performance. This functionality is not yet available in version 1.19.0 but will be added in future releases.
+* **Incremental backups** (alpha feature): Save only the data that changed since the previous backup, instead of copying the whole database each time. This reduces the backup storage you need and speeds up point-in-time recovery. Available starting with version 1.21.0. See [About incremental backups](backups-incremental.md).
 
 **Limitations:**
 

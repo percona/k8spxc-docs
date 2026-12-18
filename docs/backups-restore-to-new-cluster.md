@@ -159,6 +159,49 @@ You can [already define](backups-storage.md) the storage where the backup is sto
 
 3. Spot-check the data you expected the backup to contain, then configure the main storage within the target cluster's `cr.yaml` so you can make subsequent backups from the new cluster.
 
+## Restore from an incremental backup
+
+Restore an incremental backup the same way as a full one, with the storage defined in the restore object. Set `destination` to the destination of the incremental backup. The Operator finds its full backup and the rest of the chain in the same storage, so the whole chain must be there. To learn how chains work, see [About incremental backups](backups-incremental.md).
+
+Before you start, read the [incremental backup requirements](backups-incremental.md#requirements) and [limitations](backups-incremental.md#limitations).
+
+=== "S3-compatible storage"
+
+    ```yaml
+    apiVersion: pxc.percona.com/v1
+    kind: PerconaXtraDBClusterRestore
+    metadata:
+      name: restore1
+    spec:
+      pxcCluster: cluster1
+      backupSource:
+        verifyTLS: true
+        destination: s3://S3-BUCKET-NAME/cluster1-2026-12-01-10:00:00-full.incr/cluster1-2026-12-01-11:00:00-incr
+        s3:
+          bucket: S3-BUCKET-NAME
+          credentialsSecret: my-cluster-name-backup-s3
+          region: us-west-2
+          endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
+    ```
+
+=== "Azure Blob storage"
+
+    ```yaml
+    apiVersion: pxc.percona.com/v1
+    kind: PerconaXtraDBClusterRestore
+    metadata:
+      name: restore1
+    spec:
+      pxcCluster: cluster1
+      backupSource:
+        destination: azure://AZURE-CONTAINER-NAME/cluster1-2026-12-01-10:00:00-full.incr/cluster1-2026-12-01-11:00:00-incr
+        azure:
+          container: AZURE-CONTAINER-NAME
+          credentialsSecret: my-cluster-azure-secret
+    ```
+
+After the restore, make a full backup on the new cluster before you make incremental backups there.
+
 ## Restore the cluster with point-in-time recovery
 
 See [Restore with point-in-time recovery](backups-pitr-restore.md). The storage requirements on this page still apply — PITR to a different Kubernetes cluster needs the binlogs in cloud storage, the same as the full backup.
