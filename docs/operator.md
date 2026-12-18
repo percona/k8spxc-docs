@@ -416,6 +416,30 @@ Turns [Automatic Crash Recovery](recovery.md#automatic-crash-recovery) on or off
 | ----------- | ---------- |
 | :material-toggle-switch-outline: boolean     | `true` |
 
+### `pxc.autoConfig.enabled`
+
+Turns [automatic configuration tuning](autoconfig.md) on or off. When it is on, `pxc.autoConfig.version` and both CPU and memory in `pxc.resources` are required. Available starting with version 1.21.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `true` |
+
+### `pxc.autoConfig.loadType`
+
+The workload profile that [automatic configuration tuning](autoconfig.md#choose-a-workload-profile) calculates the configuration for. Supported values are `mostlyReads`, `someWrites`, `equalReadsWrites` and `heavyWrites`. The default is `someWrites`. Refer to [Choose a workload profile](autoconfig.md#choose-a-workload-profile) for details.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `someWrites` |
+
+### `pxc.autoConfig.version`
+
+The Percona XtraDB Cluster version that [automatic configuration tuning](autoconfig.md#keep-the-version-in-sync) calculates the configuration for, in the `<major>.<minor>.<patch>` format. It doesn't change the deployed image. It must match the version of your `pxc.image`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `{{ pxc84recommended.split('-')[0] }}` |
+
 ### `pxc.sstRetryCount`
 
 Limits how many State Snapshot Transfer (SST) retries a joining node can perform before it stops retrying and remains running but unready.

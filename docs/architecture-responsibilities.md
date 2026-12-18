@@ -81,7 +81,8 @@ For each area in detail, see [Responsibilities by area](operator-boundaries.md).
 * A preferred list of SST donors that excludes `cluster1-pxc-0` (the HAProxy writer) and the node with the highest number.
 * `pc.weight=10`, unless you set it yourself.
 * Encryption of replication traffic when internal TLS certificates exist.
-* `innodb_buffer_pool_size` and `max_connections` calculated from the Pod resources, unless you set them yourself. This requires a memory limit (`pxc.resources.limits.memory`). See [Auto-tuning MySQL options](options.md#auto-tuning-mysql-options).
+* `innodb_buffer_pool_size` and `max_connections` calculated from the memory limit (`pxc.resources.limits.memory`), unless you set them yourself. See [Auto-tuning MySQL options](options.md#auto-tuning-mysql-options). With [automatic configuration tuning](autoconfig.md) turned on, a full MySQL and Galera configuration calculated from the CPU, memory and workload profile instead.
+* Configuration changes applied to the running nodes with `SET GLOBAL` where MySQL allows it, and with a rolling restart otherwise. See [Dynamic configuration](options.md#dynamic-configuration).
 
 **Health as the Pod probes see it:**
 
