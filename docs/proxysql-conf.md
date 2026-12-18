@@ -254,6 +254,10 @@ Use the [ProxySQL admin interface :octicons-link-external-16:](https://www.perco
     kubectl exec -it cluster1-proxysql-0 -- mysql -h127.0.0.1 -P6032 -uproxyadmin -padmin_password
     ```
 
+## Health checks for ProxySQL Pods
+
+Starting with version 1.21.0, the Operator adds readiness and liveness probes to the ProxySQL containers. A ProxySQL Pod is ready only while ProxySQL has at least one online database node, and a hung ProxySQL is restarted. See [Health checks and probes](architecture-probes.md#proxysql-pods) for what the probes check, their default timings, and how to change them with the `proxysql.readinessProbe` and `proxysql.livenessProbe` options.
+
 ## ProxySQL scheduler (tech preview)
 
 By default, the Operator uses the internal ProxySQL scheduler for load balancing. In some cases, this scheduler may not fully recognize the cluster topology, directing both read and write traffic to the primary Pod. This can reduce scalability and efficiency and may increase the risk of overload and downtime.

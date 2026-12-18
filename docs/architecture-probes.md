@@ -15,7 +15,7 @@ The examples use a cluster named `cluster1`.
 
 ## What the probes check
 
-The Operator sets the probes for the `pxc` and `haproxy` containers. The probe scripts are shell scripts that log in as the `monitor` [system user](users.md#system-users) and run a query.
+The Operator sets the probes for the `pxc` and `haproxy` containers. Starting with version 1.21.0, the Operator sets the probes for the `proxysql` container. The probe scripts are shell scripts that log in to the database or the proxy and run a query. The `pxc` and `haproxy` scripts log in as the `monitor` [system user](users.md#system-users).
 
 ### Percona XtraDB Cluster Pods
 
@@ -48,7 +48,14 @@ Both probes run `SELECT 1` through HAProxy itself, on its admin port 33062. HAPr
 
 ### ProxySQL Pods
 
-The ProxySQL containers have no readiness or liveness probes. A ProxySQL Pod is ready as soon as its containers are running.
+Starting with version 1.21.0, both probes connect to the ProxySQL admin interface on port 6032 inside the container. They log in as the `proxyadmin` [system user](users.md#system-users), with the password from the Operator's internal copy of the users Secret, which the Operator mounts into the container.
+
+* The **readiness probe** checks that ProxySQL has at least one database node `ONLINE` in its reader or writer hostgroup. So a ProxySQL Pod is ready only while it can send queries to at least one node.
+* The **liveness probe** runs `SELECT 1` on the admin interface. It checks that ProxySQL itself responds, not the database nodes behind it. This means ProxySQL restarts only when it hangs itself, not because of a database outage.
+
+The probes work the same way with the [ProxySQL scheduler](proxysql-conf.md#proxysql-scheduler-tech-preview) turned on.
+
+With `crVersion` earlier than 1.21.0, the ProxySQL containers have no probes, and a ProxySQL Pod is ready as soon as its containers are running.
 
 ## Default timings
 
@@ -58,6 +65,8 @@ The ProxySQL containers have no readiness or liveness probes. A ProxySQL Pod is 
 | `pxc` | Liveness | 300 s | 10 s | 5 s | 3 | about 30 seconds, counted after the initial delay |
 | `haproxy` | Readiness | 15 s | 5 s | 1 s | 3 | about 15 seconds |
 | `haproxy` | Liveness | 60 s | 30 s | 5 s | 4 | about 2 minutes |
+| `proxysql` | Readiness | 15 s | 5 s | 5 s | 3 | about 15 seconds |
+| `proxysql` | Liveness | 60 s | 30 s | 5 s | 4 | about 2 minutes |
 
 The probe scripts use `timeoutSeconds` as the timeout for their own query, minus one second for the `pxc` container. A `pxc` liveness check fails if `mysqld` doesn't answer within 4 seconds.
 
@@ -106,7 +115,7 @@ The same applies to HAProxy and ProxySQL Pods with their PodDisruptionBudgets.
 The Operator reads Pod readiness, too:
 
 * **Cluster status.** The cluster is `ready` only when every database and proxy Pod is ready. When one Pod becomes not ready, the cluster goes back to `initializing`, and everything that waits for a `ready` cluster waits as well: scheduled backups, creation of custom users, automatic upgrades. See [What `ready` means](architecture-reconciliation.md#what-ready-means).
-* **[Smart Update](glossary.md#smart-update).** After it restarts a Pod, the Operator waits until the `pxc` container is ready, and then until the node is `Synced`, before it moves on. It waits for up to 2 hours, or for `pxc.livenessProbes.initialDelaySeconds` seconds if you changed that value from the default 300. See [How Smart Update works](architecture-reconciliation.md#how-smart-update-works).
+* **[Smart Update](glossary.md#smart-update).** After it restarts a Pod, the Operator waits until the `pxc` container is ready, and then until the node is `Synced`, before it moves on. It waits for up to 2 hours, or for `pxc.livenessProbe.initialDelaySeconds` seconds if you changed that value from the default 300. See [How Smart Update works](architecture-reconciliation.md#how-smart-update-works).
 * **Database connections.** When the Operator needs to query the database directly, for example to read the server version or to set up [cross-site replication](replication.md), it connects only to ready Pods.
 
 ## Who acts on liveness
@@ -124,21 +133,25 @@ The probes act on their own, and they don't know what you are doing on the node.
 * **Manual maintenance on a running node.** Anything that takes the node out of the primary component for more than about 30 seconds gets the container restarted: disconnecting the node from the cluster, changing the Galera provider settings, or stopping `mysqld`. To work on a node without `mysqld` running, use the `sleep-forever` file. See [Avoid the restart-on-fail loop](debug-shell.md#avoid-the-restart-on-fail-loop-for-percona-xtradb-cluster-containers).
 * **The `monitor` user.** Every probe logs in as `monitor` through the admin port 33062. If you change its password directly in MySQL instead of in the users Secret, drop it, or lock it, the probes fail on every node: all database Pods become not ready and are restarted one after another. Change system user passwords only through the Secret. See [System users](users.md#system-users).
 * **A full outage behind HAProxy.** When no database node is healthy, every HAProxy Pod becomes not ready, so the `cluster1-haproxy` Service has no endpoints and clients get connection errors instead of MySQL errors. After about 2 minutes, the HAProxy containers start restarting as well. These restarts are a consequence of the database outage, not its cause.
+* **A full outage behind ProxySQL.** When no database node is `ONLINE` in ProxySQL, every ProxySQL Pod becomes not ready after about 15 seconds, so the `cluster1-proxysql` Service has no endpoints and clients get connection errors. Unlike HAProxy, the ProxySQL containers don't restart, and the Pods become ready again as soon as a node is back.
+* **The `proxyadmin` user.** The ProxySQL probes log in as `proxyadmin`. Change its password only through the users Secret. If you change it directly in ProxySQL, the probes can't log in and fail. See [System users](users.md#system-users).
 * **A Pod that stays not ready.** It blocks node drains, ordered start of the Pods after it, the Smart Update, and everything that waits for a `ready` cluster.
 
 ## Tune the probes
 
-Change the probe settings in the [Custom Resource](glossary.md#custom-resource) with the `pxc.readinessProbes`, `pxc.livenessProbes`, `haproxy.readinessProbes` and `haproxy.livenessProbes` subsections. See [Custom Resource options](operator.md#pxcreadinessprobesinitialdelayseconds).
+Change the probe settings in the [Custom Resource](glossary.md#custom-resource) with the `pxc.readinessProbe`, `pxc.livenessProbe`, `haproxy.readinessProbe`, `haproxy.livenessProbe`, `proxysql.readinessProbe` and `proxysql.livenessProbe` subsections. See [Custom Resource options](operator.md#pxcreadinessprobeinitialdelayseconds).
 
+* Starting with version 1.21.0, these subsections have singular names. The plural names, such as `pxc.readinessProbes`, are deprecated and will be removed in version 1.24.0. If you set both, the Operator uses the singular one. Rename them in your Custom Resource.
 * Probe settings are part of the Pod template. Changing them restarts the Pods with your [update strategy](architecture-reconciliation.md#update-strategies).
-* If heavy load makes the liveness probe time out, raise `pxc.livenessProbes.timeoutSeconds` or `failureThreshold` rather than turning the probe off. The scripts use the new timeout for their query, too.
-* If `mysqld` needs more than 5 minutes to start and the start-up isn't covered by the probe exceptions above, raise `pxc.livenessProbes.initialDelaySeconds`. Note that this value also limits how long the Smart Update waits for each Pod.
+* If heavy load makes the liveness probe time out, raise `pxc.livenessProbe.timeoutSeconds` or `failureThreshold` rather than turning the probe off. The scripts use the new timeout for their query, too.
+* If `mysqld` needs more than 5 minutes to start and the start-up isn't covered by the probe exceptions above, raise `pxc.livenessProbe.initialDelaySeconds`. Note that this value also limits how long the Smart Update waits for each Pod.
 
 ## Where to look if probes fail
 
 * `kubectl describe pod cluster1-pxc-0` shows the probe settings and, under `Events`, the `Readiness probe failed` and `Liveness probe failed` messages.
 * `kubectl get pod cluster1-pxc-0` shows the restart count. If the events contain `Container pxc failed liveness probe, will be restarted`, the kubelet restarted the container; it was not a `mysqld` crash.
 * `kubectl get events --sort-by=.lastTimestamp | grep -i probe` lists probe failures across the cluster.
+* `kubectl describe pod cluster1-proxysql-0` shows the ProxySQL probe failures. `kubectl exec -it cluster1-proxysql-0 -c proxysql -- mysql -h127.0.0.1 -P6032 -uproxyadmin -p -e "SELECT hostgroup_id, hostname, status FROM runtime_mysql_servers"` shows which database nodes ProxySQL sees as `ONLINE`.
 * `kubectl get endpoints cluster1-pxc` shows which database Pods are ready and visible to the proxies.
 * `kubectl get pdb` shows how many disruptions each PodDisruptionBudget allows right now.
 * More symptoms and the layer that owns each: [Initial troubleshooting](debug.md#where-to-look-first).

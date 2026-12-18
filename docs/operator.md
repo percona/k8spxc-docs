@@ -587,7 +587,7 @@ For the [cross-site replication](replication.md) Replica cluster, this key shoul
 
 Adds a delay before a run check to verify the application is ready to process traffic.
 
-This field is deprecated and will be removed in version 1.22.0. Use the [`pxc.readinessProbes.initialDelaySeconds`](#pxcreadinessprobesinitialdelayseconds) option instead.
+This field is deprecated and will be removed in version 1.22.0. Use the [`pxc.readinessProbe.initialDelaySeconds`](#pxcreadinessprobeinitialdelayseconds) option instead.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -597,7 +597,7 @@ This field is deprecated and will be removed in version 1.22.0. Use the [`pxc.re
 
 Adds a delay before the run check ensures the application is healthy and capable of processing requests. 
 
-This field is deprecated and will be removed in version 1.22.0. Use the [`pxc.livenessProbes.initialDelaySeconds`](#pxclivenessprobesinitialdelayseconds) option instead.
+This field is deprecated and will be removed in version 1.22.0. Use the [`pxc.livenessProbe.initialDelaySeconds`](#pxclivenessprobeinitialdelayseconds) option instead.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -651,7 +651,27 @@ The [Kubernetes annotations :octicons-link-external-16:](https://kubernetes.io/d
 | ----------- | ---------- |
 | :material-label-outline: label     | `rack: rack-22` |
 
-### `pxc.readinessProbes.initialDelaySeconds`
+### `pxc.readinessProbes`
+
+Deprecated name of the [`pxc.readinessProbe`](#pxcreadinessprobeinitialdelayseconds) options. The Operator still reads it: if you set only `pxc.readinessProbes`, the Operator uses its values. If you set both, the Operator uses `pxc.readinessProbe` and ignores `pxc.readinessProbes`.
+
+This field is deprecated starting with version 1.21.0 and will be removed in version 1.24.0. Use `pxc.readinessProbe` instead.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+
+### `pxc.livenessProbes`
+
+Deprecated name of the [`pxc.livenessProbe`](#pxclivenessprobeinitialdelayseconds) options. The Operator still reads it: if you set only `pxc.livenessProbes`, the Operator uses its values. If you set both, the Operator uses `pxc.livenessProbe` and ignores `pxc.livenessProbes`.
+
+This field is deprecated starting with version 1.21.0 and will be removed in version 1.24.0. Use `pxc.livenessProbe` instead.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+
+### <a name="pxcreadinessprobesinitialdelayseconds"></a>`pxc.readinessProbe.initialDelaySeconds`
 
 Number of seconds to wait before performing the first [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -659,7 +679,7 @@ Number of seconds to wait before performing the first [readiness probe :octicons
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `15` |
 
-### `pxc.readinessProbes.timeoutSeconds`
+### <a name="pxcreadinessprobestimeoutseconds"></a>`pxc.readinessProbe.timeoutSeconds`
 
 Number of seconds after which the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out.
 
@@ -667,7 +687,7 @@ Number of seconds after which the [readiness probe :octicons-link-external-16:](
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `15` |
 
-### `pxc.readinessProbes.periodSeconds`
+### <a name="pxcreadinessprobesperiodseconds"></a>`pxc.readinessProbe.periodSeconds`
 
 How often (in seconds) to perform the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -675,7 +695,7 @@ How often (in seconds) to perform the [readiness probe :octicons-link-external-1
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `30` |
 
-### `pxc.readinessProbes.successThreshold`
+### <a name="pxcreadinessprobessuccessthreshold"></a>`pxc.readinessProbe.successThreshold`
 
 Minimum consecutive successes for the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) to be considered successful after having failed.
 
@@ -683,7 +703,7 @@ Minimum consecutive successes for the [readiness probe :octicons-link-external-1
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `1` |
 
-### `pxc.readinessProbes.failureThreshold`
+### <a name="pxcreadinessprobesfailurethreshold"></a>`pxc.readinessProbe.failureThreshold`
 
 When the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) fails, Kubernetes will try this number of times before marking the Pod Unready.
 
@@ -691,7 +711,7 @@ When the [readiness probe :octicons-link-external-16:](https://kubernetes.io/doc
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `5` |
 
-### `pxc.livenessProbes.initialDelaySeconds`
+### <a name="pxclivenessprobesinitialdelayseconds"></a>`pxc.livenessProbe.initialDelaySeconds`
 
 Number of seconds to wait before performing the first [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -699,7 +719,7 @@ Number of seconds to wait before performing the first [liveness probe :octicons-
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `300` |
 
-### `pxc.livenessProbes.timeoutSeconds`
+### <a name="pxclivenessprobestimeoutseconds"></a>`pxc.livenessProbe.timeoutSeconds`
 
 Number of seconds after which the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out.
 
@@ -707,7 +727,7 @@ Number of seconds after which the [liveness probe :octicons-link-external-16:](h
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `5` |
 
-### `pxc.livenessProbes.periodSeconds`
+### <a name="pxclivenessprobesperiodseconds"></a>`pxc.livenessProbe.periodSeconds`
 
 How often (in seconds) to perform the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -715,7 +735,7 @@ How often (in seconds) to perform the [liveness probe :octicons-link-external-16
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `10` |
 
-### `pxc.livenessProbes.successThreshold`
+### <a name="pxclivenessprobessuccessthreshold"></a>`pxc.livenessProbe.successThreshold`
 
 Minimum consecutive successes for the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) to be considered successful after having failed.
 
@@ -723,7 +743,7 @@ Minimum consecutive successes for the [liveness probe :octicons-link-external-16
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `1` |
 
-### `pxc.livenessProbes.failureThreshold`
+### <a name="pxclivenessprobesfailurethreshold"></a>`pxc.livenessProbe.failureThreshold`
 
 When the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) fails, Kubernetes will try this number of times before restarting the container.
 
@@ -1174,7 +1194,7 @@ The [Kubernetes imagePullSecrets :octicons-link-external-16:](https://kubernetes
 
 Adds a delay before a run check to verify the application is ready to process traffic. 
 
-This field is deprecated and will be removed in version 1.22.0. Use the [`haproxy.readinessProbes.initialDelaySeconds`](#haproxyreadinessprobesinitialdelayseconds) option instead.
+This field is deprecated and will be removed in version 1.22.0. Use the [`haproxy.readinessProbe.initialDelaySeconds`](#haproxyreadinessprobeinitialdelayseconds) option instead.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1184,7 +1204,7 @@ This field is deprecated and will be removed in version 1.22.0. Use the [`haprox
 
 Adds a delay before the run check ensures the application is healthy and capable of processing requests.
 
-This field is deprecated and will be removed in version 1.22.0. Use the [`haproxy.livenessProbes.initialDelaySeconds`](#haproxylivenessprobesinitialdelayseconds) option instead.
+This field is deprecated and will be removed in version 1.22.0. Use the [`haproxy.livenessProbe.initialDelaySeconds`](#haproxylivenessprobeinitialdelayseconds) option instead.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1214,7 +1234,27 @@ The [Kubernetes annotations :octicons-link-external-16:](https://kubernetes.io/d
 | ----------- | ---------- |
 | :material-label-outline: label     | `rack: rack-22` |
 
-### `haproxy.readinessProbes.initialDelaySeconds`
+### `haproxy.readinessProbes`
+
+Deprecated name of the [`haproxy.readinessProbe`](#haproxyreadinessprobeinitialdelayseconds) options. The Operator still reads it: if you set only `haproxy.readinessProbes`, the Operator uses its values. If you set both, the Operator uses `haproxy.readinessProbe` and ignores `haproxy.readinessProbes`.
+
+This field is deprecated starting with version 1.21.0 and will be removed in version 1.24.0. Use `haproxy.readinessProbe` instead.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+
+### `haproxy.livenessProbes`
+
+Deprecated name of the [`haproxy.livenessProbe`](#haproxylivenessprobeinitialdelayseconds) options. The Operator still reads it: if you set only `haproxy.livenessProbes`, the Operator uses its values. If you set both, the Operator uses `haproxy.livenessProbe` and ignores `haproxy.livenessProbes`.
+
+This field is deprecated starting with version 1.21.0 and will be removed in version 1.24.0. Use `haproxy.livenessProbe` instead.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+
+### <a name="haproxyreadinessprobesinitialdelayseconds"></a>`haproxy.readinessProbe.initialDelaySeconds`
 
 Number of seconds to wait before performing the first [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -1222,7 +1262,7 @@ Number of seconds to wait before performing the first [readiness probe :octicons
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `15` |
 
-### `haproxy.readinessProbes.timeoutSeconds`
+### <a name="haproxyreadinessprobestimeoutseconds"></a>`haproxy.readinessProbe.timeoutSeconds`
 
 Number of seconds after which the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out.
 
@@ -1230,7 +1270,7 @@ Number of seconds after which the [readiness probe :octicons-link-external-16:](
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `1` |
 
-### `haproxy.readinessProbes.periodSeconds`
+### <a name="haproxyreadinessprobesperiodseconds"></a>`haproxy.readinessProbe.periodSeconds`
 
 How often (in seconds) to perform the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -1238,7 +1278,7 @@ How often (in seconds) to perform the [readiness probe :octicons-link-external-1
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `5` |
 
-### `haproxy.readinessProbes.successThreshold`
+### <a name="haproxyreadinessprobessuccessthreshold"></a>`haproxy.readinessProbe.successThreshold`
 
 Minimum consecutive successes for the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) to be considered successful after having failed.
 
@@ -1246,7 +1286,7 @@ Minimum consecutive successes for the [readiness probe :octicons-link-external-1
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `1` |
 
-### `haproxy.readinessProbes.failureThreshold`
+### <a name="haproxyreadinessprobesfailurethreshold"></a>`haproxy.readinessProbe.failureThreshold`
 
 When the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) fails, Kubernetes will try this number of times before marking the Pod Unready.
 
@@ -1270,7 +1310,7 @@ Specifies whether Service for HAProxy should [route external traffic to cluster-
 | ----------- | ---------- |
 | :material-code-string: string     | `Cluster` |
 
-### `haproxy.livenessProbes.initialDelaySeconds`
+### <a name="haproxylivenessprobesinitialdelayseconds"></a>`haproxy.livenessProbe.initialDelaySeconds`
 
 Number of seconds to wait before performing the first [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -1278,7 +1318,7 @@ Number of seconds to wait before performing the first [liveness probe :octicons-
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `60` |
 
-### `haproxy.livenessProbes.timeoutSeconds`
+### <a name="haproxylivenessprobestimeoutseconds"></a>`haproxy.livenessProbe.timeoutSeconds`
 
 Number of seconds after which the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out.
 
@@ -1286,7 +1326,7 @@ Number of seconds after which the [liveness probe :octicons-link-external-16:](h
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `5` |
 
-### `haproxy.livenessProbes.periodSeconds`
+### <a name="haproxylivenessprobesperiodseconds"></a>`haproxy.livenessProbe.periodSeconds`
 
 How often (in seconds) to perform the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -1294,7 +1334,7 @@ How often (in seconds) to perform the [liveness probe :octicons-link-external-16
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `30` |
 
-### `haproxy.livenessProbes.successThreshold`
+### <a name="haproxylivenessprobessuccessthreshold"></a>`haproxy.livenessProbe.successThreshold`
 
 Minimum consecutive successes for the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) to be considered successful after having failed.
 
@@ -1445,7 +1485,7 @@ If available it makes a [topologyKey :octicons-link-external-16:](https://kubern
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-text-long: subdoc     | |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
 
 ### `haproxy.tolerations`
 
@@ -1919,6 +1959,87 @@ The [Kubernetes annotations :octicons-link-external-16:](https://kubernetes.io/d
 | ----------- | ---------- |
 | :material-label-outline: label     | `rack: rack-22` |
 
+
+### `proxysql.readinessProbe.initialDelaySeconds`
+
+Number of seconds to wait before performing the first [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `15` |
+
+### `proxysql.readinessProbe.timeoutSeconds`
+
+Number of seconds after which the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out. Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `5` |
+
+### `proxysql.readinessProbe.periodSeconds`
+
+How often (in seconds) to perform the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `5` |
+
+### `proxysql.readinessProbe.successThreshold`
+
+Minimum consecutive successes for the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) to be considered successful after having failed. Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `1` |
+
+### `proxysql.readinessProbe.failureThreshold`
+
+When the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) fails, Kubernetes will try this number of times before marking the Pod Unready. Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `3` |
+
+### `proxysql.livenessProbe.initialDelaySeconds`
+
+Number of seconds to wait before performing the first [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `60` |
+
+### `proxysql.livenessProbe.timeoutSeconds`
+
+Number of seconds after which the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out. Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `5` |
+
+### `proxysql.livenessProbe.periodSeconds`
+
+How often (in seconds) to perform the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `30` |
+
+### `proxysql.livenessProbe.successThreshold`
+
+Minimum consecutive successes for the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) to be considered successful after having failed. Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `1` |
+
+### `proxysql.livenessProbe.failureThreshold`
+
+When the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) fails, Kubernetes will try this number of times before restarting the container. Available starting with `crVersion` 1.21.0. See [Health checks and probes](architecture-probes.md#proxysql-pods).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int     | `4` |
+
 ### `proxysql.expose.enabled`
 
 Enable or disable exposing ProxySQL nodes with dedicated IP addresses.
@@ -2236,7 +2357,7 @@ If available it makes a [topologyKey :octicons-link-external-16:](https://kubern
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-text-long: subdoc     | |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
 
 ### `proxysql.tolerations`
 
@@ -2695,7 +2816,27 @@ A custom [Kubernetes Security Context for a Container :octicons-link-external-16
 | ----------- | ---------- |
 | :material-text-long: subdoc     | `privileged: false` |
 
-### `pmm.readinessProbes.initialDelaySeconds`
+### `pmm.readinessProbes`
+
+Deprecated name of the [`pmm.readinessProbe`](#pmmreadinessprobeinitialdelayseconds) options. The Operator still reads it: if you set only `pmm.readinessProbes`, the Operator uses its values. If you set both, the Operator uses `pmm.readinessProbe` and ignores `pmm.readinessProbes`.
+
+This field is deprecated starting with version 1.21.0 and will be removed in version 1.24.0. Use `pmm.readinessProbe` instead.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+
+### `pmm.livenessProbes`
+
+Deprecated name of the [`pmm.livenessProbe`](#pmmlivenessprobeinitialdelayseconds) options. The Operator still reads it: if you set only `pmm.livenessProbes`, the Operator uses its values. If you set both, the Operator uses `pmm.livenessProbe` and ignores `pmm.livenessProbes`.
+
+This field is deprecated starting with version 1.21.0 and will be removed in version 1.24.0. Use `pmm.livenessProbe` instead.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
+
+### <a name="pmmreadinessprobesinitialdelayseconds"></a>`pmm.readinessProbe.initialDelaySeconds`
 
 The number of seconds to wait before performing the first [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -2703,7 +2844,7 @@ The number of seconds to wait before performing the first [readiness probe :octi
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `15` |
 
-### `pmm.readinessProbes.timeoutSeconds`
+### <a name="pmmreadinessprobestimeoutseconds"></a>`pmm.readinessProbe.timeoutSeconds`
 
 The number of seconds after which the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out.
 
@@ -2711,7 +2852,7 @@ The number of seconds after which the [readiness probe :octicons-link-external-1
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `15` |
 
-### `pmm.readinessProbes.periodSeconds`
+### <a name="pmmreadinessprobesperiodseconds"></a>`pmm.readinessProbe.periodSeconds`
 
 How often to perform the [readiness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Measured in seconds.
 
@@ -2719,7 +2860,7 @@ How often to perform the [readiness probe :octicons-link-external-16:](https://k
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `30` |
 
-### `pmm.readinessProbes.successThreshold`
+### <a name="pmmreadinessprobessuccessthreshold"></a>`pmm.readinessProbe.successThreshold`
 
 The number of successful probes required to mark the container successful.
 
@@ -2727,7 +2868,7 @@ The number of successful probes required to mark the container successful.
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `1` |
 
-### `pmm.readinessProbes.failureThreshold`
+### <a name="pmmreadinessprobesfailurethreshold"></a>`pmm.readinessProbe.failureThreshold`
 
 The number of failed probes required to mark the container unready.
 
@@ -2735,7 +2876,7 @@ The number of failed probes required to mark the container unready.
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `5` |
 
-### `pmm.livenessProbes.initialDelaySeconds`
+### <a name="pmmlivenessprobesinitialdelayseconds"></a>`pmm.livenessProbe.initialDelaySeconds`
 
 The number of seconds to wait before performing the first [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
@@ -2743,7 +2884,7 @@ The number of seconds to wait before performing the first [liveness probe :octic
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `300` |
 
-### `pmm.livenessProbes.timeoutSeconds`
+### <a name="pmmlivenessprobestimeoutseconds"></a>`pmm.livenessProbe.timeoutSeconds`
 
 The number of seconds after which the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) times out.
 
@@ -2751,7 +2892,7 @@ The number of seconds after which the [liveness probe :octicons-link-external-16
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `5` |
 
-### `pmm.livenessProbes.periodSeconds`
+### <a name="pmmlivenessprobesperiodseconds"></a>`pmm.livenessProbe.periodSeconds`
 
 How often to perform the [liveness probe :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Measured in seconds.
 
@@ -2759,7 +2900,7 @@ How often to perform the [liveness probe :octicons-link-external-16:](https://ku
 | ----------- | ---------- |
 | :material-numeric-1-box: int     | `10` |
 
-### `pmm.livenessProbes.successThreshold`
+### <a name="pmmlivenessprobessuccessthreshold"></a>`pmm.livenessProbe.successThreshold`
 
 The number of successful probes required to mark the container successful.
 
@@ -2768,7 +2909,7 @@ The number of successful probes required to mark the container successful.
 | :material-numeric-1-box: int     | `1` |
 
 
-### `pmm.livenessProbes.failureThreshold`
+### <a name="pmmlivenessprobesfailurethreshold"></a>`pmm.livenessProbe.failureThreshold`
 
 The number of failed probes required to mark the container unhealthy.
 
@@ -3119,7 +3260,7 @@ The Operator [node affinity :octicons-link-external-16:](https://kubernetes.io/d
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-text-long: subdoc     | |
+| :material-text-long: subdoc     | <pre>timeoutSeconds: 5</pre> |
 
 ### `backup.storages.STORAGE-NAME.tolerations`
 
