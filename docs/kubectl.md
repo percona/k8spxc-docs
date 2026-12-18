@@ -22,6 +22,7 @@ To install Percona XtraDB Cluster, you need the following:
         * [Create and configure the GKE cluster](gke.md)
         * [Set up Amazon Elastic Kubernetes Service](eks.md)
         * [Create and configure the AKS cluster](aks.md)
+        * [Create the RKE2 cluster](rke2.md#create-the-rke2-cluster)
 
 ## Procedure
 
