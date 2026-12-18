@@ -178,9 +178,6 @@
                               },
                               "f:serverHost":{
 
-                              },
-                              "f:serverUser":{
-
                               }
                            },
                            "f:proxysql":{

@@ -124,10 +124,7 @@ curl -k -v -XPOST "https://$API_SERVER/apis/pxc.percona.com/v{{ apiversion }}/na
 > 1. serverHost (String, min-length: 1) : `service name for monitoring`
 
 
-> 2. serverUser (String, min-length: 1) : `name of pmm user`
-
-
-> 3. image (String, min-length: 1) : `name of pmm image`
+> 2. image (String, min-length: 1) : `name of pmm image`
 
 > backup:
 

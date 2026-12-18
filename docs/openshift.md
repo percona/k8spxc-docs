@@ -218,7 +218,6 @@ By default, the Operator generates users Secrets automatically, so you don't hav
     xtrabackup: backup_password
     monitor: monitory
     proxyadmin: admin_password
-    #  pmmserverkey: my_pmm_server_key
     #  pmmservertoken: my_pmm_server_token
     operator: operatoradmin
     replication: repl_password
