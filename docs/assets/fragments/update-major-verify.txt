@@ -1,0 +1,37 @@
+1. Check that the cluster state is `ready`:
+
+    ```bash
+    kubectl get pxc <cluster-name> -n <namespace>
+    ```
+
+2. Check the version and the installed components on every node. Repeat the command for each Pod:
+
+    ```bash
+    kubectl exec -it <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
+      mysql -uroot -p -e "SELECT @@version; SELECT component_urn FROM mysql.component;"
+    ```
+
+    The version starts with `8.4`. The component list includes `file://component_binlog_utils_udf` and `file://component_audit_log_filter`.
+
+3. Check the health of the cluster on every node. Repeat the command for each Pod:
+
+    ```bash
+    kubectl exec -it <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
+      mysql -uroot -p -e "SHOW GLOBAL STATUS WHERE Variable_name IN ('wsrep_cluster_status', 'wsrep_cluster_size', 'wsrep_local_state_comment', 'wsrep_ready', 'wsrep_connected');"
+    ```
+
+    The node is healthy when it shows the following values:
+
+    | Variable | Expected value |
+    | -------- | -------------- |
+    | `wsrep_cluster_status` | `Primary` |
+    | `wsrep_cluster_size` | The number of nodes, `pxc.size` in your Custom Resource |
+    | `wsrep_local_state_comment` | `Synced` |
+    | `wsrep_ready` | `ON` |
+    | `wsrep_connected` | `ON` |
+
+    <!-- Verification: Dhruthi's comment on Mayank's page, based on Galera docs. NOT live-tested. Validate in a cluster before publishing. -->
+
+4. Check that your applications connect and read their data.
+
+<!-- Verification: code-confirmed from the e2e test major-version-upgrade: version check, data check, binlog collection, backup and PITR restore on 8.4. Not live-tested by docs. -->
