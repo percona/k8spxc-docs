@@ -306,7 +306,7 @@ nav:
                 - "Restore with point-in-time recovery": backups-pitr-restore.md
                 - "Find a GTID for point-in-time recovery": backups-pitr-find-gtid.md
               - Migrate data:
-                  - "Use backups to move an external database to Kubernetes": backups-move-from-external-db.md
+                  - "Migrate an external database to Kubernetes with backups and replication": backups-move-from-external-db.md
                   - "Move a backup out of the cluster": backups-copy.md
               - "Delete the unneeded backup": backups-delete.md
           - Scaling and storage:

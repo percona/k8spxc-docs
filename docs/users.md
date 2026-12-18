@@ -170,7 +170,7 @@ The following table shows system user names and purposes.
 | -------------- | ------------ | ------------------- | ----------- |
 | Admin          | root         | root                | Database administrative user, can be used by the application if needed |
 | ProxySQLAdmin  | proxyadmin   | proxyadmin          | ProxySQL administrative user, can be used to [add general-purpose ProxySQL users :octicons-link-external-16:](https://github.com/sysown/proxysql/wiki/Users-configuration) |
-| Backup         | xtrabackup   | xtrabackup          | The [user to run backups :octicons-link-external-16:](https://www.percona.com/doc/percona-xtrabackup/2.4/using_xtrabackup/privileges.html), granted `all` privileges for the [point-in-time recovery](backups-pitr.md) needs |
+| Backup         | xtrabackup   | xtrabackup          | The [user to run backups :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/8.4/privileges.html) and [point-in-time recovery](backups-pitr.md). Starting with version 1.21.0, it has only the privileges that backups need. With earlier `crVersion` values, it has all privileges. See [Privileges of the backup user](#privileges-of-the-xtrabackup-user) to learn more |
 | Monitoring     | monitor      | monitor             | User for internal monitoring purposes like liveness/readiness checks and [PMM agent :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-server/index.html) |
 | PMM Server token  | Should be set through the [operator options](operator.md) | pmmservertoken | [The service token used to access PMM server version 3](monitoring.md#configure-authentication). For PMM 2, use API key. |
 | Operator Admin | operator     | operator            | Database administrative user, should be used only by the Operator |
@@ -255,6 +255,25 @@ When there is a change in user secrets, the Operator creates the necessary trans
     Please don't change the `secretsName` option in the CR. Make changes inside the secrets object itself.
 
 Starting from the Operator version 1.13.0, system users are created with the `PASSWORD EXPIRE NEVER` policy. This policy is automatically applied to system users on existing clusters when the Operator is upgraded to version 1.13.0.
+
+### Privileges of the `xtrabackup` user
+
+!!! admonition "Version added: [1.21.0](ReleaseNotes/Kubernetes-Operator-for-PXC-RN1.21.0.md)"
+
+The `xtrabackup` user has the following privileges:
+
+* `RELOAD`, `PROCESS`, `LOCK TABLES`, `REPLICATION CLIENT` and `REPLICATION SLAVE` on `*.*`
+* `BACKUP_ADMIN`, `SERVICE_CONNECTION_ADMIN` and `SYSTEM_VARIABLES_ADMIN` on `*.*`
+* `SELECT`, `INSERT` and `DELETE` on `mysql.component` and `mysql.func`
+* `EXECUTE` on `mysql.*`
+* `SELECT` on `performance_schema.log_status`, `performance_schema.keyring_component_status` and `performance_schema.replication_group_members`
+
+The Operator applies this set when you create a cluster, when you update `crVersion` to 1.21.0, and when you restore a backup. It removes all other privileges from this user.
+
+!!! warning
+
+    Don't use the `xtrabackup` user for other tasks. When you update `crVersion` to 1.21.0, this user loses all privileges that backups don't need. Create your own user for other tasks instead.
+
 
 ### Marking system users in MySQL
 
