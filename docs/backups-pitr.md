@@ -31,6 +31,14 @@ After you [enable point-in-time recovery](#enable-point-in-time-recovery), the O
 
 5. Optionally set [`s3.checksumAlgorithm`](operator.md#backupstoragesstorage-names3checksumalgorithm) on the binlog storage to verify data integrity during uploads. This option also applies if you make backups with the [XtraBackup sidecar method](backups-methods.md); the default SST backup method doesn't use it.
 
+### The `gtid-binlog-cache.json` file in binlog storage {: #gtid-binlog-cache }
+
+Operator versions 1.17.0 to 1.20.x store a helper file named `gtid-binlog-cache.json` in the binlog storage, next to the binlogs. The binlog collector used it to remember which transactions each binlog contains, so that it didn't need to read old binlogs again on every upload cycle.
+
+Starting with version 1.21.0, the collector gets this information directly from the database node, so it no longer reads or updates the file. Restores never used this file.
+
+If you upgraded from an earlier version, the file stays in your bucket, but nothing uses it. You can safely delete it.
+
 ## Enable point-in-time recovery
 
 Before you start, make sure you [have configured the storage for binlogs](backups-storage.md).
