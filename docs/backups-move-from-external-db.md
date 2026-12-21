@@ -2,7 +2,7 @@
 
 You can move a MySQL database that runs outside Kubernetes to a Percona XtraDB Cluster managed by the Operator. The migration combines a physical backup made with [Percona XtraBackup :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/index.html) and asynchronous replication.
 
-This approach keeps downtime short. Your application writes to the source until the cutover. The source keeps its data after the cutover, so you can switch back if something goes wrong.
+This approach keeps downtime short. Your application writes to the source until the cutover. The source keeps its data after the cutover. If the target has accepted writes, synchronize those changes back to the source before switching back; otherwise, those writes will be missing.
 
 The source can be Percona Server for MySQL or Percona XtraDB Cluster. Test the migration in a non-production environment before you run it in production.
 
@@ -249,7 +249,7 @@ Replication copies the changes made on the source after the backup. It keeps the
 
 Switch your application only after the target cluster has all the changes from the source. Plan a short write downtime for this.
 
-1. Stop writes on the source. Connect to the source and run the following statement:
+1. Stop writes on the source. For Percona Server for MySQL, run the following statement on the source instance. For a Percona XtraDB Cluster source, stop application writes cluster-wide and run it on every node; wait for in-flight transactions and pending Galera writes to finish applying before capturing the source GTID set:
 
     ```sql
     SET GLOBAL super_read_only = ON;
