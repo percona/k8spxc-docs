@@ -36,11 +36,19 @@ Upgrade to the latest release of your current major version that is certified fo
 
 2. Compare it with the [list of certified images](images.md). If it isn't the latest release of its major version, upgrade to it first. See [Upgrade to a specific version](update-minor-set-version.md).
 
+## Save the root password
+
+Several checks in this guide connect to the database as the `root` user. Save its password in an environment variable. The Operator keeps it in the Secret that `spec.secretsName` names, `<cluster-name>-secrets` by default:
+
+```bash
+ROOT_PASSWORD=$(kubectl get secret <cluster-name>-secrets -n <namespace> -o jsonpath='{.data.root}' | base64 --decode)
+```
+
+The commands in this guide use the `ROOT_PASSWORD` variable.
+
 ## Check compatibility with the new version
 
-Each major version removes options, changes defaults and can turn off features. Check your data, users and configuration against the changes in the version you upgrade to. For 8.4, the [Upgrade checklist for 8.4 :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/upgrade-checklist-8.4.html) in the Percona Server for MySQL documentation lists all checks to make before and after the upgrade.
-
-The following checks find the most common problems on your cluster.
+Each major version removes options, changes defaults and can deprecate features. Run the following checks against your running cluster. They cover the main pre-upgrade checks from the Percona Server for MySQL [Upgrade checklist for 8.4 :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/upgrade-checklist-8.4.html), adapted to a cluster that the Operator manages.
 
 ### Run the upgrade checker
 
@@ -81,74 +89,104 @@ The MySQL Shell upgrade checker finds most problems before you upgrade. MySQL Sh
 
 5. Fix every error the checker reports. Review every warning.
 
-<!-- Verification: procedure from Mayank's engineering page. Flag names follow the Percona Server upgrade checklist (`--config-path`); Mayank's page uses camelCase. NOT live-tested. Test both spellings before publishing. -->
+<!-- Verification: procedure from Mayank's engineering page. Flag names follow the Percona Server upgrade checklist (`--config-path`); Mayank's page uses camelCase. Her test 2026-12-21 failed with connection refused (111), likely --network host on Docker Desktop. NOT live-tested end to end. -->
 
 ### Check `AUTO_INCREMENT` columns
 
-Starting with 8.4, `AUTO_INCREMENT` isn't allowed on `FLOAT` and `DOUBLE` columns. Check that none of your tables have such a column:
+Starting with 8.4, `AUTO_INCREMENT` isn't allowed on `FLOAT` and `DOUBLE` columns. Find such columns:
 
 ```bash
-kubectl exec -it <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
-  mysql -uroot -p -e "
-SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE
-FROM information_schema.COLUMNS
-WHERE EXTRA LIKE '%auto_increment%' AND DATA_TYPE IN ('float', 'double');
-"
+kubectl exec <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
+  mysql -uroot -p"$ROOT_PASSWORD" -e "
+  SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE
+  FROM information_schema.COLUMNS
+  WHERE EXTRA LIKE '%auto_increment%' AND DATA_TYPE IN ('float', 'double');"
 ```
 
-If the query returns rows, change these columns to an integer type before the upgrade.
+If the command returns rows, change these columns to an integer type before the upgrade.
+
+A column in a foreign key relationship needs special treatment, because you can't change only one side of the relationship. In one session, turn off foreign key checks, change the table that defines the foreign key, and then change the table with the referenced key:
+
+```bash
+kubectl exec <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
+  mysql -uroot -p"$ROOT_PASSWORD" -e "
+  SET SESSION foreign_key_checks=0;
+  ALTER TABLE <table_with_foreign_key> MODIFY <column> <integer_type>;
+  ALTER TABLE <referenced_table> MODIFY <column> <integer_type> AUTO_INCREMENT;
+  SET SESSION foreign_key_checks=1;"
+```
+
+<!-- Verification: foreign key procedure from the docs review, 2026-12-22. NOT live-tested. -->
 
 ### Check users for `mysql_native_password`
 
 Percona XtraDB Cluster 8.4 turns off the `mysql_native_password` authentication plugin by default. Users that authenticate with it can't connect after the upgrade. Applications get the `Plugin 'mysql_native_password' is not loaded` error.
 
-1. Find the users that still use the plugin. Get the `root` password from the [`<cluster-name>-secrets` Secret](users.md#system-users) and run:
+1. Find the users that still use the plugin:
 
     ```bash
-    kubectl exec -it <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
-      mysql -uroot -p -e "SELECT user, host FROM mysql.user WHERE plugin = 'mysql_native_password'"
+    kubectl exec <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
+      mysql -uroot -p"$ROOT_PASSWORD" -e "SELECT user, host FROM mysql.user WHERE plugin = 'mysql_native_password';"
     ```
 
 2. For each application user in the list, check that the application's client library supports `caching_sha2_password`. Then switch the user to it:
 
-    ```sql
-    ALTER USER '<user>'@'<host>' IDENTIFIED WITH caching_sha2_password BY '<password>';
+    ```bash
+    kubectl exec <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
+      mysql -uroot -p"$ROOT_PASSWORD" -e "ALTER USER '<user>'@'<host>' IDENTIFIED WITH caching_sha2_password BY '<password>';"
     ```
 
-If you can't switch a user before the upgrade, you can turn the plugin on again in 8.4. Add `mysql_native_password=ON` to the `[mysqld]` section of your [MySQL configuration](options.md). Use this only for a short time: MySQL 9.0 removes the plugin. See [Authentication and user management :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/8.4-breaking-changes.html#authentication-and-user-management).
+    The statement sets the password again, so you must know the user's current password in plain text. There is no way to change the authentication plugin and keep the password without it.
 
-<!-- Verification: MySQL 8.4 reference manual and Percona Server breaking-changes page. Open for engineering: the Operator's own system users and ProxySQL users. -->
+If you can't switch a user before the upgrade, for example because you don't own the application passwords, you can turn the plugin on again in 8.4. Add `mysql_native_password=ON` to the `[mysqld]` section of your [MySQL configuration](options.md). Use this only as a temporary measure to buy time to change the users together with the password owners: MySQL 9.0 removes the plugin. See [Authentication and user management :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/8.4-breaking-changes.html#authentication-and-user-management).
 
-## Review your MySQL configuration
+<!-- Verification: MySQL 8.4 reference manual and Percona Server breaking-changes page; password note from the docs review, 2026-12-22. TODO: confirm whether mysql_native_password=ON is safe in the configuration while the cluster still runs 8.0, or must be added with the image change. Open for engineering: the Operator's own system users and ProxySQL users. -->
 
-The Operator passes your configuration to the server as it is. An option that the new version removed stops MySQL from starting. Fix your configuration while the cluster still runs the current version:
+### Review the rest of the upgrade checklist
 
-1. List the options you set in `pxc.configuration`, or in the `<cluster-name>-pxc` ConfigMap or Secret.
-2. Compare them with the [removed server options :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/8.4-compatibility-and-removed-items.html#removed-server-options-sql-statements-and-status-variables) and the [removed system variables :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/8.4-compatibility-and-removed-items.html#removed-server-and-replication-system-variables).
-3. For each removed option, do one of the following:
+The checks on this page don't cover the items that depend on your applications and tools. In the [Upgrade checklist for 8.4 :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/upgrade-checklist-8.4.html), review only these sections:
 
-    * If the documentation names a replacement, set the replacement instead. For example, replace `expire_logs_days` with `binlog_expire_logs_seconds`, and `default_authentication_plugin` with `authentication_policy`. Check the value format of the replacement, because it can differ.
-    * If there is no replacement, remove the option.
+* Replication and operational scripts
+* Plugins to components transitions
+* Configuration defaults review
 
-4. Apply the changed configuration and check that the cluster is `ready` again. See [Configure MySQL options](options.md).
+<!-- TODO from the docs review, 2026-12-22, waiting for a source: Percona-only reserved keywords and identifiers (the Percona Server checklist lists only MySQL 8.4 examples); "8.4 does not allow nullable columns as foreign keys" (not on the Percona Server checklist; the documented 8.4 change is restrict_fk_on_non_standard_key, ON by default, which rejects new foreign keys that reference non-unique or partial keys). -->
 
-Defaults also change between major versions. For example, several InnoDB defaults change in 8.4. Options you set explicitly keep their values. Options you didn't set take the new defaults, which can change performance. Review the changed defaults as part of the upgrade checklist for the new version.
+## Take a backup
 
-<!-- TODO for Anastasia: encrypted clusters (Vault). Add the step when engineering answers whether the keyring plugin configuration must change before the upgrade. -->
+[Make a full on-demand backup](backups-ondemand.md) right before the upgrade. If you upgrade with a new cluster, you create the new cluster from this backup. If you upgrade in place, this backup is your only way back to the previous version. The rehearsal on a test cluster shows that your backups restore.
 
-## Test your workload on the new version
+## Rehearse the upgrade on a test cluster
 
-Changes in the query optimizer and in server defaults can make some queries slower on the new version. Performance problems are the most common reason to roll back a major upgrade. Test your real workload on the new version before you upgrade production:
+Rehearse the whole upgrade on a copy of your cluster before you upgrade on production. Configuration that the new version doesn't accept and slower queries are the most common reasons to roll back a major upgrade. On a copy, you find them without risk.
 
-1. Restore a backup of your cluster to a new test cluster. See [Restore to a side cluster](backups-restore-side-cluster.md).
-2. Upgrade the test cluster to the new version. Follow [Upgrade in place](update-major-in-place.md).
-3. Run your application's queries against it and compare the response times with your current cluster.
+1. Restore a recent backup of your cluster to a new test cluster. It can be a side cluster or a cluster in a new environment. See [Choose where to restore a backup](#choose-where-to-restore-a-backup).
 
-If you [upgrade with a new cluster](update-major-new-cluster.md), you can run this test on the new cluster before you switch your application to it.
+2. Prepare the MySQL configuration of the test cluster for the new version, while it still runs the current version. Options that the new version removed stop it from starting. Options that exist only in the new version stop the current version from starting.
 
-To compare query results and timings between two servers, you can use [pt-upgrade :octicons-link-external-16:](https://docs.percona.com/percona-toolkit/pt-upgrade.html) from Percona Toolkit.
+    1. List the options you set in `pxc.configuration`, or in the `<cluster-name>-pxc` ConfigMap or Secret.
+    2. Compare them with the [removed server options :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/8.4-compatibility-and-removed-items.html#removed-server-options-sql-statements-and-status-variables) and the [removed system variables :octicons-link-external-16:](https://docs.percona.com/percona-server/8.4/8.4-compatibility-and-removed-items.html#removed-server-and-replication-system-variables).
+    3. Remove each option that the new version removed. If the documentation names a replacement that the current version also supports, set the replacement instead. For example, replace `expire_logs_days` with `binlog_expire_logs_seconds`. Check the value format of the replacement, because it can differ.
+    4. Don't add options that exist only in the new version yet. Add them after the upgrade.
+    5. Apply the changed configuration and check that the test cluster is `ready` again. See [Configure MySQL options](options.md).
 
-<!-- Verification: Marcos (support), 2026-12-17: performance is the usual reason for rollback. -->
+3. Upgrade the test cluster with the method you chose: [with a new cluster](update-major-new-cluster.md) or [in place](update-major-in-place.md).
+
+4. Test your application on the upgraded test cluster. Changes in the query optimizer and in server defaults can make some queries slower. Options you set explicitly keep their values, and options you didn't set take the new defaults. Run your application's queries and compare the response times with your current cluster. To compare query results and timings between two servers, you can use [pt-upgrade :octicons-link-external-16:](https://docs.percona.com/percona-toolkit/pt-upgrade.html) from Percona Toolkit.
+
+5. When the test cluster works as expected, make the same configuration changes from step 2 on your production cluster. Check that it is `ready`. Then continue with this checklist.
+
+<!-- Verification: flow from the docs review, 2026-12-22, and Anastasia's guidance that configuration for the new version can stop the current version from starting. NOT live-tested. -->
+
+### Choose where to restore a backup
+
+You restore a backup to a new cluster to rehearse the upgrade, to [upgrade with a new cluster](update-major-new-cluster.md), or to roll back. The new cluster can run in one of these places:
+
+| Where | What you need | How to restore |
+|---|---|---|
+| The same namespace as your cluster | A different cluster name. The Operator in the namespace manages both clusters | [Restore to a side cluster](backups-restore-side-cluster.md) |
+| Another namespace of the same Kubernetes cluster | A second Operator deployed in that namespace, or the Operator in [cluster-wide mode](cluster-wide.md) | [Restore to a side cluster](backups-restore-side-cluster.md) |
+| Another Kubernetes cluster | The Operator deployed there, and the backup in cloud storage, such as Amazon S3 or Azure Blob Storage | [Restore to a new Kubernetes-based environment](backups-restore-to-new-cluster.md) |
 
 ## Turn off automatic upgrades
 
@@ -162,12 +200,6 @@ kubectl patch pxc <cluster-name> -n <namespace> --type=merge \
 Starting with version 1.21.0, the Operator doesn't move a cluster back to an older version. If you leave `apply` on an 8.0 channel, such as `8.0-recommended`, the Operator skips the update after the upgrade and logs `downgrades are not supported`.
 
 <!-- Verification: code-confirmed, isDowngrade in pkg/controller/pxc/version.go, main e3261d32 and later. -->
-
-## Take a backup
-
-[Make a full on-demand backup](backups-ondemand.md) right before the upgrade. If you upgrade with a new cluster, you create the new cluster from this backup. If you upgrade in place, this backup is your only way back to the previous version.
-
-Check that you can restore it: [restore it to a new cluster](backups-restore-to-new-cluster.md) and check your data there. Don't restore it in place over the cluster you upgrade.
 
 ## Next steps
 

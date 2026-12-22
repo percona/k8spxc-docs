@@ -12,11 +12,11 @@ The examples in this guide use the upgrade from 8.0 to 8.4. [Supported upgrade p
 
 !!! important
 
-    A major upgrade can't be undone in place. Once a node starts a new major version, its data can't be used by the previous again. Read this page fully before you start.
+    A major upgrade can't be undone in place. Once a node starts a new major version, its data can't be used by the previous again. Read this guide fully before you start.
 
 !!! warning "Upgrade the Operator and CRD first"
 
-    The major upgrade needs the Operator and `spec.crVersion` at version `1.21.0` or later. If either is older, [upgrade the Operator and CRD](update-operator.md) and set `crVersion` first. Don't combine the two upgrades in one change. See the [prerequisites in the pre-upgrade checklist](update-major-checklist.md#prerequisites).
+    A major upgrade needs the Operator and `spec.crVersion` at version `1.21.0` or later. See [Check the Operator version](update-major-checklist.md#check-the-operator-version).
 
 ## Supported upgrade paths
 
@@ -41,7 +41,7 @@ The following table explains when to use each method.
 | - | ------------------------------------- | ------------------------- |
 | Use it when | You run production workloads and can run a second cluster for a while. This is the recommended method. | You can't run a second cluster, or Method 1 isn't practical for your setup. |
 | Pros | The current cluster stays untouched until you switch. The cluster never runs mixed versions. You can test the new cluster before you switch. You can switch back quickly. | No second cluster is needed. The application keeps the same endpoint. |
-| Cons | You need resources for a second cluster and must set up replication between the clusters. Application writes stop for a short time during the switch. If you switch back, you lose everything written to the new cluster. | The cluster runs mixed versions during the upgrade, with limits on writes and backups. The only way back is to restore a backup taken before the upgrade, so you lose the changes made after that backup. This method carries more risk. |
+| Cons | You need resources for a second cluster and must set up replication between the clusters. Application writes stop for a short time during the switch. To keep a way back, the current cluster replicates from the new one after the switch. Note that you can't use features of the new version until you delete the current cluster because they will break the replication. | The cluster runs mixed versions during the upgrade, with limits on writes and backups. The only way back is to restore a backup taken before the upgrade, so you lose the changes made after that backup. This method carries more risk. |
 
 ## Next steps
 

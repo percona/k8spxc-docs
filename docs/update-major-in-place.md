@@ -128,7 +128,9 @@ Until all nodes run 8.4, follow these rules:
 
 Changing `pxc.image` back to an 8.0 image isn't supported. Once a node starts on 8.4, its data directory is upgraded, and 8.0 can't start on it.
 
-To go back to 8.0, restore the backup you took on 8.0 before the upgrade to a new cluster that runs 8.0. See [Restore to a new Kubernetes-based environment](backups-restore-to-new-cluster.md). Then point your application to that cluster. You lose everything written to the cluster after that backup.
+To go back to 8.0, restore the backup you took on 8.0 before the upgrade to a new cluster that runs 8.0. Then point your application to that cluster. You lose everything written to the cluster after that backup.
+
+<!-- QA: the docs review (2026-12-22) suggests that writes after the backup aren't necessarily lost: if point-in-time recovery ran on 8.4, replay its binary logs on the restored 8.0 cluster, as long as no 8.4-only features were used. NOT tested. Open points: this page turns PITR off during the upgrade, so binary logs from the upgrade window may be missing; whether 8.0 applies binary logs written by 8.4; whether the Operator's PITR restore accepts binary logs from another cluster's storage. Change the sentence only after QA confirms. -->
 
 <!-- Verification: Mayank's engineering page, Rollback section; agreed by Marco Tusa's plan and the upstream PXC upgrade draft. -->
 

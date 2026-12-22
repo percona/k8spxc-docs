@@ -4,34 +4,34 @@
     kubectl get pxc <cluster-name> -n <namespace>
     ```
 
-2. Check the version and the installed components on every node. Repeat the command for each Pod:
+2. Check the version, the installed components and the cluster health on every node:
 
     ```bash
-    kubectl exec -it <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
-      mysql -uroot -p -e "SELECT @@version; SELECT component_urn FROM mysql.component;"
+    for pod in $(kubectl get pods -n <namespace> -l app.kubernetes.io/instance=<cluster-name>,app.kubernetes.io/component=pxc -o name); do
+      echo "== $pod"
+      kubectl exec "$pod" -c pxc -n <namespace> -- mysql -uroot -p"$ROOT_PASSWORD" -e "
+        SELECT @@version;
+        SELECT component_urn FROM mysql.component;
+        SHOW GLOBAL STATUS WHERE Variable_name IN ('wsrep_cluster_status', 'wsrep_cluster_size', 'wsrep_local_state_comment', 'wsrep_ready', 'wsrep_connected');"
+    done
     ```
 
-    The version starts with `8.4`. The component list includes `file://component_percona_telemetry` ,`file://component_binlog_utils_udf` and `file://component_audit_log_filter`.
+    Each node is upgraded and healthy when it shows the following:
 
-3. Check the health of the cluster on every node. Repeat the command for each Pod:
+    * The version starts with `8.4`.
+    * The component list includes `file://component_percona_telemetry`, `file://component_binlog_utils_udf` and `file://component_audit_log_filter`.
+    * The status variables have these values:
 
-    ```bash
-    kubectl exec -it <cluster-name>-pxc-0 -c pxc -n <namespace> -- \
-      mysql -uroot -p -e "SHOW GLOBAL STATUS WHERE Variable_name IN ('wsrep_cluster_status', 'wsrep_cluster_size', 'wsrep_local_state_comment', 'wsrep_ready', 'wsrep_connected');"
-    ```
+        | Variable | Expected value |
+        | -------- | -------------- |
+        | `wsrep_cluster_status` | `Primary` |
+        | `wsrep_cluster_size` | The number of nodes, `pxc.size` in your Custom Resource |
+        | `wsrep_local_state_comment` | `Synced` |
+        | `wsrep_ready` | `ON` |
+        | `wsrep_connected` | `ON` |
 
-    The node is healthy when it shows the following values:
+    <!-- Verification: Galera query from Dhruthi's comment on Mayank's page, based on Galera docs. Loop NOT live-tested. ROOT_PASSWORD from the checklist section "Save the root password". component_percona_telemetry added by Anastasia; the components page lists telemetry as "Varies", so it may be missing when telemetry is off. Validate in a cluster before publishing. -->
 
-    | Variable | Expected value |
-    | -------- | -------------- |
-    | `wsrep_cluster_status` | `Primary` |
-    | `wsrep_cluster_size` | The number of nodes, `pxc.size` in your Custom Resource |
-    | `wsrep_local_state_comment` | `Synced` |
-    | `wsrep_ready` | `ON` |
-    | `wsrep_connected` | `ON` |
-
-    <!-- Verification: Dhruthi's comment on Mayank's page, based on Galera docs. NOT live-tested. Validate in a cluster before publishing. -->
-
-4. Check that your applications connect and read their data.
+3. Check that your applications connect and read their data.
 
 <!-- Verification: code-confirmed from the e2e test major-version-upgrade: version check, data check, binlog collection, backup and PITR restore on 8.4. Not live-tested by docs. -->
