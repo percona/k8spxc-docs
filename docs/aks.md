@@ -69,14 +69,13 @@ az aks get-credentials --resource-group my-resource-group --name  cluster1
     ??? example "Expected output"
 
         ``` {.text .no-copy}
-        customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com created
-        customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterbackups.pxc.percona.com created
-        customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterrestores.pxc.percona.com created
-        customresourcedefinition.apiextensions.k8s.io/perconaxtradbbackups.pxc.percona.com created
-        role.rbac.authorization.k8s.io/percona-xtradb-cluster-operator created
-        serviceaccount/percona-xtradb-cluster-operator created
-        rolebinding.rbac.authorization.k8s.io/service-account-percona-xtradb-cluster-operator created
-        deployment.apps/percona-xtradb-cluster-operator created
+        customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com serverside-applied
+        customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterbackups.pxc.percona.com serverside-applied
+        customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterrestores.pxc.percona.com serverside-applied
+        role.rbac.authorization.k8s.io/percona-xtradb-cluster-operator serverside-applied
+        serviceaccount/percona-xtradb-cluster-operator serverside-applied
+        rolebinding.rbac.authorization.k8s.io/service-account-percona-xtradb-cluster-operator serverside-applied
+        deployment.apps/percona-xtradb-cluster-operator serverside-applied
         ```
 
 2. The operator has been started, and you can deploy Percona XtraDB Cluster:
@@ -88,7 +87,7 @@ az aks get-credentials --resource-group my-resource-group --name  cluster1
     ??? example "Expected output"
 
         ``` {.text .no-copy}
-        perconaxtradbcluster.pxc.percona.com/ cluster1 created
+        perconaxtradbcluster.pxc.percona.com/cluster1 created
         ```
 
     !!! note
