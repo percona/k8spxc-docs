@@ -258,6 +258,7 @@ nav:
           - Logging:
               - "Persistent logging": persistent-logging.md
               - "Log rotation": log-rotation.md
+              - "Audit logging": audit-log.md
           - Failover and high availability:
              - "Overview": failover-about.md
              - "In-cluster failover": failover-in-cluster.md

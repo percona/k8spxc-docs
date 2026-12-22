@@ -45,6 +45,10 @@ Some extensions changed type between Percona XtraDB Cluster versions. Always mat
 
 [^1]: With Percona Operator for MySQL 1.20.0 and later. Earlier Operator versions ship the component but require a manual install — see [Configuration examples for plugins and components](mysql-plugins-components-examples.md#audit_log_filter).
 
+!!! tip "Audit logging managed by the Operator"
+
+    Starting with version 1.21.0, you can turn on audit logging with the `pxc.auditLog` option instead of installing and configuring `audit_log_filter` yourself. The Operator installs the plugin on Percona XtraDB Cluster 8.0, manages the filters and collects the records. Once you turn it on, the Operator replaces audit rules you created by hand. See [Configure audit logging](audit-log.md).
+
 ## Enable plugins and components
 
 You enable and configure plugins and components in Percona XtraDB Cluster managed by Percona Operator for MySQL through a combination of:

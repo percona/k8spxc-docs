@@ -8,6 +8,8 @@ The Operator collects logs using [Fluent Bit :octicons-link-external-16:](https:
 
 Logs are stored for 7 days and then rotated.
 
+If you turn on [audit logging](audit-log.md), the log collector also ships the audit records of each Pod.
+
 To view collected logs, use the following command:
 
 ```bash

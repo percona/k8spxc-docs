@@ -83,7 +83,7 @@ kubectl apply -f deploy/cr.yaml -n <namespace>
 
 You can pass additional configuration options for the default logrotate configuration via a ConfigMap. Use the `spec.logcollector.logRotate.extraConfig.name` option to load additional `.conf` files from a ConfigMap.
 
-For example, the following ConfigMap adds separate rotation rules for Galera-related logs (`GRA_*.log`) and for audit logs (`audit.log`) with different rotation and compression settings.
+For example, the following ConfigMap adds a rotation rule for Galera-related logs (`GRA_*.log`) with its own rotation and compression settings.
 
 1. Create a ConfigMap configuration file. For example, `custom-logrotate.yaml`. Specify additional rules:
 
@@ -101,17 +101,6 @@ For example, the following ConfigMap adds separate rotation rules for Galera-rel
           notifempty
           compress
           delaycompress
-        }
-      audit-log.conf: |
-        /var/lib/mysql/audit.log {
-          daily
-          rotate 14
-          minsize 10M
-          maxsize 200M
-          missingok
-          compress
-          delaycompress
-          notifempty
         }
     ```
 
