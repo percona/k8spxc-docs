@@ -521,15 +521,15 @@ in [cross-site replication](replication.md).
 
 ### `pxc.replicationChannels.configuration.sourceRetryCount`
 
-Number of retries Replica should do when the existing connection source fails.
+The number of times the Replica tries to reconnect to the Source after the connection fails. When the attempts run out, the Replica stops replicating. `0` means no limit. If you omit the `configuration` subsection, the Operator uses the MySQL default: `10` for Percona XtraDB Cluster 8.4 and `86400` for 8.0. If you set at least one option in the `configuration` subsection, set this option too. Otherwise it gets the value `0`. See [Configure reconnection to the Source](replication.md#configure-reconnection-to-the-source).
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-numeric-1-box: int     | `3` |
+| :material-numeric-1-box: int     | `10` |
 
 ### `pxc.replicationChannels.configuration.sourceConnectRetry`
 
-The interval between reconnection attempts in seconds to be used by Replica when the the existing connection source fails.
+The interval in seconds between the attempts of the Replica to reconnect to the Source. If you omit the `configuration` subsection, the Operator uses `60`. If you set at least one option in the `configuration` subsection, set this option too. Otherwise it gets the value `0`.
 
 | Value type  | Example    |
 | ----------- | ---------- |
