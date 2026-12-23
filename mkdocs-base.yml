@@ -41,7 +41,6 @@ theme:
 # Theme features
 
   features:
-    - search.highlight
     - navigation.top
     - content.tabs.link
     - content.code.copy
@@ -58,6 +57,7 @@ extra_css:
   - css/extra.css
   - css/rating.css
   - css/kapa.css
+  - css/algolia.css
 
 extra_javascript:
    - js/promptremover.js
@@ -65,6 +65,7 @@ extra_javascript:
    - js/percona-select.js
    - js/rating.js
    - js/kapa.js
+   - js/init-algolia.js
    - js/posthog-search.js
    - js/posthog-version.js
    - js/diagram-zoom.js
@@ -117,8 +118,6 @@ plugins:
   # so search engines index the latest docs.
   mike:
     canonical_version: latest
-  search:
-    separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   git-revision-date-localized:
     enable_creation_date: true
     enabled: !ENV [ENABLED_GIT_REVISION_DATE, True]
@@ -187,6 +186,7 @@ extra:
 # Pages excluded from navigation
 
 not_in_nav: |
+  /search-results.md
   404.md
 
 # Common navigation for percona.com, render.com and PDF
