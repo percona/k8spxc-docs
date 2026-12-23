@@ -53,14 +53,13 @@ Also, you need to configure AWS CLI with your credentials according to the [offi
    Expected output
 
    ```text
-   customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com created
-   customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterbackups.pxc.percona.com created
-   customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterrestores.pxc.percona.com created
-   customresourcedefinition.apiextensions.k8s.io/perconaxtradbbackups.pxc.percona.com created
-   role.rbac.authorization.k8s.io/percona-xtradb-cluster-operator created
-   serviceaccount/percona-xtradb-cluster-operator created
-   rolebinding.rbac.authorization.k8s.io/service-account-percona-xtradb-cluster-operator created
-   deployment.apps/percona-xtradb-cluster-operator created
+   customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusters.pxc.percona.com serverside-applied
+   customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterbackups.pxc.percona.com serverside-applied
+   customresourcedefinition.apiextensions.k8s.io/perconaxtradbclusterrestores.pxc.percona.com serverside-applied
+   role.rbac.authorization.k8s.io/percona-xtradb-cluster-operator serverside-applied
+   serviceaccount/percona-xtradb-cluster-operator serverside-applied
+   rolebinding.rbac.authorization.k8s.io/service-account-percona-xtradb-cluster-operator serverside-applied
+   deployment.apps/percona-xtradb-cluster-operator serverside-applied
    ```
 
 1. The operator has been started, and you can deploy Percona XtraDB Cluster:
@@ -72,7 +71,7 @@ Also, you need to configure AWS CLI with your credentials according to the [offi
    Expected output
 
    ```text
-   perconaxtradbcluster.pxc.percona.com/ cluster1 created
+   perconaxtradbcluster.pxc.percona.com/cluster1 created
    ```
 
    Note
