@@ -4,6 +4,8 @@ To update the Operator, you need to update the Custom Resource Definition (CRD) 
 
 The database cluster upgrade process is similar for all installation methods, including Helm and OLM.
 
+This page covers an upgrade to a new Operator version. To stay on your current version and apply only security fixes, see [Apply security builds](security-builds.md).
+
 ## Considerations for Kubernetes Cluster versions and upgrades
 
 1. Before upgrading the Kubernetes cluster, have a disaster recovery plan in place. Ensure that a backup is taken prior to the upgrade, and that point-in-time recovery is enabled to meet your Recovery Point Objective (RPO).

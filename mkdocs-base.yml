@@ -228,6 +228,7 @@ nav:
     - Upgrade:
           - "About upgrades": update.md
           - "Upgrade CRD and the Operator": update-operator.md
+          - "Apply security builds": security-builds.md
           - "Database upgrade overview": update-db.md
           - Minor upgrade:
             - "To a specific version": update-minor-set-version.md
