@@ -130,7 +130,9 @@ flowchart LR
 **What happens:**
 
 * When you turn on `backup.pitr.enabled` and the cluster is `ready`, the Operator creates the `cluster1-pitr` Deployment.
-* At the start of each cycle, the collector picks a `Synced` node, preferring the one with the oldest binlogs, reads its binary logs over the admin port, and uploads them to storage every `backup.pitr.timeBetweenUploads` seconds.
+* Every `backup.pitr.timeBetweenUploads` seconds, the collector reads the binary logs of one `Synced` node over the admin port and uploads them to storage.
+* The collector stays on the same node while that node is healthy and still has the binlogs it needs. Otherwise, it picks the node with the oldest binlogs.
+* If no transactions ran since the previous cycle, the collector skips the cycle. It doesn't rotate the binlogs, so an idle cluster doesn't fill up with empty binlogs.
 * The Operator checks the uploaded binlogs for gaps. A gap means some transactions are missing, for example because the servers purged binlogs before the collector uploaded them. Then the Operator sets the `PITRReady` condition of the latest backup to `False` with the reason `BinlogGapDetected`. You cannot restore to a point after the gap; take a new full backup.
 * The `status.latestRestorableTime` field of the backup shows the latest point you can restore to.
 * Point-in-time recovery doesn't work with backups stored on PVCs.

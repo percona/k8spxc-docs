@@ -55,7 +55,7 @@ These Services are for the Operator and the cluster's own components. Applicatio
 | `cluster1-pxc` | Headless | 3306, 33062, 33060 | Ready database Pods only | The `pxc-monit` container in the proxy Pods to build the proxy configuration, the binlog collector to find nodes, and the Operator for its database connections |
 | `cluster1-pxc-unready` | Headless, publishes addresses of Pods that are not ready | 3306, 33062, 33060 | All database Pods | The `pxc` container in the database Pods. It finds the other nodes through this Service when it starts and builds the Galera cluster address from them |
 | `cluster1-proxysql-unready` | Headless, publishes addresses of Pods that are not ready | 3306, 6032 (ProxySQL admin), 33062 | All ProxySQL Pods | The `proxysql-monit` container, so that ProxySQL instances find each other and form a cluster. Not used when `proxysql.scheduler.enabled` is on, because the instances don't form a cluster then |
-| `cluster1-pitr` | `ClusterIP` | 8080 (HTTP) | The binlog collector Pod | Created when point-in-time recovery is on. The collector serves Prometheus metrics at `/metrics`, a health check at `/health`, and a cache invalidation endpoint at `/invalidate-cache/` |
+| `cluster1-pitr` | `ClusterIP` | 8080 (HTTP) | The binlog collector Pod | Created when point-in-time recovery is on. The collector serves Prometheus metrics at `/metrics` and a health check at `/health`. The `/invalidate-cache/` endpoint remains but does nothing starting with version 1.21.0, because the collector [no longer keeps a cache](backups-pitr.md#gtid-binlog-cache) |
 
 Two more Services exist outside the list above:
 
