@@ -291,6 +291,7 @@ nav:
                   - "Amazon S3 or S3-compatible storage": backups-storage-s3.md
                   - "Microsoft Azure Blob storage": backups-storage-azure.md
                   - "Persistent Volume": backups-storage-pvc.md
+              - "Incremental backups": backups-incremental.md
               - Make a backup:
                   - "Scheduled backup": backups-scheduled.md
                   - "On-demand backup": backups-ondemand.md
@@ -326,6 +327,8 @@ nav:
           - "Check the events": debug-events.md
           - "Check the logs": debug-logs.md
           - "Check storage": debug-storage.md
+          - "Troubleshoot backups": debug-backups.md
+          - "Troubleshoot restores": debug-restores.md
           - "Special debug images": debug-images.md
 
     - HOWTOs:

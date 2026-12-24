@@ -29,6 +29,17 @@ Every restore names its source in one of two ways. Use exactly one - setting bot
 | Use it when | That storage is already defined in the target cluster's `cr.yaml`. | The target cluster has no matching storage yet. |
 | What you set | `storageName` and `destination`. | The bucket, credentials, region, and other storage details. |
 
+## Restore from an incremental backup
+
+You restore an incremental backup the same way as a full one: set `backupName` or `backupSource` to the incremental backup. The Operator applies the full backup of its chain, then every incremental backup up to and including the one you named. To learn how chains work, see [About incremental backups](backups-incremental.md).
+
+Keep in mind the following:
+
+* The full backup and every incremental backup up to your target must be in storage. If one of them is missing, the restore fails.
+* With `backupSource`, set `destination` to the destination of the incremental backup. It looks like `s3://<bucket>/<prefix>/cluster1-<timestamp>-full.incr/cluster1-<timestamp>-incr`. The Operator finds the rest of the chain from this path. Set the storage fields, such as the `s3` subsection, in `backupSource` too. Using `storageName` instead of them fails. See [Restore fails when `backupSource` has `storageName` instead of the storage settings](debug-restores.md#restore-fails-backupsource-storagename).
+* You can use an incremental backup as the starting point for point-in-time recovery. See [Restore with point-in-time recovery](backups-pitr-restore.md).
+* After the restore, make a full backup before the next incremental one. The restore replaces the data on the database Pods, so the old chain can't continue.
+
 --8<-- [start:backup-prepare]
 
 ## Before you start

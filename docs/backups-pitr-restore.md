@@ -1,6 +1,6 @@
 # Restore with point-in-time recovery
 
-Point-in-time recovery (PITR) replays binary logs (binlogs) on top of a full backup so you can bring your database to an exact moment or an exact transaction, instead of only the moment the backup finished.
+Point-in-time recovery (PITR) replays binary logs (binlogs) on top of a backup so you can bring your database to an exact moment or an exact transaction, instead of only the moment the backup finished. The backup can be a full backup or an [incremental backup](#restore-from-an-incremental-backup).
 
 You can make a point-in-time restore:
 
@@ -231,6 +231,52 @@ Use this when the target cluster has no storage configuration to reference — r
     ```bash
     kubectl apply -f deploy/backup/restore.yaml -n <namespace>
     ```
+
+## Restore from an incremental backup
+
+Use an incremental backup as the base when you want the Operator to replay fewer binary logs. The Operator restores the chain up to the incremental backup, then replays binary logs from the end of that backup. To learn how incremental backups work, see [About incremental backups](backups-incremental.md).
+
+You can set `pitr.type` only to `latest`, `transaction` or `skip`. The `date` type doesn't work with an incremental backup, because incremental backups have no `status.latestRestorableTime` and the restore fails with `invalid pitr target: latest restorable time is not known`. To restore to a date, use the full backup of the chain as the base.
+
+Example with `backupName`:
+
+```yaml
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBClusterRestore
+metadata:
+  name: restore1
+spec:
+  pxcCluster: cluster1
+  backupName: backup-incr-1
+  pitr:
+    type: latest
+    backupSource:
+      storageName: s3-us-west
+```
+
+Example with `backupSource`, for a cluster that has no Backup object for the chain:
+
+```yaml
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBClusterRestore
+metadata:
+  name: restore1
+spec:
+  pxcCluster: cluster1
+  backupSource:
+    destination: s3://S3-BUCKET-NAME/cluster1-2026-12-01-10:00:00-full.incr/cluster1-2026-12-01-11:00:00-incr
+    s3:
+      bucket: S3-BUCKET-NAME
+      credentialsSecret: my-cluster-name-backup-s3
+      region: us-west-2
+  pitr:
+    type: latest
+    backupSource:
+      s3:
+        bucket: S3-BINLOG-BACKUP-BUCKET-NAME-HERE
+        credentialsSecret: my-cluster-name-backup-s3
+        region: us-west-2
+```
 
 ## Verify the restore
 

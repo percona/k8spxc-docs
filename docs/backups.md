@@ -20,6 +20,7 @@ Use the following table to find what you need: a backup type, storage, or the ri
 | --- | --- | --- |
 | Protect data on a regular schedule | Scheduled backup | [Configure storage](backups-storage.md), then set up a [scheduled backup](backups-scheduled.md) |
 | Take a one-off backup before a risky change | On-demand backup | [Configure storage](backups-storage.md), then make an [on-demand backup](backups-ondemand.md) |
+| Make frequent backups of a large database without copying all of it every time | Incremental backups (alpha) | Read [About incremental backups](backups-incremental.md), then make an [on-demand](backups-ondemand.md) or [scheduled](backups-scheduled.md) incremental backup |
 | Undo a mistake on the cluster that made the backup | Restore in-place | [Restore to the same cluster](backups-restore-in-place.md) |
 | Test or inspect data without touching production | Restore to a side cluster | [Restore to a side cluster](backups-restore-side-cluster.md) |
 | Migrate or copy data to a different Kubernetes cluster | Restore to a new cluster | [Restore to a new cluster](backups-restore-to-new-cluster.md) |
@@ -111,6 +112,7 @@ If you want to run backups in an unhealthy cluster, set the `spec.unsafeFlags.ba
 * Restoring from an `emptyDir` or `hostPath` volume isn't supported, and a Persistent Volume restore only works within the same Kubernetes cluster — see [Restore limitations](backups-restore.md#restore-limitations) for the full breakdown by destination.
 * A point-in-time restore always requires a Secret with the same passwords used at backup time; a full-backup restore tolerates changed passwords since Operator 1.18.0 — see [Restore limitations](backups-restore.md#restore-limitations).
 * The XtraBackup sidecar backup method doesn't yet support Persistent Volume backups, IAM profiles, or built-in encryption — see [Backup methods](backups-methods.md#xtrabackup-sidecar-method-tech-preview).
+* Incremental backups need the XtraBackup sidecar method and S3, S3-compatible or Azure storage. See [About incremental backups](backups-incremental.md#limitations).
 
 ## Next step
 
