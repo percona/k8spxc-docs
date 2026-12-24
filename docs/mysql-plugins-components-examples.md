@@ -10,6 +10,10 @@ Examples use a three-node cluster named `cluster1`. Replace the cluster name, th
 
 The `audit_log_filter` records database events to an audit log for security monitoring, compliance, and activity tracking.
 
+!!! tip
+
+    Starting with version 1.21.0, the Operator can manage audit logging for you through the `pxc.auditLog` option. See [Configure audit logging](audit-log.md). It installs the audit log filter and manages the filters, so you don't need the install steps on this page. You still set the audit log filter variables, such as the format, in `pxc.configuration` as these examples show.
+
 ### Percona XtraDB Cluster 8.4
 
 Percona XtraDB Cluster 8.4 container images ship the `component_audit_log_filter` component along with its install script (`audit_log_filter_linux_install.sql`).

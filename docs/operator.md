@@ -763,6 +763,38 @@ To set `LD_PRELOAD` yourself, see [Configure alternative memory allocator](env-v
     If you have `LD_PRELOAD` set in a Secret referenced by `pxc.envVarsSecret`, that value takes precedence over the `mysqlAllocator` option. The Operator checks for `LD_PRELOAD` in the Secret first, and if found, uses that value regardless of the `mysqlAllocator` setting.
 
 
+### `pxc.auditLog.enabled`
+
+Turns on audit logging that the Operator manages. The Operator installs the audit log filter if needed and assigns the filters from `pxc.auditLog.filter` and `pxc.auditLog.userFilters`. The Operator replaces audit rules for accounts that aren't in the Custom Resource. Read [Move from manual audit setup](audit-log.md#move-from-a-manual-audit-setup) to keep your audit rules. Available starting with version 1.21.0, for Percona XtraDB Cluster 8.0.45 or later and 8.4.8 or later. See [Configure audit logging](audit-log.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `false` |
+
+### `pxc.auditLog.filter`
+
+The audit log filter, in JSON. It applies to all accounts. If empty, the Operator uses a built-in filter that records connection events and `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE` and `CREATE USER` statements. Up to 16384 characters.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `{"filter": {"class": [{"name": "connection"}]}}` |
+
+### `pxc.auditLog.userFilters.user`
+
+The account that gets its own audit log filter. The account name is defined in the `name@host`format. The name can't contain `%`, `@`, `*` or `|`. Each account can appear only once.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `app@%` |
+
+### `pxc.auditLog.userFilters.filter`
+
+The audit log filter, in JSON, for the account in `pxc.auditLog.userFilters.user`. It replaces `pxc.auditLog.filter` for this account. Up to 16384 characters.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `{"filter": {"log": true}}` |
+
 ### `pxc.resources.requests.memory`
 
 The [Kubernetes memory requests :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for a Percona XtraDB Cluster container.
