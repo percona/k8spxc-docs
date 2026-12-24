@@ -1,97 +1,81 @@
-# How to use backups and asynchronous replication to move an external database to Kubernetes
+# Migrate an external database to Kubernetes with a backup and replication
 
-The Operator enables you to restore a database from a backup made outside of Kubernetes environment to the target Kubernetes cluster using [Percona XtraBackup :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/index.html). In such a way you can migrate your external database to Kubernetes. Using [asynchronous replication :octicons-link-external-16:](replication.md) between source and target environments enables you to reduce downtime and prevent data loss for your application.
+You can move a MySQL database that runs outside Kubernetes to a Percona XtraDB Cluster managed by the Operator. The migration combines a physical backup made with [Percona XtraBackup :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/index.html) and asynchronous replication.
 
-This document provides the steps how to migrate Percona Server for MySQL 8.0 deployed on premises to the Kubernetes cluster managed by the Operator using [asynchronous replication :octicons-link-external-16:](replication.md). We recommend testing this migration in a non-production environment first, before applying it in production.
+This approach keeps downtime short. Your application writes to the source until the cutover. The source keeps its data after the cutover. If the target has accepted writes, synchronize those changes back to the source before switching back; otherwise, those writes will be missing.
 
-## Requirements
+The source can be Percona Server for MySQL or Percona XtraDB Cluster. Test the migration in a non-production environment before you run it in production.
 
-1. The MySQL version for source and target environments must be 8.0.22 and higher since asynchronous replication is available starting with MySQL version 8.0.22. 
-2. You must be running [Percona XtraBackup :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/index.html) as the backup tool on source environment. For how to install Percona XtraBackup, see the [installation instructions :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/installation.html)
-3. The storage used to save the backup should be one of the [supported cloud storages](backups-storage.md): AWS S3 or compatible storage, or Azure Blob Storage.
+## How the migration works
 
-## Configure target environment
+The migration has four stages:
 
-1. Deploy Percona Operator for MySQL and use it to create Percona XtraDB Cluster
-    following any of the [official installation guides](System-Requirements.md#installation-guidelines).
-2. Create the YAML file with the credentials for accessing the storage, needed
-    to create the [Kubernetes Secrets :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/)
-    object. As and example here, we will use Amazon S3 storage. You will need to
-    create a Secret with the following data to store backups on the Amazon S3:
+```mermaid
+flowchart LR
+    A[Back up the source] --> B[Restore the backup to the new cluster]
+    B --> C[Replicate changes from the source]
+    C --> D[Cut over the application]
+```
 
-    * the `metadata.name` key is the name which you will further use to refer
-        your Kubernetes Secret,
-    * the `data.AWS_ACCESS_KEY_ID` and `data.AWS_SECRET_ACCESS_KEY` keys are
-        base64-encoded credentials used to access the storage (obviously these
-        keys should contain proper values to make the access possible).
+1. You back up the source to cloud storage.
+2. The Operator restores the backup to the new cluster. The restore copies all data, including the source's user accounts.
+3. The new cluster connects to the source as an asynchronous replica. It applies the changes made after the backup. While replication runs, the new cluster is read-only.
+4. You stop writes on the source and check that the new cluster has caught up. Then you stop replication and point your application to the new cluster.
 
-    Create the Secrets file with these base64-encoded keys following the
-    [deploy/backup-s3.yaml :octicons-link-external-16:](https://github.com/percona/percona-xtradb-cluster-operator/tree/v{{release}}/deploy/backup/backup-secret-s3.yaml)
-    example:
+<a name="requirements"></a>
 
-    ```yaml
+## Before you start
+
+* The source and the target must run the same major MySQL version. For example, you can migrate 8.0 to 8.0, and 8.4 to 8.4. A backup from an older major version doesn't restore to a newer one: a backup of an 8.0 source fails to restore to an 8.4 cluster. To move from 8.0 to 8.4, upgrade the source to 8.4 first.
+* The source runs MySQL 8.0.22 or later. Asynchronous replication to the Operator needs this version.
+* Percona XtraBackup is installed on the source host. Its major version matches the source's MySQL version. See the [Percona XtraBackup installation instructions :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/installation.html).
+* The source uses GTID-based replication and writes binary logs.
+* The Kubernetes cluster can reach the source on its MySQL port, `3306` by default.
+* You have [supported cloud storage](backups-storage.md) that both the source and the Kubernetes cluster can reach: Amazon S3 or S3-compatible storage, or Azure Blob Storage. The examples on this page use Amazon S3.
+
+<a name="configure-target-environment"></a>
+
+## Prepare the target cluster
+
+1. Create the namespace and export it as an environment variable:
+
+    ```bash
+    kubectl create namespace <my-namespace>
+    export NAMESPACE=<my-namespace>
+    ```
+
+2. Deploy the Operator and create a Percona XtraDB Cluster. Use the same major MySQL version as the source. Use [Quickstart](kubectl.md) for the steps.
+
+3. Create a file with the credentials for your storage. The Operator reads them from a [Kubernetes Secret :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/). With `stringData`, you write the values as plain text, and Kubernetes encodes them. Modify the example [deploy/backup/backup-secret-s3.yaml :octicons-link-external-16:](https://github.com/percona/percona-xtradb-cluster-operator/tree/v{{release}}/deploy/backup/backup-secret-s3.yaml) file in the Operator repository.
+
+    ```yaml title="backup-secret-s3.yaml"
     apiVersion: v1
     kind: Secret
     metadata:
       name: my-cluster-name-backup-s3
     type: Opaque
-    data:
-      AWS_ACCESS_KEY_ID: UkVQTEFDRS1XSVRILUFXUy1BQ0NFU1MtS0VZ
-      AWS_SECRET_ACCESS_KEY: UkVQTEFDRS1XSVRILUFXUy1TRUNSRVQtS0VZ
+    stringData:
+      AWS_ACCESS_KEY_ID: <your-access-key-id>
+      AWS_SECRET_ACCESS_KEY: <your-secret-access-key>
     ```
 
-    !!! note
-
-        You can use the following command to get a base64-encoded string from a plain text one:
-
-        === "in Linux"
-
-            ```bash
-            echo -n 'plain-text-string' | base64 --wrap=0
-            ```
-
-        === "in macOS"
-
-            ```bash
-            echo -n 'plain-text-string' | base64
-            ```
-
-3. Once the editing is over, create the Kubernetes Secret object as follows:
+4. Create the Secret:
 
     ```bash
-    kubectl apply -f deploy/backup-s3.yaml
+    kubectl apply -f backup-secret-s3.yaml -n $NAMESPACE
     ```
 
-4. You will need passwords for the `monitor`, `operator`, `xtrabackup` and
-    `replication` system users created by the Operator.
-    Use `kubectl get secrets` command to see the list of Secrets objects (by
-    default the Secrets object you are interested in has `cluster1-secrets`
-    name). When you know the Secrets name, you can get password for a specific
-    user as follows:
+5. Get the passwords of the `monitor`, `operator`, `xtrabackup` and `replication` system users. You need them to prepare the source. The Operator stores them in the `cluster1-secrets` Secret by default. Run the following command once for each user, and replace `<user_name>` with the user name:
 
     ```bash
-    kubectl get secrets cluster1-secrets --template='{{"{{"}}.data.<user_name> | base64decode{{"}}"}}{{"{{"}}"\n"{{"}}"}}'
+    kubectl -n $NAMESPACE get secrets cluster1-secrets --template='{{"{{"}}.data.<user_name> | base64decode{{"}}"}}{{"{{"}}"\n"{{"}}"}}'
     ```
-    
-    Repeat this command 4 times, substituting <user_name> with `monitor`,
-    `operator`, `xtrabackup` and `replication`. You will further use these
-    passwords when preparing the source environment.
 
-## Prepare the source environment
+<a name="prepare-the-source-environment"></a>
 
-1. Use official installation instructions for either [Percona Server for MySQL :octicons-link-external-16:](https://docs.percona.com/percona-server/latest/quickstart-overview.html#install-percona-server-for-mysql) or [Percona XtraDB Cluster :octicons-link-external-16:](https://docs.percona.com/percona-xtradb-cluster/LATEST/install-index.html)
-    to have the database up and running in your source environment (skip this
-    step if one of them is already installed).
+## Prepare the source
 
-2. Use official installation instructions for [Percona XtraBackup :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/installation.html)
-    to have it up and running in your source environment (skip this step if it
-    is already installed).
-
-2. Configure the replication with Global Transaction Identifiers (GTID).
-    This step is required if you are running Percona Sever for MySQL. If you run
-    Percona XtraDB cluster, replication is already configured.
-
-    Edit the `my.cnf` configuration file as follows: 
+1. Turn on GTID-based replication on the source, if it isn't on yet. Percona XtraDB Cluster has it on already. For Percona Server for MySQL, add the following options to the `my.cnf` configuration file and restart the server:
 
     ```ini
     [mysqld]
@@ -99,58 +83,70 @@ This document provides the steps how to migrate Percona Server for MySQL 8.0 dep
     gtid_mode=ON
     ```
 
-4. Create the `monitor`, `operator`, `xtrabackup`, and `replication` system
-    users which will be needed by the Operator to restore a backup. User
-    passwords must match the ones you have found out in your target environment.
-    
-    Use the following commands to create users with the actual passwords instead
-    of the `monitor_password`, `operator_password`, `xtrabackup_password`, and
-    `replication_password` placeholders:
+2. Create the system users on the source. Use the passwords from the target cluster in place of the `monitor_password`, `operator_password`, `xtrabackup_password` and `replication_password` placeholders.
+
+    The `replication` password must match the target's password. The target cluster connects to the source as this user. The restore resets the passwords of the other system users from the target's Secret.
+
+    The `xtrabackup` user gets only the privileges that a backup needs. The Operator uses the same set for this user starting with version 1.21.0.
 
     ```sql
     CREATE USER 'monitor'@'%' IDENTIFIED BY 'monitor_password' WITH MAX_USER_CONNECTIONS 100;
     GRANT SELECT, PROCESS, SUPER, REPLICATION CLIENT, RELOAD ON *.* TO 'monitor'@'%';
-    GRANT SERVICE_CONNECTION_ADMIN ON *.* TO 'monitor'@'%';
-     
+    GRANT SELECT ON performance_schema.* TO 'monitor'@'%';
+    GRANT SERVICE_CONNECTION_ADMIN, AUDIT_ADMIN, SYSTEM_USER ON *.* TO 'monitor'@'%';
+
     CREATE USER 'operator'@'%' IDENTIFIED BY 'operator_password';
     GRANT ALL ON *.* TO 'operator'@'%' WITH GRANT OPTION;
-     
+
     CREATE USER 'xtrabackup'@'%' IDENTIFIED BY 'xtrabackup_password';
-    GRANT ALL ON *.* TO 'xtrabackup'@'%';
-     
+    GRANT RELOAD, PROCESS, LOCK TABLES, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO 'xtrabackup'@'%';
+    GRANT BACKUP_ADMIN, SERVICE_CONNECTION_ADMIN, SYSTEM_VARIABLES_ADMIN ON *.* TO 'xtrabackup'@'%';
+    GRANT SELECT, INSERT, DELETE ON mysql.component TO 'xtrabackup'@'%';
+    GRANT SELECT, INSERT, DELETE ON mysql.func TO 'xtrabackup'@'%';
+    GRANT EXECUTE ON mysql.* TO 'xtrabackup'@'%';
+    GRANT SELECT ON performance_schema.log_status TO 'xtrabackup'@'%';
+    -- Skip the next statement on MySQL 8.0.22 and 8.0.23. The table exists starting with 8.0.24.
+    GRANT SELECT ON performance_schema.keyring_component_status TO 'xtrabackup'@'%';
+    GRANT SELECT ON performance_schema.replication_group_members TO 'xtrabackup'@'%';
+
     CREATE USER 'replication'@'%' IDENTIFIED BY 'replication_password';
-    GRANT REPLICATION SLAVE ON *.* to 'replication'@'%';
-    FLUSH PRIVILEGES;
+    GRANT REPLICATION SLAVE ON *.* TO 'replication'@'%';
     ```
 
-## Make a backup in the source environment
+    On MySQL 8.4, the `GRANT` statement for `monitor` returns warning 1287: the `SUPER` privilege is deprecated. You can ignore this warning. The Operator grants the same privilege to this user.
 
-1. Export the storage credentials as environment variables. Following the above
-    example, here is a command which shows how to export the AWS S3 credentials:
+<a name="make-a-backup-in-the-source-environment"></a>
+
+## Back up the source
+
+1. Export the storage credentials as environment variables on the source host:
 
     ```bash
-    export AWS_ACCESS_KEY_ID=XXXXXX
-    export AWS_SECRET_ACCESS_KEY=XXXXXX
+    export AWS_ACCESS_KEY_ID=<your-access-key-id>
+    export AWS_SECRET_ACCESS_KEY=<your-secret-access-key>
     ```
 
-    Don't forget to replace the ```XXXX``` placeholders with your actual Amazon
-    access key ID and secret access key values.
-
-2. Make the backup of your database and upload it to the storage using [xbcloud :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/xbcloud-binary-overview.html?h=xbcloud). Replace the values for the `--target-dir`, `--password`, `--s3-bucket` with your values in the following command:
+2. Back up the database and upload the backup to the storage with [xbcloud :octicons-link-external-16:](https://docs.percona.com/percona-xtrabackup/latest/xbcloud-binary-overview.html). Replace the password, the bucket name and the backup name with your values:
 
     ```bash
-    xtrabackup --backup --stream=xbstream --target-dir=/tmp/backups/ --extra-lsndir=/tmp/backups/  --password=root_password | xbcloud put --storage=s3 --parallel=10 --md5 --s3-bucket="mysql-testing-bucket" "db-test-1"
+    xtrabackup --backup --stream=xbstream --target-dir=/tmp/backups/ --extra-lsndir=/tmp/backups/ \
+      --user=xtrabackup --password=xtrabackup_password \
+      | xbcloud put --storage=s3 --parallel=10 --md5 --s3-bucket="mysql-testing-bucket" "db-test-1"
     ```
 
-## Restore from a backup in the target environment
+    For S3-compatible storage, also pass the storage URL to `xbcloud` with the `--s3-endpoint` option.
 
-If your source database didn't have any data, skip this step and proceed with the [asynchronous replication configuration](#configure-asynchronous-replication-in-the-kubernetes-cluster). Otherwise, restore the database in the target environment.
+3. Check that the backup finished. The `xtrabackup` output ends with `completed OK!`, and the `xbcloud` output ends with `Upload completed.`
 
-1. To restore a backup, you will use the special restore configuration file.
-   The example of such file is [deploy/backup/restore.yaml :octicons-link-external-16:](https://github.com/percona/percona-xtradb-cluster-operator/blob/v{{release}}/deploy/backup/restore.yaml).
-   For example. your `restore.yaml` file may have the following contents:
+<a name="restore-from-a-backup-in-the-target-environment"></a>
 
-    ```yaml title='restore.yaml'
+## Restore the backup to the target cluster
+
+The restore replaces all data in the target cluster. The Operator stops the cluster, restores the backup and starts the cluster again.
+
+1. Create a restore configuration file. The [deploy/backup/restore.yaml :octicons-link-external-16:](https://github.com/percona/percona-xtradb-cluster-operator/blob/v{{release}}/deploy/backup/restore.yaml) file in the Operator repository is a full example. Replace the backup path, the Secret name and the region with your values:
+
+    ```yaml title="restore.yaml"
     apiVersion: pxc.percona.com/v1
     kind: PerconaXtraDBClusterRestore
     metadata:
@@ -162,29 +158,45 @@ If your source database didn't have any data, skip this step and proceed with th
         s3:
           credentialsSecret: my-cluster-name-backup-s3
           region: us-west-2
+          # For S3-compatible storage, set the storage URL:
+          # endpointUrl: https://<your-storage-url>
     ```
 
-    Don't forget to replace the path to the backup and the credentials with your
-    values.
+2. Start the restore:
 
-2. Restore from the backup:
-    
     ```bash
-    kubectl apply -f restore.yml
+    kubectl apply -f restore.yaml -n $NAMESPACE
     ```
 
-You can find more information on restoring backup to a new Kubernetes-based
-environment and see more examples [in a dedicated HowTo](backups-restore-to-new-cluster.md).
+3. Wait until the restore finishes. It can take several minutes:
 
-## Configure asynchronous replication in the Kubernetes cluster
+    ```bash
+    kubectl get pxc-restore restore1 -n $NAMESPACE
+    ```
 
-This step will allow you to avoid data loss for your application, configuring
-the asynchronous replication between the source database and the target cluster.
+    The restore is complete when its status is `Succeeded`.
 
-1. Edit the Custom Resource manifest `deploy/cr.yaml` in your target environment
-    to configure the `spec.pxc.replicationChannels` section.
+4. Check that the cluster is ready:
 
-    ```yaml title='cr.yaml'
+    ```bash
+    kubectl get pxc cluster1 -n $NAMESPACE
+    ```
+
+    The cluster status is `ready`.
+
+During the restore, the Operator also sets up its system users on the target. It sets their passwords from the target's Secret and creates any users that are missing. It also resets the `xtrabackup` user to its reduced privileges.
+
+To learn more about restoring a backup to a new cluster, see [Restore a backup to a new Kubernetes-based environment](backups-restore-to-new-cluster.md).
+
+<a name="configure-asynchronous-replication-in-the-kubernetes-cluster"></a>
+
+## Replicate changes from the source
+
+Replication copies the changes made on the source after the backup. It keeps the target up to date until you cut over.
+
+1. Add the `spec.pxc.replicationChannels` subsection to the `deploy/cr.yaml` file of the target cluster. Set `host` to the IP address or the host name of the source:
+
+    ```yaml title="cr.yaml"
     spec:
       ...
       pxc:
@@ -193,111 +205,77 @@ the asynchronous replication between the source database and the target cluster.
         - name: ps_to_pxc1
           isSource: false
           sourcesList:
-            - host: <source_ip>
+            - host: <source_host>
               port: 3306
               weight: 100
     ```
 
-    Apply the changes for your Custom Resource as usual:
+2. Apply the change:
 
     ```bash
-    kubectl apply -f deploy/cr.yaml
+    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
     ```
 
-2. Verify the replication by connecting to a Percona XtraDB Cluster node. You
-    can do it with `mysql` tool, and you will need the `root` system user
-    password created by the Operator for this. The password can be obtained in
-    a same way we used for other system users:
+3. Get the `root` password of the target cluster:
 
     ```bash
-    kubectl get secrets cluster1-secrets -o yaml -o jsonpath='{.data.root}' | base64 --decode | tr '\n' ' ' && echo " "
+    kubectl get secrets cluster1-secrets --template='{{"{{"}}.data.root | base64decode{{"}}"}}{{"{{"}}"\n"{{"}}"}}' -n $NAMESPACE
     ```
 
-    When you know the `root` password, you can use `kubectl` command as follows
-    (substitute `root_password` with the actual password you have just obtained):
+4. Connect to a Percona XtraDB Cluster node. Enter the `root` password when prompted:
 
     ```bash
-    kubectl exec -it cluster1-pxc-0 -c pxc -- mysql -uroot -proot_password -e "show replica status \G"
+    kubectl exec -it cluster1-pxc-0 -n $NAMESPACE -c pxc -- mysql -uroot -p
     ```
 
-    ??? example "Expected output"
+5. Check the replication status:
 
-        ```{.text .no-copy}
-        *************************** 1. row ***************************
-                       Slave_IO_State: Waiting for master to send event
-                          Master_Host: <ip-of-source-db>
-                          Master_User: replication
-                          Master_Port: 3306
-                        Connect_Retry: 60
-                      Master_Log_File: binlog.000004
-                  Read_Master_Log_Pos: 529
-                       Relay_Log_File: cluster1-pxc-0-relay-bin-ps_to_pxc1.000002
-                        Relay_Log_Pos: 738
-                Relay_Master_Log_File: binlog.000004
-                     Slave_IO_Running: Yes
-                    Slave_SQL_Running: Yes
-                      Replicate_Do_DB:
-                  Replicate_Ignore_DB:
-                   Replicate_Do_Table:
-               Replicate_Ignore_Table:
-              Replicate_Wild_Do_Table:
-          Replicate_Wild_Ignore_Table:
-                           Last_Errno: 0
-                           Last_Error:
-                         Skip_Counter: 0
-                  Exec_Master_Log_Pos: 529
-                      Relay_Log_Space: 969
-                      Until_Condition: None
-                       Until_Log_File:
-                        Until_Log_Pos: 0
-                   Master_SSL_Allowed: No
-                   Master_SSL_CA_File:
-                   Master_SSL_CA_Path:
-                      Master_SSL_Cert:
-                    Master_SSL_Cipher:
-                       Master_SSL_Key:
-                Seconds_Behind_Master: 0
-        Master_SSL_Verify_Server_Cert: No
-                        Last_IO_Errno: 0
-                        Last_IO_Error:
-                       Last_SQL_Errno: 0
-                       Last_SQL_Error:
-          Replicate_Ignore_Server_Ids:
-                     Master_Server_Id: 1
-                          Master_UUID: 9741945e-148d-11ec-89e9-5ee1a3cf433f
-                     Master_Info_File: mysql.slave_master_info
-                            SQL_Delay: 0
-                  SQL_Remaining_Delay: NULL
-              Slave_SQL_Running_State: Slave has read all relay log; waiting for more updates
-                   Master_Retry_Count: 3
-                          Master_Bind:
-              Last_IO_Error_Timestamp:
-             Last_SQL_Error_Timestamp:
-                       Master_SSL_Crl:
-                   Master_SSL_Crlpath:
-                   Retrieved_Gtid_Set: 9741945e-148d-11ec-89e9-5ee1a3cf433f:1-2
-                    Executed_Gtid_Set: 93f1e7bf-1495-11ec-80b2-06e6016a7c3d:1,
-        9647dc03-1495-11ec-a385-7e3b2511dacb:1-7,
-        9741945e-148d-11ec-89e9-5ee1a3cf433f:1-2
-                        Auto_Position: 1
-                 Replicate_Rewrite_DB:
-                         Channel_Name: ps_to_pxc1
-                   Master_TLS_Version:
-               Master_public_key_path:
-                Get_master_public_key: 0
-                    Network_Namespace:
-        ```
+    ```sql
+    SHOW REPLICA STATUS\G
+    ```
 
-## Promote the Kubernetes cluster as primary
+    Replication works when the output shows the following values:
 
-After you reconfigured your application to work with the new Percona XtraDB
-Cluster in Kubernetes, you can promote this cluster as primary.
+    * `Replica_IO_Running` and `Replica_SQL_Running` are `Yes`.
+    * `Last_IO_Error` and `Last_SQL_Error` are empty.
 
-1. Stop the replication. Edit the `deploy/cr.yaml` manifest and comment the
-`replicationChannels` subsection:
+!!! warning "Don't write to the target cluster before the cutover"
 
-    ``` yaml title='cr.yaml'
-    ...
+    While replication runs, the target cluster is in read-only mode. Application users get the `ERROR 1290 ... --read-only` error when they try to write. Users with the `SUPER` or `CONNECTION_ADMIN` privilege, such as `root` and `operator`, can still write. Their writes create transactions that exist only on the target. These transactions can break replication.
+
+<a name="promote-the-kubernetes-cluster-as-primary"></a>
+
+## Cut over to the target cluster
+
+Switch your application only after the target cluster has all the changes from the source. Plan a short write downtime for this.
+
+1. Stop writes on the source. For Percona Server for MySQL, run the following statement on the source instance. For a Percona XtraDB Cluster source, stop application writes cluster-wide and run it on every node; wait for in-flight transactions and pending Galera writes to finish applying before capturing the source GTID set:
+
+    ```sql
+    SET GLOBAL super_read_only = ON;
+    ```
+
+    From now on, the source rejects writes from all users. Your application gets errors until you point it to the target cluster.
+
+2. Get the set of transactions on the source:
+
+    ```sql
+    SELECT @@GLOBAL.gtid_executed;
+    ```
+
+3. Check that the target cluster has all of them. Connect to a target node as in the previous section, and run the following statement. Replace `<source_gtid_executed>` with the output of the previous step:
+
+    ```sql
+    SELECT GTID_SUBSET('<source_gtid_executed>', @@GLOBAL.gtid_executed);
+    ```
+
+    The result `1` means that the target has caught up. If the result is `0`, wait a few seconds and run the statement again.
+
+    Don't rely on `Seconds_Behind_Source: 0` in the replication status for this check. It doesn't prove that the target has received all transactions.
+
+4. Stop replication. Delete or comment out the `replicationChannels` subsection in the `deploy/cr.yaml` file:
+
+    ```yaml title="cr.yaml"
     spec:
       ...
       pxc:
@@ -306,27 +284,85 @@ Cluster in Kubernetes, you can promote this cluster as primary.
         #- name: ps_to_pxc1
         #  isSource: false
         #  sourcesList:
-        #    - host: <source_ip>
+        #    - host: <source_host>
         #      port: 3306
         #      weight: 100
     ```
 
-2. Stop the `mysqld` service in your source environment to make sure no new data
-    is written:
+5. Apply the change:
 
     ```bash
-    sudo systemctl stop mysqld
+    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
     ```
 
-3. Apply the changes to the Kubernetes cluster in your target environment:
+    The Operator stops replication and turns off read-only mode on the target cluster.
 
-    ```bash
-    kubectl apply -f deploy/cr.yaml
+6. Check that the target cluster accepts writes. Connect to a target node and run the following statement:
+
+    ```sql
+    SELECT @@read_only, @@super_read_only;
     ```
 
-As a result, replication is stopped and the read-only mode is disabled for the
-Percona XtraDB Cluster.
+    Both values are `0`. This can take a few seconds after you apply the change.
 
-!!! admonition ""
+7. Point your application to the target cluster. To find the endpoint, see [Connect to Percona XtraDB Cluster](connect.md).
 
-    This document is based on the blog post [Migration of a MySQL Database to a Kubernetes Cluster Using Asynchronous Replication :octicons-link-external-16:](https://www.percona.com/blog/migration-of-a-mysql-database-to-a-kubernetes-cluster-using-asynchronous-replication/) by *Slava Sarzhan*.
+8. Keep the source running in read-only mode until you're sure that the application works with the target cluster. Then shut down the source.
+
+The replication channel still appears in the `SHOW REPLICA STATUS` output on the target, with `Replica_IO_Running` and `Replica_SQL_Running` set to `No`. This is expected.
+
+## Troubleshooting
+
+### Backup fails with `Access denied for user 'mysql'@'localhost'`
+
+**Symptom:** `xtrabackup` stops right after it starts. The output shows `Access denied for user 'mysql'@'localhost' (using password: YES)`.
+
+**Cause:** The `xtrabackup` command has no `--user` option. XtraBackup then connects with the name of the operating system user.
+
+**Fix:**
+
+1. Add `--user=xtrabackup` to the `xtrabackup` command.
+2. Run the backup again.
+
+### Restore fails with `Failed to parse xtrabackup_info`
+
+**Symptom:** The restore stays in the `Restoring` status for several minutes, then changes to `Failed`. The target cluster stays paused, with no Percona XtraDB Cluster Pods. The log of the restore Job shows `Failed to parse xtrabackup_info from './xtrabackup_info'`.
+
+**Cause:** The backup comes from a source with an older major MySQL version than the target, such as an 8.0 source and an 8.4 target.
+
+**Fix:**
+
+1. Upgrade the source to the same major version as the target.
+2. Take a new backup of the source.
+3. Restore the new backup.
+
+
+### Replication doesn't start
+
+**Symptom:** In the `SHOW REPLICA STATUS` output on the target, `Replica_IO_Running` isn't `Yes`, or `Last_IO_Error` isn't empty.
+
+**Cause:** The target cluster can't connect to the source or log in to it.
+
+**Fix:**
+
+1. Read the message in `Last_IO_Error`.
+2. Check that the Kubernetes cluster can reach the source host and port that you set in `replicationChannels`.
+3. Check that the `replication` user exists on the source and has the same password as in the target's Secret.
+
+### Application gets `ERROR 1290` on the target cluster
+
+**Symptom:** The application connects to the target cluster, but writes fail with `ERROR 1290 ... --read-only`.
+
+**Cause:** Replication is still configured. The target cluster stays read-only while the `replicationChannels` subsection is in the Custom Resource.
+
+**Fix:**
+
+1. Point the application back to the source, if the source still accepts writes.
+2. Follow the steps in [Cut over to the target cluster](#cut-over-to-the-target-cluster).
+
+## See also
+
+* [Set up cross-site replication](replication.md) to learn more about the `replicationChannels` options.
+* [System users](users.md#system-users) to learn what each system user does.
+* [Restore a backup to a new Kubernetes-based environment](backups-restore-to-new-cluster.md) for more restore examples.
+* [Migration of a MySQL Database to a Kubernetes Cluster Using Asynchronous Replication :octicons-link-external-16:](https://www.percona.com/blog/migration-of-a-mysql-database-to-a-kubernetes-cluster-using-asynchronous-replication/), the blog post by Slava Sarzhan that this page is based on.
