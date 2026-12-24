@@ -40,7 +40,9 @@ Check the following fields in the output:
 * the `.ready` value under `.status.pxc`, `.status.haproxy`, or `.status.proxysql` matches the expected count for the corresponding component.
 
 A resource change triggers a
-rolling restart of the affected component's Pods. During the restart, `.status.state`
+rolling restart of the affected component's Pods. With [automatic configuration tuning](autoconfig.md)
+turned on, the Operator also recalculates the MySQL configuration for the new resources and
+applies it in the same rolling restart. During the restart, `.status.state`
 shows `initializing` until every Pod comes back up.
 
 If you set `requests`/`limits` too low for what the database actually needs, Pods can be
