@@ -14,6 +14,10 @@ This feature can be useful in several cases: for example, it can simplify migrat
 
 Setting up MySQL for asynchronous replication without the Operator is out of the scope for this document, but it is described [here :octicons-link-external-16:](https://www.percona.com/blog/2021/04/14/what-you-can-do-with-auto-failover-and-percona-distribution-for-mysql-8-0-x/) and is also covered by [this HowTo](backups-move-from-external-db.md).
 
+!!! note
+
+    Replication between the clusters uses binary logs. Every node of both clusters must have `log_replica_updates` turned on, so that each node writes the changes it receives through Galera to its own binary log. It's on by default. Don't turn it off.
+
 Configuring the cross-site replication for the cluster controlled by the Operator is explained in the following subsections.
 
 ## Creating a Replica cluster

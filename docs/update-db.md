@@ -9,6 +9,8 @@ allowing StatefulSet to redeploy the cluster Pods with the new image.
 
 * [Manually](update_manually.md) - you manually update the Custom Resource and specify the desired version of the database. Then, depending on the configured [update strategy](update.md#update-strategies), either the Operator automatically updates the deployment to this version. Or you manually trigger the upgrade by deleting Pods.
 
+These ways cover upgrades within a major version, such as from 8.0.45 to 8.0.46. To move from Percona XtraDB Cluster 8.0 to 8.4, follow [Major upgrade of Percona XtraDB Cluster](update-major.md), which lists the checks to make before you start.
+
 The way to instruct the Operator how it should run the database upgrades is to set the `upgradeOptions.apply` Custom Resource option to one of the following:
 
 * `Never` - the Operator never makes automatic upgrades. You must upgrade the Custom Resource and images manually.
