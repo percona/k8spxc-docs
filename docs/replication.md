@@ -131,6 +131,8 @@ kubectl apply -f deploy/cr.yaml
     - isSource: false
       name: uspxc1_to_pxc2
       configuration:
+        sourceRetryCount: 10
+        sourceConnectRetry: 60
         ssl: true
         sslSkipVerify: true
         ca: '/etc/mysql/ssl/ca.crt'
@@ -139,6 +141,77 @@ kubectl apply -f deploy/cr.yaml
     
     SSL certificates on both sides should be signed by the same certificate
     authority for encrypted replication channels to work.
+
+## Configure reconnection to the Source
+
+When the Replica loses the connection to the Source, it tries to reconnect. Two options in the `pxc.replicationChannels.[].configuration` subsection control the attempts:
+
+| Option | What it sets | Default |
+| --- | --- | --- |
+| `sourceRetryCount` | How many times the Replica tries to reconnect before it stops replicating. `0` means no limit | `10` for Percona XtraDB Cluster 8.4, `86400` for 8.0 |
+| `sourceConnectRetry` | The interval between the attempts, in seconds | `60` |
+
+With the defaults, a Replica on 8.4 keeps trying for about 10 minutes, and a Replica on 8.0 for about 60 days. Starting with version 1.21.0, the default of `sourceRetryCount` is the MySQL default. 
+
+If your Source can be unavailable for longer, such as during maintenance, increase `sourceRetryCount`:
+
+```yaml
+spec:
+  pxc:
+    replicationChannels:
+    - name: uspxc1_to_pxc2
+      isSource: false
+      configuration:
+        sourceRetryCount: 60
+        sourceConnectRetry: 60
+      sourcesList:
+      - host: pxc1.source.percona.com
+        weight: 100
+```
+
+With these values, the Replica keeps trying for about one hour.
+
+!!! warning "Set both options"
+
+    The Operator uses the defaults only when you omit the whole `configuration` subsection. If you set the subsection, for example to turn on SSL, set both `sourceRetryCount` and `sourceConnectRetry`. An option you leave out gets the value `0`, not the default.
+
+### Restart a stopped replication channel
+
+When the attempts run out, the Replica stops replicating. The Operator doesn't start the replication channel again. It logs the following message on every reconciliation:
+
+``` {.text .no-copy}
+{"level":"info","msg":"Replication for channel is not running. Please, check the replication status","channel":"pxc2_to_pxc1"}
+```
+
+When the Source is available again, start the channel yourself:
+
+1. Save the `root` password of the Replica cluster. Replace `<cluster-name>` and `<namespace>` with your values:
+
+    ```bash
+    ROOT_PASSWORD=$(kubectl get secret <cluster-name>-secrets -n <namespace> -o jsonpath='{.data.root}' | base64 --decode)
+    ```
+
+2. Find the Replica Pod that the Operator chose for replication:
+
+    ```bash
+    kubectl get pods -n <namespace> --selector percona.com/replicationPod=true
+    ```
+
+3. Start the channel. Replace `<pod-name>` and `<channel-name>` with your values:
+
+    ```bash
+    kubectl exec <pod-name> -c pxc -n <namespace> -- \
+      mysql -uroot -p"$ROOT_PASSWORD" -e "START REPLICA FOR CHANNEL '<channel-name>';"
+    ```
+
+4. Check that the channel runs:
+
+    ```bash
+    kubectl exec <pod-name> -c pxc -n <namespace> -- \
+      mysql -uroot -p"$ROOT_PASSWORD" -e "SHOW REPLICA STATUS FOR CHANNEL '<channel-name>'\G"
+    ```
+
+    The channel runs when `Replica_IO_Running` and `Replica_SQL_Running` are `Yes`.
 
 ## System user for replication
 
