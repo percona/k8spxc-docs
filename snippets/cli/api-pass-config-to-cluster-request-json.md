@@ -7,7 +7,7 @@
    "kind":"ConfigMap",
    "metadata":{
       "creationTimestamp":null,
-      "name":"cluster1-pxc3"
+      "name":"cluster1-pxc"
    }
 }
 ```
